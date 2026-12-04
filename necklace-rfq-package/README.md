@@ -1,6 +1,6 @@
 # Necklace RFQ Research Package
 
-[← Jewelry Research Hub](../index.html)
+[← Jewelry Research Hub](../hub.html) · [Current Pink Pear project](../index.html)
 
 For related projects, see the [supplier directory](../research/supplier-directory.html), [2 ct oval pendant quote comparison](../research/oval-pendant-sourcing.md), [marquise tennis buying brief](../research/marquise-tennis-necklace.md), and [wholesale diamond price chart](../research/wholesale-diamond-prices.html).
 
