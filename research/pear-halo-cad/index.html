@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect the two Pink Pear Halo pendant CAD models, compare their IGI stones, and review the PT950 quotation.">
+  <title>Pink Pear Halo Pendant | Chain Notes</title>
+  <link rel="icon" href="../../necklace-rfq-package/dashboard/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../hub.css">
+  <link rel="stylesheet" href="pendant.css">
+  <script src="pendant.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="../../" aria-label="Chain Notes home">
+        <img src="../../necklace-rfq-package/dashboard/favicon.svg" alt="" width="36" height="36">Chain Notes
+      </a>
+      <nav aria-label="Pendant page">
+        <a href="#viewer">CAD</a><a href="#specs">Specifications</a><a href="#quote">Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="frame pendant">
+    <section class="showcase" id="viewer" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">PT950 · Lab-grown diamond</p>
+        <h1 id="title">Pink pear<br>halo pendant</h1>
+        <p class="hero-summary">A pointed platinum setting with exactly 21 white diamonds, an open pear-shaped back, and two integrated chain eyes.</p>
+        <div class="controls" id="controls" hidden>
+          <div class="size-buttons" role="group" aria-label="Center stone size">
+            <button type="button" data-size="104" aria-pressed="false">1.04 ct</button>
+            <button type="button" data-size="151" aria-pressed="true">1.51 ct</button>
+          </div>
+        </div>
+        <dl class="hero-measures" id="model-specs" aria-label="Selected model">
+          <div><dt>Center stone</dt><dd id="selected-center">1.51 ct · VVS2</dd></div>
+          <div><dt>Body H × W × D</dt><dd id="selected-body">14.51 × 9.77 × 5.20 mm</dd></div>
+          <div><dt>White halo</dt><dd id="selected-halo">21 × 1.40 mm</dd></div>
+        </dl>
+        <div class="hero-actions">
+          <a class="primary-button" id="selected-blend" href="cad/pear-151-full.blend" download>Download Blender</a>
+          <a class="quiet-link" href="pink-pear-halo-cad.zip" download>Full CAD package</a>
+        </div>
+      </div>
+      <div class="viewer">
+        <div class="view-screen" id="view-screen">
+          <img id="render" src="assets/pear-151-front.webp" width="980" height="1050" alt="1.51 ct pink pear pendant from the front" fetchpriority="high">
+        </div>
+        <div class="view-footer">
+          <div class="view-buttons" id="view-buttons" role="group" aria-label="Viewing angle" hidden>
+            <button type="button" data-view="front" aria-pressed="true">Front</button>
+            <button type="button" data-view="angle" aria-pressed="false">Angle</button>
+            <button type="button" data-view="side" aria-pressed="false">Side</button>
+            <button type="button" data-view="rear" aria-pressed="false">Back</button>
+          </div>
+          <button id="interactive" type="button" class="interactive-button" aria-pressed="false" aria-controls="view-screen" hidden>Interactive 3D</button>
+        </div>
+        <p id="view-status" class="view-status" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section id="specs" class="page-section" aria-labelledby="specs-title">
+      <div class="section-intro"><h2 id="specs-title">Stones and setting</h2><p>Both IGI reports describe Fancy Vivid Pink CVD pear modified brilliants, with Excellent polish and symmetry, pointed culets, and indications of post-growth treatment.</p></div>
+      <div class="table-wrap" role="region" aria-label="Stone and pendant specifications" tabindex="0">
+        <table class="data-table">
+          <thead><tr><th scope="col">Specification</th><th scope="col">1.04 ct</th><th scope="col">1.51 ct</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">IGI report</th><td><a href="https://www.igi.org/Verify-Your-Report/?r=LG846655887">LG846655887</a><small>Oct 24, 2026</small></td><td><a href="https://www.igi.org/Verify-Your-Report/?r=LG825670063">LG825670063</a><small>Aug 26, 2026</small></td></tr>
+            <tr><th scope="row">Center L × W × D</th><td>8.75 × 5.23 × 3.33 mm</td><td>10.19 × 5.81 × 3.61 mm</td></tr>
+            <tr><th scope="row">Clarity · fluorescence</th><td>VS1 · Strong</td><td>VVS2 · Slight</td></tr>
+            <tr><th scope="row">Table / crown / pavilion</th><td>60% / 13% / 46%</td><td>65% / 12% / 46%</td></tr>
+            <tr class="decision"><th scope="row">White round melee</th><td>21 × 1.20 mm</td><td>21 × 1.40 mm</td></tr>
+            <tr><th scope="row">Center-to-halo / melee gap</th><td>0.350 / 0.116 mm</td><td>0.400 / 0.114 mm</td></tr>
+            <tr><th scope="row">Shared setting beads</th><td>42 × 0.36 mm</td><td>42 × 0.42 mm</td></tr>
+            <tr><th scope="row">Body H × W × D</th><td>12.57 × 8.69 × 4.80 mm</td><td>14.51 × 9.77 × 5.20 mm</td></tr>
+            <tr><th scope="row">Width across both eyes</th><td>9.48 mm</td><td>10.18 mm</td></tr>
+            <tr><th scope="row">Metal-only CAD volume</th><td>51.36 mm³</td><td>61.95 mm³</td></tr>
+            <tr><th scope="row">Pendant metal estimate <small>Assuming Pt950Ru, 20.70 g/cm³</small></th><td>1.06 g</td><td>1.28 g</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="construction">
+        <figure>
+          <img src="assets/pear-151-rear.webp" width="980" height="1050" alt="Rear CAD render showing the pear opening and eight gallery windows" loading="lazy" decoding="async">
+          <figcaption>1.51 ct · Open back</figcaption>
+        </figure>
+        <div>
+          <h3>Open back, pointed crown</h3>
+          <p>The crown rises 0.36 mm above the earlier outline. The rear has a pear-shaped center opening and eight windows. Gallery uprights support the front rail and tapered halo seats.</p>
+          <p>Both designs use five visible center claws and two shoulder eyes with 1.25 mm clear openings. The inspiration shows a fine 0.8–1.0 mm cable chain. Tonglin quoted a 1.20 mm cross chain.</p>
+          <p class="note">The pendant files include the chain eyes. Before casting, have the bench jeweler confirm the actual stone scans, seats, prongs, alloy, and attachment hardware.</p>
+        </div>
+      </div>
+      <div class="downloads">
+        <div>
+          <h3>1.04 ct files</h3>
+          <a href="cad/pear-104-full.blend" download>Blender</a>
+          <a href="cad/pear-104-metal-mm.stl" download>Metal STL (mm)</a>
+          <a href="cad/pear-104-front.dxf" download>Front DXF</a>
+          <a href="cad/pear-104-rear.dxf" download>Rear DXF</a>
+          <a href="cad/pear-104-melee.csv" download>Prong coordinates</a>
+          <a href="assets/pear-104-plate.png">View sheet</a>
+          <a href="assets/inspiration-104.jpg">Inspiration</a>
+        </div>
+        <div>
+          <h3>1.51 ct files</h3>
+          <a href="cad/pear-151-full.blend" download>Blender</a>
+          <a href="cad/pear-151-metal-mm.stl" download>Metal STL (mm)</a>
+          <a href="cad/pear-151-front.dxf" download>Front DXF</a>
+          <a href="cad/pear-151-rear.dxf" download>Rear DXF</a>
+          <a href="cad/pear-151-melee.csv" download>Prong coordinates</a>
+          <a href="assets/pear-151-plate.png">View sheet</a>
+          <a href="assets/inspiration-151.jpg">Inspiration</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="page-section" aria-labelledby="quote-title">
+      <div class="section-intro"><h2 id="quote-title">Tonglin quote and 21-stone re-quote</h2><p>Tonglin’s Dec 1, 2026 quote includes D–F, VS–VVS white melee and a 1.20 mm cross chain. It specifies a 40% deposit and estimates 7–10 working days after payment and CAD confirmation.</p></div>
+      <div class="table-wrap" role="region" aria-label="Original itemized quote in US dollars" tabindex="0">
+        <table class="data-table quote-table">
+          <thead><tr><th scope="col">Original quote</th><th scope="col">1.04 ct</th><th scope="col">1.51 ct</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">White melee quoted</th><td>28 × 1.30 mm</td><td>38 × 1.30 mm</td></tr>
+            <tr class="decision"><th scope="row">Re-quote requirement</th><td>21 × 1.20 mm</td><td>21 × 1.40 mm</td></tr>
+            <tr><th scope="row">Quoted necklace weight</th><td>5.00 g</td><td>5.80 g</td></tr>
+            <tr><th scope="row">PT950 metal</th><td>$273.89</td><td>$317.72</td></tr>
+            <tr><th scope="row">All diamonds</th><td>$274.52</td><td>$385.81</td></tr>
+            <tr><th scope="row">Setting</th><td>$26.08</td><td>$35.31</td></tr>
+            <tr><th scope="row">Labor</th><td>$60.00</td><td>$69.23</td></tr>
+            <tr><th scope="row">CAD and wax</th><td>$30.00</td><td>$30.00</td></tr>
+            <tr><th scope="row">Total before shipping</th><td><strong>$664.49</strong></td><td><strong>$838.06</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="shipping-note">Combined quote <strong>$1,547.55</strong> with $45 DAP shipping.</p>
+      <div class="estimate">
+        <div>
+          <h3>Re-quote estimate</h3>
+          <p>At $2–3 per originally quoted 1.30 mm stone and unchanged metal weight, the model gives about <strong>$624–635</strong> for 1.04 ct and <strong>$787–799</strong> for 1.51 ct before shipping.</p>
+          <p class="note">The quote groups all diamonds together. This estimate uses the implied $0.923 setting charge per removed stone and scales melee cost by diameter cubed. Weight savings apply the quote’s metal and general labor rate of about $66.75/g.</p>
+        </div>
+        <form id="estimate-form" hidden>
+          <div class="estimate-inputs">
+            <label><span>Assumed original melee price</span><span class="input-unit"><span>$</span><input name="melee" type="number" min="0" max="10" step=".25" value="2" inputmode="decimal"></span></label>
+            <label><span>1.04 ct metal reduction</span><span class="input-unit"><input name="smallWeight" type="number" min="0" max="3" step=".05" value="0" inputmode="decimal"><span>g</span></span></label>
+            <label><span>1.51 ct metal reduction</span><span class="input-unit"><input name="largeWeight" type="number" min="0" max="3" step=".05" value="0" inputmode="decimal"><span>g</span></span></label>
+          </div>
+          <div class="estimate-result" aria-live="polite">
+            <div><span>1.04 ct before shipping</span><output id="small-price">$635.06</output></div>
+            <div><span>1.51 ct before shipping</span><output id="large-price">$798.83</output></div>
+            <div><span>Both with shipping</span><output id="together-price">$1,478.89</output></div>
+          </div>
+        </form>
+      </div>
+      <div class="market">
+        <h3>Platinum on the quote date</h3>
+        <dl class="market-values">
+          <div><dt>London PM platinum</dt><dd>$42.83/g</dd></div>
+          <div><dt>Shanghai Pt99.95</dt><dd>$48.61/g</dd></div>
+          <div><dt>Quoted effective PT950</dt><dd>$54.78/g</dd></div>
+        </dl>
+        <p>Shanghai’s CNY 323.90/g was about 13.5% above the London PM fixing using a reference exchange rate of CNY 6.6636 per USD. WPIC forecast a move from an average premium of 3.7% toward 13% after China removed the 13% import-stage platinum VAT exemption on Nov 1, 2025.</p>
+        <p>Tonglin lists CNY 312/g in its header, while metal charges and listed weights imply roughly CNY 365/g. Ask how the rate is calculated and whether any export-related VAT recovery affects the quote.</p>
+        <p class="source-links"><a href="https://en.sge.com.cn/data/data_daily_international_new?end_date=2026-12-01&amp;start_date=2026-12-01">Shanghai Gold Exchange</a><a href="https://kikinzoku.tr.mufg.jp/ja/data_report/metal_market/metal_market-6831598585150/main/0/link/20261202.pdf">Dec 1 London fixing</a><a href="https://platinuminvestment.com/files/perspectives/WPIC_Platinum_Perspectives_October_2025%28ChinaVAT%29_v2.pdf">WPIC VAT analysis</a><a href="https://www.exchangerates.org.uk/USD-CNY-spot-exchange-rates-history-2026-09-01.html">Exchange rate</a><a href="https://www.johnson-matthey.ch/domains/johnson-matthey_ch/data/free_docs/Platin%20950%20Ru%20Joaillerie%20F%205006%20170523.pdf">Pt950Ru density</a></p>
+      </div>
+      <aside class="rfq" aria-labelledby="rfq-title">
+        <h3 id="rfq-title">Re-quote brief</h3>
+        <p>Please quote exactly 21 halo diamonds per pendant. Use 1.20 mm melee for IGI LG846655887 and 1.40 mm melee for IGI LG825670063. Keep the pointed PT950 halo, paired shared prongs, open back and two shoulder chain attachments shown in the CAD. Itemize the center stone, melee, setting, labor, CAD, and freight. Please break out the estimated finished platinum weights and prices of the pendant and chain, and confirm the 1.20 mm chain’s end-link fit.</p>
+      </aside>
+    </section>
+  </main>
+  <footer class="frame site-footer"><a href="../../">Jewelry Research Hub</a><a href="../../markdown-viewer.html?file=research%2Fpear-halo-cad%2FREADME.md">Project notes</a></footer>
+</body>
+</html>

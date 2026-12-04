@@ -1,0 +1,136 @@
+You're right on both points. The previous pear outline had a slight kink near the shoulders, and the 0.15 mm center-to-halo clearance was too conservative for recreating the visible metal border in your inspiration.
+
+Looking more closely at your inspiration, the halo appears to use **paired shared prongs between neighboring diamonds**, one toward the inside and one toward the outside. That is the geometry I would model rather than simply putting four independent prongs around every stone.
+
+## **1. GitHub repositories worth using**
+
+I found several projects that address the same jewelry geometry problems.
+
+| Repository                                                                                             | Relevant capabilities                                                                     |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| [JewelCraft](https://github.com/mrachinskiy/jewelcraft?utm_source=chatgpt.com)                         | Gem spacing, prong generation, curved gemstone arrangements and metal-weight calculations |
+| [FusionJewelryToolkit](https://github.com/Artem-Viveritsa/FusionJewelryToolkit?utm_source=chatgpt.com) | Automatic shared-prong placement between neighboring gemstones                            |
+| [Ring Studio](https://github.com/zuzivian/ring-studio?utm_source=chatgpt.com)                          | Parametric pear-shaped diamonds, halo spacing, pavé beads and prong geometry              |
+| [yapCAD](https://github.com/rdevaul/yapCAD?utm_source=chatgpt.com)                                     | Python-based procedural 2D and 3D CAD                                                     |
+| [ezdxf](https://github.com/mozman/ezdxf?utm_source=chatgpt.com)                                        | Python library for creating actual editable CAD drawings in DXF format                    |
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+4
+
+**FusionJewelryToolkit is particularly relevant.** Its automatic prong generation uses neighboring gemstone positions, prong diameter ratios, distance constraints and paired-prong spacing. Its default prong diameter is 40% of the gemstone diameter, with a configurable range of 10–50%.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+JewelCraft also specifically accounts for curvature when positioning prongs around a row of gemstones, including making the inside prongs smaller where necessary.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+I didn't find a ready-made, dedicated 2D pear-halo pendant generator that does everything you want. The best approach is to apply these established geometric principles using Python and export real CAD-compatible drawings.
+
+## **2. Upgraded 2D CAD model**
+
+I've rebuilt both designs using smooth cubic Bézier curves, mathematically positioned shared prongs, wider clearances and a continuous outer metal boundary.
+
+**This is generated entirely through Python, not AI image generation.**
+
+The upper shoulders are now smooth, the center stones retain their exact IGI length and width, and both versions have exactly 21 halo diamonds and 42 shared setting beads.
+
+The model also maintains bilateral symmetry and equal center-to-center spacing between neighboring melee diamonds.
+
+## **3. Revised measurements**
+
+| Specification                       | 1.04 ct      | 1.51 ct      |
+| ----------------------------------- | ------------ | ------------ |
+| Center length                       | 8.75 mm      | 10.19 mm     |
+| Center width                        | 5.23 mm      | 5.81 mm      |
+| Center depth                        | 3.33 mm      | 3.61 mm      |
+| Halo diamonds                       | 21           | 21           |
+| **Melee diameter**                  | **1.20 mm**  | **1.40 mm**  |
+| **Center-to-halo gap**              | **0.35 mm**  | **0.40 mm**  |
+| Adjacent melee gap                  | 0.105 mm     | 0.101 mm     |
+| Shared bead diameter                | 0.36 mm      | 0.42 mm      |
+| Shared bead count                   | 42           | 42           |
+| Projected bead overlap onto diamond | 0.05 mm      | 0.05 mm      |
+| Minimum bead-to-center clearance    | 0.260 mm     | 0.254 mm     |
+| Minimum bead-to-bead clearance      | 0.290 mm     | 0.267 mm     |
+| Outer metal allowance               | 0.18 mm      | 0.18 mm      |
+| **Overall estimated height**        | **12.21 mm** | **14.15 mm** |
+| **Overall estimated width**         | **8.69 mm**  | **9.77 mm**  |
+
+The increased spacing actually allows us to return to our original proposed melee diameters of 1.2 mm and 1.4 mm without violating the 0.10 mm minimum interstone clearance selected for the model.
+
+## **4. Exact shared-prong positioning**
+
+Each neighboring pair of diamonds receives two shared beads. Consequently, each melee diamond is surrounded by four beads, but only 42 individual beads are required for the entire halo.
+
+The Python algorithm calculates their positions using circle-intersection mathematics, ensuring equal projected overlap onto both neighboring diamonds.
+
+Magnified geometry for the 1.51 ct design. Both shared beads overlap the neighboring melee girdles by a nominal 0.05 mm in projection.
+
+I programmatically verified that the modeled beads do not collide with the center diamond, unrelated melee stones or other beads.
+
+## **5. Comparison against our previous model**
+
+| Parameter            | Previous           | Upgraded                   |
+| -------------------- | ------------------ | -------------------------- |
+| Pear outline         | Interpolated trace | Smooth Bézier curves       |
+| Center clearance     | 0.15 mm            | 0.35–0.40 mm               |
+| Melee sizes          | 1.1 / 1.3 mm       | 1.2 / 1.4 mm               |
+| Prong positioning    | None               | 42 calculated shared beads |
+| Metal allowance      | 0.15 mm            | 0.18 mm                    |
+| CAD export           | SVG                | SVG and DXF                |
+| Collision validation | Stones             | Stones and shared beads    |
+
+I think the new proportions are considerably closer to your inspiration, particularly with the visible platinum border separating the pink and white diamonds.
+
+## **6. Download the actual CAD files**
+
+**Pear Halo CAD V2**
+
+Python source, editable DXF files, SVGs, PNG diagrams and exact X/Y coordinates for every diamond and bead.
+
+Download complete ZIP⁠
+
+**1.04 ct version**\
+PNG diagram⁠ · DXF CAD⁠ · SVG⁠
+
+**1.51 ct version**\
+PNG diagram⁠ · DXF CAD⁠ · SVG⁠
+
+**Model source**\
+Python code⁠ · Coordinates CSV⁠
+
+The DXF files can be imported directly into Rhino or other compatible CAD software at their actual millimeter dimensions.
+
+I used ezdxf for the CAD export and independently implemented the jewelry placement algorithms rather than copying code from the other repositories.
+
+## **7. What I would send Fannie now**
+
+I created a more detailed 2D CAD reference based on the original inspiration and the actual IGI diamond dimensions.
+
+For the 1.04ct:\
+• 21 × 1.2mm halo diamonds\
+• Approximately 0.35mm spacing between the center stone and halo\
+• Estimated overall dimensions: 12.21 × 8.69mm
+
+For the 1.51ct:\
+• 21 × 1.4mm halo diamonds\
+• Approximately 0.40mm spacing between the center stone and halo\
+• Estimated overall dimensions: 14.15 × 9.77mm
+
+I'd like to maintain the shared-prong halo style and visible metal separation between the center and surrounding diamonds, similar to the original inspiration.
+
+Could you have your CAD designer review these proportions and provide a revised estimate for both sizes?
+
+**Important limitation:** The center outlines are smooth approximations, not scans of the actual diamonds. I selected the wider gaps, bead diameters and metal allowances as provisional design parameters. The model verifies front-facing geometry, but the jeweler still needs to validate the stone seats, center prongs, platinum thickness and structural integrity in 3D.
+
+Nevertheless, this is now a genuinely useful CAD starting point for her designer, rather than simply a reference image.

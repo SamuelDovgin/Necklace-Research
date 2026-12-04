@@ -29,6 +29,7 @@ a:focus-visible { outline: 2px solid #8d6525; outline-offset: 4px; }
 nav { display: flex; gap: clamp(12px, 3vw, 32px); font-size: .9rem; font-weight: 600; }
 nav a { padding-block: 10px; }
 nav a:hover, .section-heading a:hover, .site-footer a:hover { text-decoration: underline; }
+.featured-nav { color: #713951; }
 
 .intro {
   position: relative;
@@ -105,6 +106,8 @@ h2 { margin: 0 0 14px; font-size: clamp(1.63rem, 3vw, 2.15rem); letter-spacing: 
   .wordmark { gap: 6px; font-size: .86rem; white-space: nowrap; }
   .wordmark img { width: 28px; height: 28px; }
   nav { gap: 10px; font-size: .8rem; }
+  .hub-nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; line-height: 1.25; }
+  .hub-nav a { padding-block: 5px; }
   .intro { grid-template-columns: 1fr; margin-block: 16px 26px; }
   .intro-copy { padding: 25px 21px; }
   .intro p { margin-block: 14px 16px; }

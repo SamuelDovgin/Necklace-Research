@@ -2,6 +2,14 @@
 
 A dated record of what I studied, what I learned, what I decided, and what I still need to check. Earlier entries were reconstructed from dated files in the archive.
 
+## 2026-12-04 — Refined the pink pear halo CAD
+
+Kept exactly 21 white melee on each design and added a pointed platinum rim, 21 tapered halo seats and an open back with eight gallery windows.
+
+- The 1.04 ct uses 1.20 mm melee. The 1.51 ct uses 1.40 mm melee.
+- The Dec 1 Tonglin quote priced 28 and 38 melee and included a 1.20 mm cross chain. Get a new quote that separates the center stone, melee and finished metal weights of the pendant and chain.
+- [CAD viewer, specifications and quote review](pear-halo-cad/index.html)
+
 ## 2026-11-15 — Reconciled Tonglin’s 2.04 ct oval pendant quote
 
 Archived the Nov 13 pricing note and logged $474.49 before freight, up $26.61 on the stone line.

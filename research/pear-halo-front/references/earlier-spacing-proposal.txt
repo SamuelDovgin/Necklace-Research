@@ -1,0 +1,147 @@
+Yes — there should be space for the setting. The previous image didn't accurately account for that.
+
+I've now built a **mathematical 2D CAD-style model using Python, SciPy and Shapely**, rather than AI image generation. I traced the pear outline from your original inspiration, scaled it to the IGI dimensions, and calculated the positioning of exactly 21 circular halo diamonds.
+
+## **1. Actual scaled diagrams**
+
+Individual high-resolution diagrams:
+
+- 1.04 ct diamond layout⁠
+- 1.51 ct diamond layout⁠
+
+Both diagrams use the same millimeter scale. Every halo diamond is individually numbered, and the distances between the stone edges are mathematically calculated.
+
+## **2. Calculated dimensions**
+
+I used three provisional design requirements:
+
+- **0.15 mm** clearance between the center diamond and halo diamonds.
+- **0.10 mm minimum** clearance between adjacent halo diamonds.
+- **0.15 mm** additional outer metal allowance.
+
+These are planning assumptions to allow room for setting, not definitive manufacturing tolerances.
+
+| Measurement                                    | 1.04 ct      | 1.51 ct      |
+| ---------------------------------------------- | ------------ | ------------ |
+| Center length                                  | 8.75 mm      | 10.19 mm     |
+| Center width                                   | 5.23 mm      | 5.81 mm      |
+| Center depth                                   | 3.33 mm      | 3.61 mm      |
+| Halo diamond count                             | 21           | 21           |
+| **Recommended melee diameter**                 | **1.10 mm**  | **1.30 mm**  |
+| Center-to-melee gap                            | 0.150 mm     | 0.150 mm     |
+| Melee-to-melee gap                             | 0.138 mm     | 0.120 mm     |
+| Maximum calculated melee diameter\*            | 1.144 mm     | 1.323 mm     |
+| Total stone layout height                      | 11.17 mm     | 12.99 mm     |
+| Total stone layout width                       | 7.73 mm      | 8.71 mm      |
+| **Estimated height including outer allowance** | **11.55 mm** | **13.39 mm** |
+| **Estimated width including outer allowance**  | **8.03 mm**  | **9.01 mm**  |
+
+\*While maintaining at least 0.10 mm between adjacent melee diamonds and 0.15 mm from the center stone.
+
+## **3. How much space should there be for the setting?**
+
+Magnified conceptual illustration of the clearances. Gray dots indicate possible setting-bead locations, not engineered prong dimensions.
+
+The metal doesn't necessarily need to occupy the entire gap at the girdle level. Shared prongs and pavé beads can emerge from the supporting metal beneath the diamonds.
+
+However, the stones should not geometrically overlap. The jeweler also needs sufficient metal beneath them to cut secure seats.
+
+## **4. Testing different melee diameters**
+
+This is where the mathematical model becomes particularly useful. I tested several diamond diameters while keeping the center-to-halo clearance fixed at 0.15 mm and the count fixed at 21.
+
+| Melee diameter | 1.04 ct: gap | 1.51 ct: gap |
+| -------------- | ------------ | ------------ |
+| 1.0 mm         | 0.223 mm     | 0.375 mm     |
+| 1.1 mm         | **0.138 mm** | 0.290 mm     |
+| 1.2 mm         | 0.052 mm     | 0.205 mm     |
+| 1.3 mm         | −0.033 mm    | **0.120 mm** |
+| 1.4 mm         | −0.118 mm    | 0.035 mm     |
+| 1.5 mm         | −0.203 mm    | −0.051 mm    |
+
+Negative numbers indicate physical overlap in the model.
+
+**This changes my earlier recommendation slightly.** The 1.2 mm and 1.4 mm options technically fit around their respective center stones, but they leave very little clearance between the melee diamonds.
+
+## **5. Interactive gap calculator**
+
+You can experiment with different melee sizes and center-stone clearances below. This uses a local approximation of the calculated geometry to estimate the resulting gap.
+
+1.04 ct1.51 ct
+
+Melee diameter
+
+**1.10 mm**
+
+Center-to-halo clearance
+
+**0.15 mm**
+
+Interactive schematic preview; use the downloadable Python model for precise coordinates.
+
+Estimated melee gap
+
+# **0.138 mm**
+
+Halo count
+
+# **21 stones**
+
+Meets the selected geometric clearance requirements.
+
+Approximate outer height
+
+11.55 mm
+
+
+
+Approximate outer width
+
+8.03 mm
+
+
+
+Reset recommended dimensions
+
+## **6. Why Fannie's quotation doesn't fit the inspiration**
+
+Her quotation specifies:
+
+|         | Fannie's quote | Calculated inspiration layout |
+| ------- | -------------- | ----------------------------- |
+| 1.04 ct | 28 × 1.3 mm    | 21 × 1.1 mm                   |
+| 1.51 ct | 38 × 1.3 mm    | 21 × 1.3 mm                   |
+
+For example, 38 diamonds measuring 1.3 mm require at least **49.4 mm of cumulative center-to-center spacing** even without gaps. The calculated halo centerline perimeter around the larger diamond is only approximately **30.04 mm**.
+
+That is a substantial geometric discrepancy for a close-fitting single halo. I would definitely ask her designer to recalculate.
+
+## **7. Complete modeling files**
+
+I've included the actual Python code, vector diagrams and CSV files containing the X/Y millimeter coordinates of every halo diamond and its calculated clearance.
+
+**Complete 2D jewelry geometry model**
+
+Python source, SVG, PNG, stone coordinates and pear outline coordinates
+
+Download complete model
+
+Python source code⁠ · Exact modeled stone coordinates⁠
+
+## **8. What I would send Fannie**
+
+I modeled the halo proportions from my original inspiration picture using the actual IGI diamond measurements and approximately 21 surrounding diamonds.
+
+For the 1.04ct, I calculated approximately 21 × 1.1mm diamonds.
+
+For the 1.51ct, I calculated approximately 21 × 1.3mm diamonds.
+
+This allows approximately 0.15mm between the center stone and halo, and 0.12–0.14mm between adjacent halo diamonds.
+
+I've attached the scaled diagrams. Could you have your CAD designer check whether these proportions and clearances are suitable for the platinum setting and revise the estimated quotation accordingly?
+
+I want to maintain the proportions and number of halo diamonds from the original inspiration as closely as possible.
+
+The remaining limitation is that the pear outline is traced from your inspiration image rather than a precision scan of the actual diamonds. The IGI length and width are modeled accurately, but their exact shoulder curvature may differ.
+
+**This is a much better starting point for Fannie's CAD designer than the previous photorealistic render**, because every stone has a defined diameter, position and measurable clearance.

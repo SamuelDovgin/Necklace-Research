@@ -7,6 +7,7 @@ A running research notebook for sourcing diamonds and jewelry, investigating sup
 | I want to… | Open |
 | --- | --- |
 | Browse the whole archive | [Research hub](index.html) |
+| Inspect the pink pear pendant in 3D and compare the 21-stone spec to the quote | [Pink pear CAD](research/pear-halo-cad/index.html) |
 | See what I studied or decided recently | [Research journal](research/journal.md) |
 | Look up loose-diamond inventory and stone details | [Diamond sourcing](research/diamond-sourcing.md) |
 | Research a seller or manufacturer | [Searchable supplier directory](research/supplier-directory.html) and [reusable sourcing workflow](research/suppliers-and-manufacturers.md) |
