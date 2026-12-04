@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Inspect the two Pink Pear Halo pendant CAD models, compare their IGI stones, and review the PT950 quotation.">
+  <meta name="description" content="Inspect the Pink Pear Halo pendant CAD in ten halo options, compare the two IGI stones, and review the PT950 quotation.">
   <title>Pink Pear Halo Pendant | Chain Notes</title>
   <link rel="icon" href="../../necklace-rfq-package/dashboard/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../hub.css">
   <link rel="stylesheet" href="pendant.css">
+  <script src="variants.js" defer></script>
   <script src="pendant.js" defer></script>
   <script src="../../site-router.js" defer></script>
 </head>
@@ -29,26 +30,34 @@
       <div class="hero-copy">
         <p class="eyebrow">PT950 · Lab-grown diamond</p>
         <h1 id="title">Pink pear<br>halo pendant</h1>
-        <p class="hero-summary">A pointed platinum setting with exactly 21 white diamonds on a bevelled halo, an open pear-shaped back, and two integrated chain eyes.</p>
+        <p class="hero-summary">A pointed platinum setting whose white diamond halo runs to the edge, with a flat open back and two integrated chain eyes. Choose the stone and the number of halo diamonds.</p>
         <div class="controls" id="controls" hidden>
-          <div class="size-buttons" role="group" aria-label="Center stone size">
-            <button type="button" data-size="104" aria-pressed="false">1.04 ct</button>
-            <button type="button" data-size="151" aria-pressed="true">1.51 ct</button>
+          <div class="control">
+            <span class="control-label" id="stone-label">Center stone</span>
+            <div class="size-buttons" role="group" aria-labelledby="stone-label">
+              <button type="button" data-size="104" aria-pressed="false">1.04 ct</button>
+              <button type="button" data-size="151" aria-pressed="true">1.51 ct</button>
+            </div>
+          </div>
+          <div class="control">
+            <span class="control-label" id="halo-label">Halo diamonds</span>
+            <div class="size-buttons halo-buttons" id="halo-buttons" role="group" aria-labelledby="halo-label"></div>
           </div>
         </div>
         <dl class="hero-measures" id="model-specs" aria-label="Selected model">
           <div><dt>Center stone</dt><dd id="selected-center">1.51 ct · VVS2</dd></div>
-          <div><dt>Body H × W × D</dt><dd id="selected-body">13.96 × 9.58 × 3.96 mm</dd></div>
-          <div><dt>White halo</dt><dd id="selected-halo">21 × 1.40 mm</dd></div>
+          <div><dt>White halo</dt><dd id="selected-halo">21 × 1.40 mm · 0.22 ct</dd></div>
+          <div><dt>Body H × W × D</dt><dd id="selected-body">13.16 × 8.84 × 3.91 mm</dd></div>
+          <div><dt>Platinum</dt><dd id="selected-metal">0.99 g</dd></div>
         </dl>
         <div class="hero-actions">
-          <a class="primary-button" id="selected-blend" href="cad/pear-151-full.blend" download>Download Blender</a>
-          <a class="quiet-link" href="pink-pear-halo-cad.zip" download>Full CAD package</a>
+          <a class="primary-button" id="selected-blend" href="cad/pear-151-21-full.blend" download>Download Blender</a>
+          <a class="quiet-link" id="selected-stl" href="cad/pear-151-21-metal-mm.stl" download>Metal STL</a>
         </div>
       </div>
       <div class="viewer">
         <div class="view-screen" id="view-screen">
-          <img id="render" src="assets/pear-151-front.webp" width="980" height="1050" alt="1.51 ct pink pear pendant from the front" fetchpriority="high">
+          <img id="render" src="assets/pear-151-21-front.webp" width="980" height="1050" alt="1.51 ct pink pear pendant with a 21-stone halo, front" fetchpriority="high">
         </div>
         <div class="view-footer">
           <div class="view-buttons" id="view-buttons" role="group" aria-label="Viewing angle" hidden>
@@ -67,70 +76,84 @@
       <div class="section-intro"><h2 id="specs-title">Stones and setting</h2><p>Both IGI reports describe Fancy Vivid Pink CVD pear modified brilliants, with Excellent polish and symmetry, pointed culets, and indications of post-growth treatment.</p></div>
       <div class="table-wrap" role="region" aria-label="Stone and pendant specifications" tabindex="0">
         <table class="data-table">
-          <thead><tr><th scope="col">Specification</th><th scope="col">1.04 ct</th><th scope="col">1.51 ct</th></tr></thead>
+          <thead><tr><th scope="col">Specification <small id="spec-halo">With a halo of 21</small></th><th scope="col">1.04 ct</th><th scope="col">1.51 ct</th></tr></thead>
           <tbody>
             <tr><th scope="row">IGI report</th><td><a href="https://www.igi.org/Verify-Your-Report/?r=LG846655887">LG846655887</a><small>Oct 24, 2026</small></td><td><a href="https://www.igi.org/Verify-Your-Report/?r=LG825670063">LG825670063</a><small>Aug 26, 2026</small></td></tr>
             <tr><th scope="row">Center L × W × D</th><td>8.75 × 5.23 × 3.33 mm</td><td>10.19 × 5.81 × 3.61 mm</td></tr>
             <tr><th scope="row">Clarity · fluorescence</th><td>VS1 · Strong</td><td>VVS2 · Slight</td></tr>
             <tr><th scope="row">Table / crown / pavilion</th><td>60% / 13% / 46%</td><td>65% / 12% / 46%</td></tr>
             <tr><th scope="row">Modelled girdle · center weight</th><td>0.24 mm · 1.040 ct</td><td>0.24 mm · 1.510 ct</td></tr>
-            <tr class="decision"><th scope="row">White round melee</th><td>21 × 1.20 mm</td><td>21 × 1.40 mm</td></tr>
-            <tr><th scope="row">Halo lean</th><td>20°</td><td>20°</td></tr>
-            <tr><th scope="row">Center-to-halo / melee gap</th><td>0.35 / 0.12 mm</td><td>0.40 / 0.12 mm</td></tr>
-            <tr><th scope="row">Shared setting beads</th><td>42 × 0.36 mm</td><td>42 × 0.42 mm</td></tr>
-            <tr><th scope="row">Center claws</th><td>5 × 0.71 mm wide</td><td>5 × 0.78 mm wide</td></tr>
-            <tr><th scope="row">Body H × W × D</th><td>12.04 × 8.52 × 3.68 mm</td><td>13.96 × 9.58 × 3.96 mm</td></tr>
-            <tr><th scope="row">Culet to back</th><td>0.35 mm</td><td>0.35 mm</td></tr>
-            <tr><th scope="row">Width across both eyes</th><td>8.53 mm</td><td>9.23 mm</td></tr>
-            <tr><th scope="row">Metal-only CAD volume</th><td>46.11 mm³</td><td>62.49 mm³</td></tr>
-            <tr><th scope="row">Pendant metal estimate <small>Assuming Pt950Ru, 20.70 g/cm³</small></th><td>0.95 g</td><td>1.29 g</td></tr>
+            <tr class="decision"><th scope="row">White round melee</th><td data-spec="melee" data-stone="104">21 × 1.20 mm</td><td data-spec="melee" data-stone="151">21 × 1.40 mm</td></tr>
+            <tr><th scope="row">Halo weight, modelled</th><td data-spec="carats" data-stone="104">0.14 ct</td><td data-spec="carats" data-stone="151">0.22 ct</td></tr>
+            <tr><th scope="row">Pear to halo / melee to melee</th><td data-spec="gaps" data-stone="104">0.10 / 0.06 mm</td><td data-spec="gaps" data-stone="151">0.10 / 0.04 mm</td></tr>
+            <tr><th scope="row">Platinum outside the halo stones</th><td data-spec="rim" data-stone="104">0.03 mm</td><td data-spec="rim" data-stone="151">0.03 mm</td></tr>
+            <tr><th scope="row">Halo lean</th><td data-spec="lean" data-stone="104">8°</td><td data-spec="lean" data-stone="151">8°</td></tr>
+            <tr><th scope="row">Shared setting beads</th><td data-spec="beads" data-stone="104">42 × 0.36 mm</td><td data-spec="beads" data-stone="151">42 × 0.42 mm</td></tr>
+            <tr><th scope="row">Center claws</th><td data-spec="claws" data-stone="104">5 × 0.55 mm wide</td><td data-spec="claws" data-stone="151">5 × 0.61 mm wide</td></tr>
+            <tr><th scope="row">Body H × W × D</th><td data-spec="body" data-stone="104">11.33 × 7.82 × 3.63 mm</td><td data-spec="body" data-stone="151">13.16 × 8.84 × 3.91 mm</td></tr>
+            <tr><th scope="row">Flat back <small>Thickness · gap to the halo</small></th><td data-spec="back" data-stone="104">0.45 · 1.07 mm</td><td data-spec="back" data-stone="151">0.45 · 1.16 mm</td></tr>
+            <tr><th scope="row">Culet to back</th><td data-spec="culet" data-stone="104">0.30 mm</td><td data-spec="culet" data-stone="151">0.30 mm</td></tr>
+            <tr><th scope="row">Across both chain eyes</th><td data-spec="eyes" data-stone="104">7.63 mm</td><td data-spec="eyes" data-stone="151">8.19 mm</td></tr>
+            <tr><th scope="row">Metal-only CAD volume</th><td data-spec="volume" data-stone="104">35.07 mm³</td><td data-spec="volume" data-stone="151">47.69 mm³</td></tr>
+            <tr><th scope="row">Pendant metal estimate <small>Assuming Pt950Ru, 20.70 g/cm³</small></th><td data-spec="grams" data-stone="104">0.73 g</td><td data-spec="grams" data-stone="151">0.99 g</td></tr>
           </tbody>
         </table>
       </div>
+      <div class="options" id="options" hidden>
+        <h3 id="options-title">Halo options for the 1.51 ct</h3>
+        <div class="table-wrap" role="region" aria-labelledby="options-title" tabindex="0">
+          <table class="data-table options-table">
+            <thead><tr><th scope="col">Halo</th><th scope="col">Melee</th><th scope="col">Halo weight</th><th scope="col">Pear to halo / between stones</th><th scope="col">Body H × W</th><th scope="col">Platinum</th></tr></thead>
+            <tbody id="options-rows"></tbody>
+          </table>
+        </div>
+      </div>
+      <figure class="options-sheet">
+        <a id="options-link" href="assets/pink-pear-151-halo-options.png"><img id="options-image" src="assets/pink-pear-151-halo-options.webp" width="1958" height="1778" alt="The 1.51 ct pendant with halos of 21, 23, 25, 27 and 29 diamonds, each from the front, the side and the back at the same scale" loading="lazy" decoding="async"></a>
+        <figcaption>Every halo option at the same scale. The melee are stock sizes in 0.05 mm steps, the largest that close the halo 0.10 mm from the pear.</figcaption>
+      </figure>
       <div class="construction">
         <figure>
-          <img src="assets/pear-151-rear.webp" width="980" height="1050" alt="Rear CAD render showing the pear opening, eight ribs and eight gallery windows" loading="lazy" decoding="async">
-          <figcaption>1.51 ct · Open back</figcaption>
+          <img id="construction-image" src="assets/pear-151-21-side.webp" width="980" height="1050" alt="Side CAD render showing the pink stone standing above the halo and the flat back frame held clear of it on struts" loading="lazy" decoding="async">
+          <figcaption id="construction-caption">1.51 ct · Side</figcaption>
         </figure>
         <div>
-          <h3>Bevelled halo, bowed open back</h3>
-          <p>The halo leans 20° away from the center stone and closes over the point in one smooth curve. The back sits 0.35 mm behind the culet and bows up to meet the halo at the point and the base, so the pendant is 3.68 or 3.96 mm deep. The rear has a pear-shaped center opening and eight windows between eight ribs.</p>
-          <p>Both designs use five center claws and two shoulder eyes with 1.25 mm clear openings. The inspiration shows a fine 0.8–1.0 mm cable chain. Tonglin quoted a 1.20 mm cross chain.</p>
-          <p class="note">The girdle outlines are traced from the supplier’s photographs of the two stones and scaled to the IGI length and width. Claws and beads are drawn as set, and the pendant files include the chain eyes. Before casting, have the bench jeweler confirm the actual stone scans, seats, prongs, alloy, and attachment hardware.</p>
+          <h3>Halo set to the edge, flat open back</h3>
+          <p>The halo stones sit 0.10 mm from the pear and run to the outline. Only 0.03 mm of platinum shows outside each one, and the edge dips between each pair to the bead they share. Every halo stone leans 8° away from the center, and the pear’s girdle stands 0.11 mm above the highest point of the halo.</p>
+          <p>The back is one flat frame, 0.45 mm thick, with its rear face 0.30 mm behind the culet. Nine struts hold it about a millimeter clear of the halo all the way round, so nothing bends up into the halo at the point or the base. It has a pear-shaped center opening and eight windows between eight ribs.</p>
+          <p>Every option uses five center claws and two shoulder eyes with 1.25 mm clear openings. The inspiration shows a fine 0.8–1.0 mm cable chain. Tonglin quoted a 1.20 mm cross chain.</p>
+          <p class="note">The girdle outlines are traced from the supplier’s photographs of the two stones and scaled to the IGI length and width. Claws, beads and the 0.03 mm edge are drawn as set, so a casting model needs setting allowance and the seats cut at the bench. Before casting, have the bench jeweler confirm the actual stone scans, seats, prongs, alloy, and attachment hardware.</p>
         </div>
       </div>
       <div class="downloads">
         <div>
-          <h3>1.04 ct files</h3>
-          <a href="cad/pear-104-full.blend" download>Blender</a>
-          <a href="cad/pear-104-metal-mm.stl" download>Metal STL (mm)</a>
-          <a href="cad/pear-104-front.dxf" download>Front DXF</a>
-          <a href="cad/pear-104-rear.dxf" download>Rear DXF</a>
-          <a href="cad/pear-104-melee.csv" download>Prong coordinates</a>
-          <a href="assets/pear-104-plate.png">View sheet</a>
-          <a href="assets/inspiration-104.jpg">Inspiration</a>
+          <h3 id="files-title">1.51 ct · 21 × 1.40 mm files</h3>
+          <a data-file="cad/pear-ID-full.blend" href="cad/pear-151-21-full.blend" download>Blender</a>
+          <a data-file="cad/pear-ID-metal-mm.stl" href="cad/pear-151-21-metal-mm.stl" download>Metal STL (mm)</a>
+          <a data-file="cad/pear-ID-front.dxf" href="cad/pear-151-21-front.dxf" download>Front DXF</a>
+          <a data-file="cad/pear-ID-rear.dxf" href="cad/pear-151-21-rear.dxf" download>Rear DXF</a>
+          <a data-file="cad/pear-ID-melee.csv" href="cad/pear-151-21-melee.csv" download>Prong coordinates</a>
+          <a data-file="assets/pear-ID-plate.png" href="assets/pear-151-21-plate.png">View sheet</a>
+          <a data-file="assets/inspiration-STONE.jpg" href="assets/inspiration-151.jpg">Inspiration</a>
         </div>
         <div>
-          <h3>1.51 ct files</h3>
-          <a href="cad/pear-151-full.blend" download>Blender</a>
-          <a href="cad/pear-151-metal-mm.stl" download>Metal STL (mm)</a>
-          <a href="cad/pear-151-front.dxf" download>Front DXF</a>
-          <a href="cad/pear-151-rear.dxf" download>Rear DXF</a>
-          <a href="cad/pear-151-melee.csv" download>Prong coordinates</a>
-          <a href="assets/pear-151-plate.png">View sheet</a>
-          <a href="assets/inspiration-151.jpg">Inspiration</a>
+          <h3>Every option</h3>
+          <a href="assets/pink-pear-104-halo-options.png">1.04 ct halo options</a>
+          <a href="assets/pink-pear-151-halo-options.png">1.51 ct halo options</a>
+          <a href="pendant.json">Generator settings</a>
+          <a href="../../markdown-viewer.html?file=research%2Fpear-halo-cad%2FREADME.md">How to rebuild</a>
         </div>
       </div>
     </section>
 
     <section id="quote" class="page-section" aria-labelledby="quote-title">
-      <div class="section-intro"><h2 id="quote-title">Tonglin quote and 21-stone re-quote</h2><p>Tonglin’s Dec 1, 2026 quote includes D–F, VS–VVS white melee and a 1.20 mm cross chain. It specifies a 40% deposit and estimates 7–10 working days after payment and CAD confirmation.</p></div>
+      <div class="section-intro"><h2 id="quote-title">Tonglin quote and re-quote</h2><p>Tonglin’s Dec 1, 2026 quote includes D–F, VS–VVS white melee and a 1.20 mm cross chain. It specifies a 40% deposit and estimates 7–10 working days after payment and CAD confirmation.</p></div>
       <div class="table-wrap" role="region" aria-label="Original itemized quote in US dollars" tabindex="0">
         <table class="data-table quote-table">
           <thead><tr><th scope="col">Original quote</th><th scope="col">1.04 ct</th><th scope="col">1.51 ct</th></tr></thead>
           <tbody>
             <tr><th scope="row">White melee quoted</th><td>28 × 1.30 mm</td><td>38 × 1.30 mm</td></tr>
-            <tr class="decision"><th scope="row">Re-quote requirement</th><td>21 × 1.20 mm</td><td>21 × 1.40 mm</td></tr>
+            <tr class="decision"><th scope="row">Re-quote requirement</th><td data-spec="melee" data-stone="104">21 × 1.20 mm</td><td data-spec="melee" data-stone="151">21 × 1.40 mm</td></tr>
             <tr><th scope="row">Quoted necklace weight</th><td>5.00 g</td><td>5.80 g</td></tr>
             <tr><th scope="row">PT950 metal</th><td>$273.89</td><td>$317.72</td></tr>
             <tr><th scope="row">All diamonds</th><td>$274.52</td><td>$385.81</td></tr>
@@ -145,7 +168,8 @@
       <div class="estimate">
         <div>
           <h3>Re-quote estimate</h3>
-          <p>At $2–3 per originally quoted 1.30 mm stone and unchanged metal weight, the model gives about <strong>$624–635</strong> for 1.04 ct and <strong>$787–799</strong> for 1.51 ct before shipping.</p>
+          <p>At $2–3 per originally quoted 1.30 mm stone and unchanged metal weight, the 21-stone halos come to about <strong>$624–635</strong> for 1.04 ct and <strong>$787–799</strong> for 1.51 ct before shipping.</p>
+          <p id="estimate-halo" hidden></p>
           <p class="note">The quote groups all diamonds together. This estimate uses the implied $0.923 setting charge per removed stone and scales melee cost by diameter cubed. Weight savings apply the quote’s metal and general labor rate of about $66.75/g.</p>
         </div>
         <form id="estimate-form" hidden>
@@ -174,7 +198,7 @@
       </div>
       <aside class="rfq" aria-labelledby="rfq-title">
         <h3 id="rfq-title">Re-quote brief</h3>
-        <p>Please quote exactly 21 halo diamonds per pendant. Use 1.20 mm melee for IGI LG846655887 and 1.40 mm melee for IGI LG825670063. Keep the pointed PT950 halo, paired shared prongs, open back and two shoulder chain attachments shown in the CAD. Itemize the center stone, melee, setting, labor, CAD, and freight. Please break out the estimated finished platinum weights and prices of the pendant and chain, and confirm the 1.20 mm chain’s end-link fit.</p>
+        <p><span id="rfq-halo">Please quote 21 halo diamonds per pendant: 1.20 mm melee for IGI LG846655887 and 1.40 mm melee for IGI LG825670063.</span> Set the halo stones 0.10 mm from the pear and out to the edge, with no platinum border outside them beyond the shared prongs. Keep the pointed PT950 halo, paired shared prongs, flat open back and two shoulder chain attachments shown in the CAD. Itemize the center stone, melee, setting, labor, CAD, and freight. Please break out the estimated finished platinum weights and prices of the pendant and chain, and confirm the 1.20 mm chain’s end-link fit.</p>
       </aside>
     </section>
   </main>

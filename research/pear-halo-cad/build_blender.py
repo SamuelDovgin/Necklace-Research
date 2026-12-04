@@ -4,7 +4,8 @@ Run after build_solids.py:
 
     blender --background --python-exit-code 2 --python build_blender.py
 
-Options after "--": 104 or 151, any of front angle side rear, --preview.
+Options after "--": variant names such as 104-29, any of front angle side rear, --preview.
+--preview renders quickly into cad/build/previews and writes no .blend or GLB.
 """
 import json
 import math
@@ -19,6 +20,8 @@ from mathutils import Matrix, Vector
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "cad"
 ART = ROOT / "assets"
+RENDERS = OUT / "build" / "renders"       # full renders; make_plates.py turns them into the page's images
+PREVIEWS = OUT / "build" / "previews"
 VIEWS = {
     "front": (0, 0, 1),
     "angle": (.70, .10, .70),
@@ -27,12 +30,15 @@ VIEWS = {
 }
 PARTS = [  # name in the solids bundle, object name
     ("rail", "Halo rail and centre seat"),
-    ("prongs", "42 shared prongs"),
-    ("claws", "5 centre claws"),
-    ("gallery", "Open gallery"),
+    ("prongs", "{prongs} shared beads"),
+    ("claws", "{claws} centre claws"),
+    ("gallery", "Flat back frame and {struts} struts"),
     ("eyes", "2 chain eyes"),
 ]
 SHARP = math.radians(38)
+WORLD = .38               # strength of the even studio light
+LENS_CARD = 20            # mm: a dark card around the lens, for the views that face the stones
+CARD_VIEWS = ("front", "angle")
 
 
 def group(name, parent=None):
@@ -179,7 +185,7 @@ def setup_stage():
     scene.world.use_nodes = True
     world = scene.world.node_tree.nodes.get("Background")
     world.inputs["Color"].default_value = (.93, .90, .94, 1)
-    world.inputs["Strength"].default_value = .62
+    world.inputs["Strength"].default_value = WORLD
     background = pbr("Backdrop", (.79, .75, .76), 0, .78)
     shader = background.node_tree.nodes.get("Principled BSDF")
     shader.inputs["Emission Color"].default_value = (.72, .66, .69, 1)
@@ -193,6 +199,14 @@ def setup_stage():
     cam = bpy.data.objects.new("CAD viewing camera", camera)
     stage.objects.link(cam)
     scene.camera = cam
+    # A diamond seen face-up mirrors whatever is behind the viewer.  Without something dark
+    # there the halo stones come out as pale as the metal around them.
+    card = pbr("Lens card", (.012, .012, .014), 0, 1)
+    half = LENS_CARD / 2
+    corners = np.array([(-half, -half, 0), (half, -half, 0), (half, half, 0), (-half, half, 0)], np.float32)
+    lens = mesh_object("Lens card", corners, [(0, 1, 2), (0, 2, 3)], stage, card, smooth=False)
+    lens.visible_camera = lens.visible_shadow = False
+    lens.hide_viewport = True
     lights = []
     for name, pos, energy, size, shape in [
         ("Key softbox", (-6, 7, 11), 1850, 9, "DISK"),
@@ -209,11 +223,11 @@ def setup_stage():
         ob = bpy.data.objects.new(name, light)
         stage.objects.link(ob)
         lights.append((ob, pos))
-    return stage, cam, ground, lights
+    return stage, cam, ground, lens, lights
 
 
 def orient_stage(stage, view, center):
-    coll, cam, ground, lights = stage
+    coll, cam, ground, lens, lights = stage
     front = Vector(VIEWS[view]).normalized()
     side = Vector((0, 1, 0)).cross(front).normalized()
     up = front.cross(side)
@@ -222,6 +236,9 @@ def orient_stage(stage, view, center):
     cam.rotation_euler = orientation
     ground.location = center - front * 8.0
     ground.rotation_euler = orientation
+    lens.location = center + front * 44
+    lens.rotation_euler = orientation
+    lens.hide_render = view not in CARD_VIEWS   # a flat back facing the lens would mirror the card
     for ob, (x, y, z) in lights:
         ob.location = center + side * x + up * y + front * z
         ob.rotation_euler = (center - ob.location).to_track_quat("-Z", "Y").to_euler()
@@ -284,15 +301,18 @@ def notes(model, measures):
         f"girdle {centre['girdle_mm']:.2f} mm, pointed culet.",
         f"               Modelled weight {centre['carats_modelled']:.3f} ct.  Outline traced from the supplier photograph.",
         f"Halo           {measures['melee_count']} x {measures['melee_diameter']:.2f} mm round, leaning out "
-        f"{measures['halo_tilt_deg']:.0f} degrees, pitch {measures['melee_pitch']:.3f} mm.",
-        f"Clearances     centre to melee {measures['center_clearance_min']:.3f} mm, melee to melee "
-        f"{measures['melee_clearance']:.3f} mm, seats {measures['seat_clearance']:.3f} mm.",
+        f"{measures['halo_tilt_deg']:.0f} degrees, pitch {measures['melee_pitch']:.3f} mm, {model['setting']['rim_style']} edge "
+        f"{model['setting']['rim']:.2f} mm outside the girdles.",
+        f"Gaps           pear girdle to halo {measures['center_margin']:.2f} mm seen from the front, melee to melee "
+        f"{measures['melee_spacing']:.3f} mm, seats cut {measures['seat_clearance']:.3f} mm clear.",
+        f"Centre height  girdle {measures['stone_above_halo']:.2f} mm above the halo stones, table "
+        f"{measures['crown_above_halo']:.2f} mm above them.",
         f"Setting        {measures['prongs']} shared prongs {measures['prong_diameter']:.2f} mm, "
         f"{measures['claws']} centre claws {measures['claw_width']:.2f} mm wide reaching {measures['claw_reach']:.2f} mm.",
         f"Body           {measures['body_height']:.2f} x {measures['body_width']:.2f} mm, "
         f"{measures['overall_depth']:.2f} mm deep, table to back {measures['table_to_back']:.2f} mm.",
-        f"Gallery        back {measures['back_thickness']:.2f} mm thick, {measures['culet_cover']:.2f} mm behind the culet, "
-        f"rising {measures['back_rise_point']:.2f} mm at the point and {measures['back_rise_base']:.2f} mm at the base.",
+        f"Back           flat frame {measures['back_thickness']:.2f} mm thick, {measures['culet_cover']:.2f} mm behind the culet, "
+        f"{measures['back_gap']:.2f} mm clear of the halo all the way round, on {measures['struts']} struts.",
         f"Chain eyes     2 x {measures['eye_bore']:.2f} mm bore, {measures['eye_span']:.2f} mm across the pair.",
         f"Metal          {measures['metal_volume_mm3']:.1f} mm3, {measures['metal_mass_g']:.2f} g in Pt950Ru at 20.7 g/cm3.",
         "",
@@ -313,8 +333,7 @@ def build(model, preview, view_list):
                   bpy.data.worlds):
         for item in list(block):
             block.remove(item)
-    key = model["key"]
-    name = f"pear-{key}"
+    name = f"pear-{model['key']}"
     bundle = np.load(OUT / "build" / f"{name}-parts.npz")
     measures = json.loads((OUT / f"{name}-measurements.json").read_text())
     scene.unit_settings.system = "METRIC"
@@ -336,11 +355,12 @@ def build(model, preview, view_list):
     body["Volume mm3"] = measures["metal_volume_mm3"]
     body["Mass g (Pt950Ru)"] = measures["metal_mass_g"]
     for part, label in PARTS:
-        mesh_object(label, bundle[part + "_v"], bundle[part + "_f"], parts, metal)
+        mesh_object(label.format(**measures), bundle[part + "_v"], bundle[part + "_f"], parts, metal)
     mesh_object("Stone clearance, drill holes and azures", bundle["seats_v"], bundle["seats_f"], cutters, cutter)
     hide(parts)
     hide(cutters)
-    scene["Project"] = "Pink pear halo pendant with bevelled halo, five claws and open bowed gallery"
+    scene["Project"] = "Pink pear halo pendant: {rim} halo of {count} melee, talon claws, flat open back".format(
+        rim=model["setting"]["rim_style"], count=model["count"])
     scene["Measurements mm"] = json.dumps(measures)
     notes(model, measures)
 
@@ -379,12 +399,13 @@ def build(model, preview, view_list):
         mesh = light.data
         bpy.data.objects.remove(light, do_unlink=True)
         bpy.data.meshes.remove(mesh)
-        scene.render.filepath = f"//../assets/{name}-front.png"
+        scene.render.filepath = f"//build/renders/{name}-front.png"
         bpy.context.preferences.filepaths.save_version = 0
         bpy.ops.wm.save_as_mainfile(filepath=str(OUT / f"{name}-full.blend"), compress=True)
     for view in view_list:
         orient_stage(stage, view, center)
-        dest = Path(os.environ["PEAR_CAD_PREVIEW_DIR"]) if preview else ART
+        dest = Path(os.environ.get("PEAR_CAD_PREVIEW_DIR", PREVIEWS)) if preview else RENDERS
+        dest.mkdir(parents=True, exist_ok=True)
         scene.render.filepath = str(dest / f"{name}-{view}.png")
         bpy.ops.render.render(write_still=True)
 
@@ -392,6 +413,8 @@ def build(model, preview, view_list):
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     chosen = [v for v in VIEWS if v in args] or list(VIEWS)
-    for model in json.loads((OUT / "layout.json").read_text()):
-        if model["key"] in args or not ({"104", "151"} & set(args)):
+    models = json.loads((OUT / "layout.json").read_text())
+    named = {model["key"] for model in models} & set(args)
+    for model in models:
+        if model["key"] in named or not named:
             build(model, "--preview" in args, chosen)

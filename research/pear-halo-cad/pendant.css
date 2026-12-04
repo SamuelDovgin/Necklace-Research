@@ -21,7 +21,11 @@ body { background: var(--pendant-paper); }
 .size-buttons { width: fit-content; border: 1px solid var(--rose-line); padding: .18rem; border-radius: .54rem; background: #fff; }
 .size-buttons button { min-width: 4.8rem; }
 .size-buttons button[aria-pressed="true"] { background: var(--plum); color: #fff; }
-.size-buttons button:hover:not([aria-pressed="true"]), .view-buttons button:hover, .interactive-button:hover { background: var(--rose-wash); }
+.size-buttons button:disabled { color: #a3959b; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: .7rem 1.1rem; }
+.control-label { display: block; margin-bottom: .3rem; color: var(--muted); font-size: .875rem; }
+.halo-buttons button { min-width: 2.9rem; }
+.size-buttons button:hover:not([aria-pressed="true"]):not(:disabled), .view-buttons button:hover, .interactive-button:hover { background: var(--rose-wash); }
 .hero-measures { margin: 1.3rem 0 1.5rem; border-block: 1px solid var(--rose-line); padding: .52rem 0; }
 .hero-measures div { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; padding: .3rem 0; }
 .hero-measures dt { color: var(--muted); font-size: .9rem; }
@@ -56,6 +60,13 @@ body { background: var(--pendant-paper); }
 .data-table small { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
 .data-table .decision { background: #fbf0f3; color: #6e2f49; font-weight: 700; }
 .data-table a, .downloads a, .source-links a { color: var(--rose-ink); }
+.options { margin-top: 1.7rem; }
+.options-table th:first-child { width: auto; }
+.options-table button { font-weight: inherit; color: var(--rose-ink); background: none; border: 0; padding: .2rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+.options-table button[aria-pressed="true"] { color: inherit; text-decoration: none; }
+.options-sheet { margin: 1.25rem 0 0; }
+.options-sheet img { width: 100%; height: auto; display: block; border: 1px solid var(--rose-line); border-radius: .6rem; }
+.options-sheet figcaption { font-size: .875rem; color: var(--muted); margin: .45rem 0 0; }
 .construction { display: grid; grid-template-columns: minmax(12rem, .63fr) minmax(15rem, 1fr); align-items: center; gap: clamp(1rem, 5vw, 4rem); background: #f5eeee; border-radius: .6rem; margin-top: 1.25rem; padding: clamp(1rem, 3.5vw, 2.4rem); }
 .construction figure { margin: 0; }
 .construction figure img { width: 100%; height: auto; display: block; border-radius: .3rem; }

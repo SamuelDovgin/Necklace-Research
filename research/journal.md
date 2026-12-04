@@ -2,6 +2,15 @@
 
 A dated record of what I studied, what I learned, what I decided, and what I still need to check. Earlier entries were reconstructed from dated files in the archive.
 
+## 2026-12-04 — Set the pink pear halo to the edge and added halo options
+
+Rebuilt the CAD so the halo diamonds run to the outline over a flat, separate back, and generated each stone with 21, 23, 25, 27 and 29 halo diamonds.
+
+- The earlier 0.15 mm rim read as a wide border because one smooth edge leaves bare platinum between round stones. The new edge follows each stone with 0.03 mm of platinum and dips to the bead each pair shares.
+- The halo sits 0.10 mm from the pear. Melee are stock sizes from 1.20 down to 0.80 mm on the 1.04 ct and from 1.40 down to 0.95 mm on the 1.51 ct.
+- **Still open:** Pick the halo count, have the bench jeweler confirm the hairline edge and the tight gaps, and decide whether the two chain eyes stay visible.
+- [CAD viewer and halo options](pear-halo-cad/index.html) · [Design notes and generator settings](pear-halo-cad/README.md)
+
 ## 2026-12-04 — Made Pink Pear the home project
 
 The home page now brings the current platinum CAD together with the original supplier galleries, early inspiration boards, retail comparisons, and pink diamond shortlist.

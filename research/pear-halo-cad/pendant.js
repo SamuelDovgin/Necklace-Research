@@ -1,8 +1,6 @@
 (() => {
-  const models = {
-    104: { center: "1.04 ct · VS1", body: "12.04 × 8.52 × 3.68 mm", melee: "21 × 1.20 mm" },
-    151: { center: "1.51 ct · VVS2", body: "13.96 × 9.58 × 3.96 mm", melee: "21 × 1.40 mm" },
-  };
+  // variants.js is written by make_plates.py and lists every built pendant.
+  const data = window.PEAR_VARIANTS || { stones: {}, variants: [] };
   const views = {
     front: { label: "front", orbit: "0deg 90deg 100%" },
     angle: { label: "three-quarter view", orbit: "45deg 84deg 100%" },
@@ -10,21 +8,29 @@
     rear: { label: "back", orbit: "180deg 90deg 100%" },
   };
 
-  const render = document.querySelector("#render");
-  const screen = document.querySelector("#view-screen");
-  const status = document.querySelector("#view-status");
-  const toggle = document.querySelector("#interactive");
+  const $ = selector => document.querySelector(selector);
+  const render = $("#render");
+  const screen = $("#view-screen");
+  const status = $("#view-status");
+  const toggle = $("#interactive");
   const sizes = [...document.querySelectorAll("[data-size]")];
   const angles = [...document.querySelectorAll("[data-view]")];
-  const sizeName = document.querySelector("#selected-center");
-  const bodySize = document.querySelector("#selected-body");
-  const haloSize = document.querySelector("#selected-halo");
-  const blend = document.querySelector("#selected-blend");
+  const haloButtons = $("#halo-buttons");
+  const fixed = (value, places = 2) => Number(value).toFixed(places);
+  const exact = value => Number(value).toFixed(3).replace(/0$/, "");   // a third decimal only where it is needed
 
   let size = "151";
+  let pick = "21";      // label of the halo option: its count, unless pendant.json gives the variant an id of its own
   let view = "front";
   let viewer;
   let use3D = false;
+
+  const built = stone => data.variants.filter(v => v.stone === stone);
+  const find = (stone, label) => data.variants.find(v => v.stone === stone && v.label === label);
+  const melee = v => `${v.count} × ${fixed(v.diameter)} mm`;
+  const named = v => v.label === String(v.count) ? "" : ` (${v.label})`;
+  // The halo the quote section talks about for one stone: the picked one where it was built.
+  const quoted = stone => find(stone, pick) || built(stone)[0] || { count: 21, diameter: stone === "104" ? 1.2 : 1.4 };
 
   function setStatus(message) {
     status.textContent = message;
@@ -32,23 +38,115 @@
   }
 
   function file(name) {
-    return `assets/pear-${size}${name}`;
+    return `assets/pear-${find(size, pick).id}${name}`;
   }
 
   function alt() {
-    return `${models[size].center.split(" · ")[0]} pink pear pendant, ${views[view].label}`;
+    const chosen = find(size, pick);
+    return `${data.stones[size].carats} ct pink pear pendant with a ${chosen.count}-stone halo${named(chosen)}, ${views[view].label}`;
+  }
+
+  // What each cell of the specification tables shows for one pendant.
+  const cells = {
+    melee,
+    carats: v => `${fixed(v.halo_carats)} ct`,
+    gaps: v => `${fixed(v.margin)} / ${fixed(v.spacing)} mm`,
+    rim: v => `${fixed(v.rim)} mm`,
+    lean: v => `${v.lean}°`,
+    beads: v => `${v.beads} × ${exact(v.bead)} mm`,
+    claws: v => `${v.claws} × ${fixed(v.claw)} mm wide`,
+    body: v => `${v.body.map(n => fixed(n)).join(" × ")} mm`,
+    back: v => `${fixed(v.back)} · ${fixed(v.back_gap)} mm`,
+    culet: v => `${fixed(v.culet)} mm`,
+    eyes: v => `${fixed(v.eye_span)} mm`,
+    volume: v => `${fixed(v.volume)} mm³`,
+    grams: v => `${fixed(v.grams)} g`,
+  };
+
+  function showSelection() {
+    const chosen = find(size, pick);
+    const stone = data.stones[size];
+    $("#selected-center").textContent = `${stone.carats} ct · ${stone.clarity}`;
+    $("#selected-halo").textContent = `${melee(chosen)} · ${fixed(chosen.halo_carats)} ct`;
+    $("#selected-body").textContent = cells.body(chosen);
+    $("#selected-metal").textContent = cells.grams(chosen);
+    $("#selected-blend").href = `cad/pear-${chosen.id}-full.blend`;
+    $("#selected-stl").href = `cad/pear-${chosen.id}-metal-mm.stl`;
+
+    $("#spec-halo").textContent = `With a halo of ${chosen.count}${named(chosen)}`;
+    for (const cell of document.querySelectorAll("[data-spec]")) {
+      const other = find(cell.dataset.stone, pick);
+      cell.textContent = other ? cells[cell.dataset.spec](other) : "Not built";
+    }
+
+    $("#options-title").textContent = `Halo options for the ${stone.carats} ct`;
+    const rows = $("#options-rows");
+    rows.replaceChildren(...built(size).map(v => {
+      const row = document.createElement("tr");
+      if (v === chosen) row.className = "decision";
+      const choose = document.createElement("button");
+      choose.type = "button";
+      choose.textContent = `${v.count} stones${named(v)}`;
+      choose.setAttribute("aria-pressed", v === chosen);
+      choose.addEventListener("click", () => {
+        pick = v.label;
+        update();
+      });
+      const head = document.createElement("th");
+      head.scope = "row";
+      head.append(choose);
+      row.append(head);
+      for (const text of [`${fixed(v.diameter)} mm`, cells.carats(v), cells.gaps(v),
+                          `${fixed(v.body[0])} × ${fixed(v.body[1])} mm`, cells.grams(v)]) {
+        const cell = document.createElement("td");
+        cell.textContent = text;
+        row.append(cell);
+      }
+      return row;
+    }));
+    $("#options").hidden = false;
+
+    const sheet = `assets/pink-pear-${size}-halo-options`;
+    const image = $("#options-image");
+    $("#options-link").href = `${sheet}.png`;
+    [image.width, image.height] = stone.sheet;
+    image.src = `${sheet}.webp`;
+    image.alt = `The ${stone.carats} ct pendant with halos of ${built(size).map(v => v.count).join(", ")} ` +
+      "diamonds, each from the front, the side and the back at the same scale";
+    $("#construction-image").src = file("-side.webp");
+    $("#construction-caption").textContent = `${stone.carats} ct · ${melee(chosen)} · Side`;
+    $("#files-title").textContent = `${stone.carats} ct · ${melee(chosen)} files`;
+    for (const link of document.querySelectorAll("[data-file]")) {
+      link.href = link.dataset.file.replace("ID", chosen.id).replace("STONE", size);
+    }
+
+    if (data.stones[104] && data.stones[151]) {
+      const small = quoted("104");
+      const large = quoted("151");
+      const reports = [data.stones[104].report, data.stones[151].report];
+      $("#rfq-halo").textContent = small.count === large.count
+        ? `Please quote ${small.count} halo diamonds per pendant: ${fixed(small.diameter)} mm melee for IGI ${reports[0]} ` +
+          `and ${fixed(large.diameter)} mm melee for IGI ${reports[1]}.`
+        : `Please quote ${small.count} halo diamonds of ${fixed(small.diameter)} mm for IGI ${reports[0]} ` +
+          `and ${large.count} halo diamonds of ${fixed(large.diameter)} mm for IGI ${reports[1]}.`;
+      const note = $("#estimate-halo");
+      note.textContent = `The calculator follows the halo picked above: ${melee(small)} on the 1.04 ct and ${melee(large)} on the 1.51 ct.`;
+      note.hidden = false;
+    }
+    estimate();
   }
 
   function update() {
-    const spec = models[size];
-    sizeName.textContent = spec.center;
-    bodySize.textContent = spec.body;
-    haloSize.textContent = spec.melee;
-    blend.href = `cad/pear-${size}-full.blend`;
+    if (!find(size, pick)) pick = built(size)[0].label;
+    showSelection();
     render.src = file(`-${view}.webp`);
     render.alt = alt();
     for (const button of sizes) {
       button.setAttribute("aria-pressed", button.dataset.size === size);
+    }
+    for (const button of haloButtons.children) {
+      button.setAttribute("aria-pressed", button.dataset.pick === pick);
+      button.disabled = !find(size, button.dataset.pick);
     }
     for (const button of angles) {
       button.setAttribute("aria-pressed", button.dataset.view === view);
@@ -108,7 +206,48 @@
     }
   }
 
+  // Re-quote estimate: the original quote less the setting and melee it no longer needs.
+  const form = $("#estimate-form");
+  const price = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const unitSetting = (35.31 - 26.08) / (38 - 28);
+  function getInput(name) {
+    const input = form.elements.namedItem(name);
+    return Math.min(Number(input.max), Math.max(0, input.valueAsNumber || 0));
+  }
+  function revised(total, earlierCount, halo, grams) {
+    const removed = earlierCount - halo.count;
+    const meleeEquivalents = earlierCount - halo.count * (halo.diameter / 1.3) ** 3;
+    return total - unitSetting * removed - getInput("melee") * meleeEquivalents - 66.75 * grams;
+  }
+  function estimate() {
+    const small = revised(664.49, 28, quoted("104"), getInput("smallWeight"));
+    const large = revised(838.06, 38, quoted("151"), getInput("largeWeight"));
+    $("#small-price").value = price.format(small);
+    $("#large-price").value = price.format(large);
+    $("#together-price").value = price.format(small + large + 45);
+  }
+  form.addEventListener("input", estimate);
+  form.addEventListener("submit", event => event.preventDefault());
+  form.hidden = false;
+
+  if (!data.variants.length) return;   // nothing built: the page keeps the figures written into it
+  if (!built(size).length) size = data.variants[0].stone;
+
+  const ordered = [...data.variants].sort((a, b) => a.count - b.count || a.label.localeCompare(b.label));
+  for (const halo of new Map(ordered.map(v => [v.label, v])).values()) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.pick = halo.label;
+    button.textContent = halo.label;
+    button.setAttribute("aria-label", `${halo.count} halo diamonds${named(halo)}`);
+    button.addEventListener("click", () => {
+      pick = halo.label;
+      update();
+    });
+    haloButtons.append(button);
+  }
   for (const button of sizes) {
+    button.hidden = !built(button.dataset.size).length;
     button.addEventListener("click", () => {
       size = button.dataset.size;
       update();
@@ -124,26 +263,5 @@
   for (const id of ["controls", "view-buttons", "interactive"]) {
     document.getElementById(id).hidden = false;
   }
-
-  const form = document.querySelector("#estimate-form");
-  const price = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-  const unitSetting = (35.31 - 26.08) / (38 - 28);
-  function getInput(name) {
-    const input = form.elements.namedItem(name);
-    return Math.min(Number(input.max), Math.max(0, input.valueAsNumber || 0));
-  }
-  function revised(total, earlierCount, newDiameter, grams) {
-    const removed = earlierCount - 21;
-    const meleeEquivalents = earlierCount - 21 * (newDiameter / 1.3) ** 3;
-    return total - unitSetting * removed - getInput("melee") * meleeEquivalents - 66.75 * grams;
-  }
-  form.addEventListener("input", () => {
-    const small = revised(664.49, 28, 1.2, getInput("smallWeight"));
-    const large = revised(838.06, 38, 1.4, getInput("largeWeight"));
-    document.querySelector("#small-price").value = price.format(small);
-    document.querySelector("#large-price").value = price.format(large);
-    document.querySelector("#together-price").value = price.format(small + large + 45);
-  });
-  form.addEventListener("submit", event => event.preventDefault());
-  form.hidden = false;
+  update();
 })();
