@@ -45,7 +45,7 @@ PRONG_OVERLAP = .042      # bead cover on each neighbouring girdle / melee diame
 CLAW_PITCH = .22          # a claw's half-width at the girdle is at most this share of the halo pitch
 CLAW_MIN = .23            # ... and at least this, in mm
 WINDOW_FILLET = .12
-EYE_STANDOFF = .10        # bore edge to the outer wall
+EYE_STANDOFF = .05        # bore of a chain loop to the outer wall
 BEAD_SEAT = .04           # metal around the foot of an outer bead on a scalloped edge
 BACK_HIDDEN = .05         # the back frame stays at least this far inside every scallop
 AZURE_RATIO = .36         # azure radius at the back of the rail / melee diameter
@@ -330,20 +330,34 @@ def design(variant):
     holes = sorted((Polygon(r) for r in back.interiors), key=lambda p: -p.area)
     windows = holes[1:]
 
-    # Shoulder eyes stand off the outer wall, below the top of the pendant.  On
-    # a scalloped edge the bore keeps its stand-off from the nearest scallop.
-    level = setting["eye_height"] * length
-    on_envelope = crossing(envelope.exterior, (0, level), (far, level))
-    normal = outline_frame(center, on_envelope)[1]
+    # A chain loop sits at each shoulder, in a gap between two halo stones and
+    # as far in as its bore allows.  Of those gaps it takes the one nearest the
+    # asked place, which is given in the pendant's own proportions.  The gap
+    # beside the top stone is never used.
     bore = setting["eye_bore"]
     eye_outer = bore / 2 + setting["eye_wall"]
     clear = bore / 2 + EYE_STANDOFF
-    out = brentq(lambda t: Point(on_envelope + normal * t).distance(rim) - clear, -.5, clear + .5, xtol=1e-9)
-    eye_center = on_envelope + normal * out
+    bounds = rim.bounds
+    body_width, body_height = bounds[2] - bounds[0], bounds[3] - bounds[1]
+    drop, spread = setting["eye_place"]
+
+    def loop_in(j):
+        between, outward = (np.asarray(junctions[j][k]) for k in ("middle", "outward"))
+        out = brentq(lambda t: Point(between + outward * t).distance(rim) - clear, 0, diameter + 2 * clear + 1, xtol=1e-9)
+        return between + outward * out
+
+    def misplaced(j):
+        x, y = loop_in(j)
+        return math.hypot((bounds[3] - y) / body_height / drop - 1, 2 * x / body_width / spread - 1)
+
+    shoulder = min(range(1, half_count), key=misplaced)
+    eye_center, normal = loop_in(shoulder), np.asarray(junctions[shoulder]["outward"])
     on_wall = np.asarray(nearest_points(rim.exterior, Point(eye_center))[0].coords[0])
     eyes = [dict(xy=(eye_center * [side, 1]).tolist(), outer=eye_outer, inner=bore / 2,
+                 junction=shoulder if side == 1 else count - 1 - shoulder,
                  normal=(normal * [side, 1]).tolist(), wall=(on_wall * [side, 1]).tolist())
             for side in (1, -1)]
+    beyond = Point(eye_center).distance(envelope.exterior) * (-1 if envelope.contains(Point(eye_center)) else 1)
 
     stone_gaps = [footprint(xy, n, radius).distance(center) for xy, n in zip(melee, normals)]
     wall = min(rim.exterior.distance(footprint(xy, n, radius)) for xy, n in zip(melee, normals))
@@ -352,7 +366,6 @@ def design(variant):
     assert pitch - diameter >= setting["min_spacing"] - 1e-6
     assert wall > setting["rim"] * cos_t - 3e-3, wall
 
-    bounds = rim.bounds
     measures = dict(
         center_clearance_min=min(stone_gaps), center_clearance_max=max(stone_gaps),
         melee_clearance=pitch - diameter, pitch=pitch,
@@ -361,9 +374,10 @@ def design(variant):
         back_inset=rim_offset - back_offset,
         halo_metal_mm2=rim.area - center.area - count * math.pi * radius**2 * cos_t,
         halo_stone_share=count * math.pi * radius**2 * cos_t / (rim.area - center.area),
-        body_width=bounds[2] - bounds[0], body_height=bounds[3] - bounds[1],
+        body_width=body_width, body_height=body_height,
         width_with_eyes=2 * (eyes[0]["xy"][0] + eye_outer),
-        eye_bore=bore, eye_wall=setting["eye_wall"], eye_height=eyes[0]["xy"][1],
+        eye_bore=bore, eye_wall=setting["eye_wall"], eye_outside=2 * eye_outer, eye_projection=beyond + eye_outer,
+        eye_gap=shoulder, eye_below_top=bounds[3] - eyes[0]["xy"][1], eye_spacing=2 * eyes[0]["xy"][0],
         rear_window_count=len(windows), rear_window_area_mm2=sorted(w.area for w in windows),
         rear_rib_count=len(stations), rear_rib_width=rib_width, strut_count=len(struts),
         frame_opening_inset=opening_inset, frame_width=frame_width,

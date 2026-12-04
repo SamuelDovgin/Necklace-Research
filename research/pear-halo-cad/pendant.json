@@ -28,10 +28,10 @@
     "frame_opening": "Inset of the pear opening in the back from the girdle / stone width.",
     "frame_width": "Width of the pear ring around the pavilion.",
     "rib_width": "Width of the eight ribs and of the struts that carry the back.",
-    "eye_height": "Where the chain eyes meet the halo, as a share of the stone's length.",
-    "eye_bore": "Clear opening of each chain eye.",
-    "eye_wall": "Wire thickness of each chain eye, seen from the front.",
-    "eye_thickness": "Depth of each chain eye, front to back."
+    "eye_place": "Where the chain loops sit, traced from the inspiration: how far below the top as a share of the pendant's height, and how far apart as a share of its width.  Each takes the nearest gap between two halo stones.",
+    "eye_bore": "Clear opening of each chain loop.  It only has to pass the chain's end link.",
+    "eye_wall": "Wire thickness of each chain loop, seen from the front.",
+    "eye_thickness": "Depth of each chain loop, front to back.  It sits low on the halo's outer wall."
   },
   "setting": {
     "halo_count": 21,
@@ -57,10 +57,10 @@
     "frame_opening": 0.155,
     "frame_width": 0.40,
     "rib_width": 0.40,
-    "eye_height": 0.965,
-    "eye_bore": 1.25,
-    "eye_wall": 0.42,
-    "eye_thickness": 0.62
+    "eye_place": [0.145, 0.6],
+    "eye_bore": 0.75,
+    "eye_wall": 0.35,
+    "eye_thickness": 0.45
   },
   "stones": {
     "104": {

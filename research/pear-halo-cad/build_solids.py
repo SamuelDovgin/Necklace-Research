@@ -453,13 +453,13 @@ def eye_thickness(model, lv):
 
 
 def eye(model, lv, spec):
-    """Chain eye with an eased section, filleted into the outer wall on both sides."""
+    """Chain loop of eased wire, low on the outer wall and filleted into it on both sides."""
     turns = 72
     thick = eye_thickness(model, lv)
     inner, outer = spec["inner"] / math.cos(math.pi / turns), spec["outer"]   # flats of the bore on the clear size
-    ease = min(.18, thick / 2 - .02)
+    ease = min(.18, thick / 2 - .02, (outer - inner) / 2 - .02)
     profile = box(inner, -thick / 2, outer, thick / 2).buffer(-ease).buffer(ease, quad_segs=6)
-    middle = lv.wall_top - .02 - thick / 2
+    middle = lv.wall_bottom + .02 + thick / 2
     ring = revolve(ring_of(profile, .001), turns).translate((*spec["xy"], middle))
     # Fillets fill the notches between the ring and the wall, and any slit where the ring passes
     # close to the next scallop.  Nothing else stands outside the halo's outline.

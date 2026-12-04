@@ -9,19 +9,19 @@ The pendant is generated from [`pendant.json`](pendant.json). Ten options are bu
 - **Lean.** Every halo stone leans 8° away from the center about its own tangent.
 - **Center stone.** Its girdle stands 0.11 mm above the highest point of the halo stones and its table about 1.03 / 1.05 mm above them. The five claws stand on the outline normals at 80% of the length, at 17%, and at the heel, each between two melee.
 - **Back.** One flat frame, 0.45 mm thick, parallel to the halo and separate from it. Its rear face is 0.30 mm behind the culet, which makes the pendant 3.63 / 3.91 mm deep from table to skin. The frame has a pear ring around the pavilion, an outer rail and eight ribs, all in one plane, with a pear-shaped center opening and eight windows. Nine struts carry it from the solid metal between two halo stones, leaving 1.1–1.5 mm of open gap all the way round, at the point and the base too. Its outline sits at least 0.25 mm inside the halo's, and at least 0.05 mm inside every dip of the edge, so it cannot be seen from the front.
-- **Chain eyes.** Two shoulder eyes with a 1.25 mm clear bore. The original concept calls for roughly 0.8–1.0 mm cable chain. The quote specifies a 1.20 mm cross chain.
+- **Chain loops.** Two loops, each 1.45 mm across with a 0.75 mm clear opening, of wire 0.35 mm wide and 0.45 mm deep. Each sits low on the halo's outer wall in a gap between two halo stones, as far in as its opening allows, and takes the end link of the chain. They are placed as the inspiration has them, about 15% of the pendant's height below its top and 60% of its width apart, in the nearest gap: beside the second stone with 21 halo stones and one gap lower with 23 to 29. They stay inside the pendant's width. The original concept calls for roughly 0.8–1.0 mm cable chain. The quote specifies a 1.20 mm cross chain.
 
-Use the [1.04 ct inspiration](assets/inspiration-104.jpg) and [1.51 ct inspiration](assets/inspiration-151.jpg) for the proportions and the pointed top. The CAD models the pendant and eyes. The end links, chain length, final fit, alloy, and finishing should be specified with the jeweler.
+Use the [1.04 ct inspiration](assets/inspiration-104.jpg) and [1.51 ct inspiration](assets/inspiration-151.jpg) for the proportions and the pointed top. The CAD models the pendant and its two loops. The end links, chain length, final fit, alloy, and finishing should be specified with the jeweler.
 
 ### Halo options
 
 | Halo | 1.04 ct melee | Halo weight | Pear to halo / between stones | Body H × W | Pt950 | 1.51 ct melee | Halo weight | Pear to halo / between stones | Body H × W | Pt950 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 21 | 1.20 mm | 0.14 ct | 0.10 / 0.06 mm | 11.33 × 7.82 mm | 0.73 g | 1.40 mm | 0.22 ct | 0.10 / 0.04 mm | 13.16 × 8.84 mm | 0.99 g |
-| 23 | 1.10 mm | 0.12 ct | 0.12 / 0.04 mm | 11.18 × 7.70 mm | 0.66 g | 1.25 mm | 0.17 ct | 0.10 / 0.05 mm | 12.87 × 8.51 mm | 0.85 g |
-| 25 | 0.95 mm | 0.08 ct | 0.10 / 0.08 mm | 10.85 × 7.33 mm | 0.60 g | 1.10 mm | 0.13 ct | 0.10 / 0.07 mm | 12.58 × 8.25 mm | 0.72 g |
-| 27 | 0.90 mm | 0.07 ct | 0.10 / 0.05 mm | 10.76 × 7.26 mm | 0.58 g | 1.00 mm | 0.10 ct | 0.10 / 0.08 mm | 12.39 × 8.02 mm | 0.68 g |
-| 29 | 0.80 mm | 0.06 ct | 0.10 / 0.07 mm | 10.57 × 7.07 mm | 0.55 g | 0.95 mm | 0.09 ct | 0.10 / 0.05 mm | 12.30 × 7.95 mm | 0.67 g |
+| 21 | 1.20 mm | 0.14 ct | 0.10 / 0.06 mm | 11.33 × 7.82 mm | 0.70 g | 1.40 mm | 0.22 ct | 0.10 / 0.04 mm | 13.16 × 8.84 mm | 0.96 g |
+| 23 | 1.10 mm | 0.12 ct | 0.12 / 0.04 mm | 11.18 × 7.70 mm | 0.64 g | 1.25 mm | 0.17 ct | 0.10 / 0.05 mm | 12.87 × 8.51 mm | 0.82 g |
+| 25 | 0.95 mm | 0.08 ct | 0.10 / 0.08 mm | 10.85 × 7.33 mm | 0.58 g | 1.10 mm | 0.13 ct | 0.10 / 0.07 mm | 12.58 × 8.25 mm | 0.70 g |
+| 27 | 0.90 mm | 0.07 ct | 0.10 / 0.05 mm | 10.76 × 7.26 mm | 0.56 g | 1.00 mm | 0.10 ct | 0.10 / 0.08 mm | 12.39 × 8.02 mm | 0.66 g |
+| 29 | 0.80 mm | 0.06 ct | 0.10 / 0.07 mm | 10.57 × 7.07 mm | 0.53 g | 0.95 mm | 0.09 ct | 0.10 / 0.05 mm | 12.30 × 7.95 mm | 0.64 g |
 
 The two comparison sheets show every option from the front, the side and the back at one scale: [1.04 ct](assets/pink-pear-104-halo-options.png) and [1.51 ct](assets/pink-pear-151-halo-options.png). Halos of 31 and 33 also pass every fit check, with 0.75 and 0.70 mm melee on the 1.04 ct and 0.85 and 0.80 mm on the 1.51 ct. They are not listed in `pendant.json`, so no files are built for them.
 
@@ -53,8 +53,8 @@ What follows the halo count:
 | Claw width at the girdle | 0.55 → 0.46 mm | 0.61 → 0.46 mm |
 | Rail under the halo stones | 0.60 → 0.55 mm | 0.70 → 0.55 mm |
 | Open gap between halo and back | 1.07 → 1.28 mm | 1.16 → 1.49 mm |
-| Across both chain eyes | 7.63 → 6.63 mm | 8.19 → 7.08 mm |
-| Metal-only CAD volume | 35.1 → 26.6 mm³ | 47.7 → 32.2 mm³ |
+| Across both chain loops | 5.95 mm with 21, then 7.20 → 5.99 mm | 6.52 mm with 21, then 7.82 → 6.58 mm |
+| Metal-only CAD volume | 33.8 → 25.4 mm³ | 46.3 → 31.1 mm³ |
 | Halo band covered by stones, from the front | 73% → 67% | 75% → 70% |
 
 A claw is 44% of the halo pitch wide, held between 0.46 mm and 10.5% of the stone's width. The rail is half the melee diameter thick and never thinner than 0.55 mm.
@@ -69,7 +69,7 @@ The first December 4 rebuild had only 0.15 mm of platinum outside the halo stone
 
 The edge follows two retail pendants given as references: a [Rare Carat halo pendant](https://www.rarecarat.com/fine-jewelry/58-Pear-Pink-Tourmaline-Lab-Diamond-Halo-Pendant/50682) and a [Shane Co. halo pendant](https://www.shaneco.com/necklaces/pear-shaped-pink-sapphire-and-round-diamond-pendant-18/p/41071676). On both, the halo girdles form the outline and the prongs sit in the dips between stones.
 
-The same pass made three other changes. The margin between pear and halo went from 0.35 / 0.40 mm to 0.10 mm. At 21 stones the pear's girdle stands 0.25 mm higher above the halo's girdle plane. The bowed back plate, which bent up into the halo at the point and the base, became the flat separate frame. Compared with the first rebuild at 21 stones, the body is 0.7–0.8 mm shorter and narrower and the metal went from 0.95 / 1.29 g to 0.73 / 0.99 g.
+The same pass made three other changes. The margin between pear and halo went from 0.35 / 0.40 mm to 0.10 mm. At 21 stones the pear's girdle stands 0.25 / 0.28 mm higher above the halo's girdle plane. The bowed back plate, which bent up into the halo at the point and the base, became the flat separate frame. Compared with the first rebuild at 21 stones, the body is 0.7–0.8 mm shorter and narrower and the metal went from 0.95 / 1.29 g to 0.73 / 0.99 g.
 
 ### How the stones are modelled
 
@@ -81,7 +81,7 @@ Both supplied reports describe CVD-grown Fancy Vivid Pink pear modified brillian
 
 ### Checks and limits
 
-`build_solids.py` stops unless the metal is one body, the mesh it writes is watertight, no stone touches the metal, every melee is held by four beads, all five claws bear on the crown, both chain eyes are clear, the back is flat, and only the nine struts cross the gap between halo and back. Seats are cut 0.012 mm clear of every stone. All ten options pass.
+`build_solids.py` stops unless the metal is one body, the mesh it writes is watertight, no stone touches the metal, every melee is held by four beads, all five claws bear on the crown, both chain loops are clear, the back is flat, and only the nine struts cross the gap between halo and back. Seats are cut 0.012 mm clear of every stone. All ten options pass.
 
 These dimensions are tight and need the bench jeweler's judgment before casting.
 
@@ -128,10 +128,10 @@ A variant is named after its stone and halo count, such as `151-25`. Give it an 
 | `frame_opening` | 0.155 | Inset of the pear opening in the back from the girdle / stone width |
 | `frame_width` | 0.40 | Width of the pear ring around the pavilion |
 | `rib_width` | 0.40 | Width of the eight ribs and of the struts that carry the back |
-| `eye_height` | 0.965 | Where the chain eyes meet the halo, as a share of the stone's length |
-| `eye_bore` | 1.25 | Clear opening of each chain eye |
-| `eye_wall` | 0.42 | Wire thickness of each chain eye, seen from the front |
-| `eye_thickness` | 0.62 | Depth of each chain eye, front to back |
+| `eye_place` | 0.145, 0.60 | Where the chain loops sit, traced from the inspiration: how far below the top as a share of the pendant's height, and how far apart as a share of its width. Each takes the nearest gap between two halo stones |
+| `eye_bore` | 0.75 | Clear opening of each chain loop. It only has to pass the chain's end link |
+| `eye_wall` | 0.35 | Wire thickness of each chain loop, seen from the front |
+| `eye_thickness` | 0.45 | Depth of each chain loop, front to back. It sits low on the halo's outer wall |
 
 Lengths are millimeters. Each stone's entry under `stones` holds its IGI figures and its traced outline, stored as nine radii of a polar cubic spline about a point on the long axis.
 
