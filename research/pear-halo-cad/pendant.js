@@ -1,7 +1,7 @@
 (() => {
   const models = {
-    104: { center: "1.04 ct · VS1", body: "12.57 × 8.69 × 4.80 mm", melee: "21 × 1.20 mm" },
-    151: { center: "1.51 ct · VVS2", body: "14.51 × 9.77 × 5.20 mm", melee: "21 × 1.40 mm" },
+    104: { center: "1.04 ct · VS1", body: "12.04 × 8.52 × 3.68 mm", melee: "21 × 1.20 mm" },
+    151: { center: "1.51 ct · VVS2", body: "13.96 × 9.58 × 3.96 mm", melee: "21 × 1.40 mm" },
   };
   const views = {
     front: { label: "front", orbit: "0deg 90deg 100%" },
