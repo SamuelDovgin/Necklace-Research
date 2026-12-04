@@ -2,6 +2,12 @@
 
 A dated record of what I studied, what I learned, what I decided, and what I still need to check. Earlier entries were reconstructed from dated files in the archive.
 
+## 2026-12-04 — Made Pink Pear the home project
+
+The home page now brings the current platinum CAD together with the original supplier galleries, early inspiration boards, retail comparisons, and pink diamond shortlist.
+
+- [Pink Pear project](../index.html) · [HTML source history and originals](pink-pear/README.md) · [Jewelry research hub](../hub.html)
+
 ## 2026-12-04 — Refined the pink pear halo CAD
 
 Kept exactly 21 white melee on each design and added a pointed platinum rim, 21 tapered halo seats and an open back with eight gallery windows.

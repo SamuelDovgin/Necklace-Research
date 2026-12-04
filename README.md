@@ -1,13 +1,15 @@
 # Jewelry Research Hub
 
-A running research notebook for sourcing diamonds and jewelry, investigating suppliers and manufacturers, comparing offers, and recording what changed my mind. The original necklace sourcing package is the first project in the archive.
+A running research notebook for jewelry sourcing and design. The Pink Pear Lab-Grown Diamond Pendant is the current project and the default website page. The wider archive includes the original necklace sourcing package and later research.
 
 ## Start here
 
 | I want to… | Open |
 | --- | --- |
-| Browse the whole archive | [Research hub](index.html) |
+| Open the current pendant project and its supplier research | [Pink Pear project](index.html) |
+| Browse the whole archive | [Research hub](hub.html) |
 | Inspect the pink pear pendant in 3D and compare the 21-stone spec to the quote | [Pink pear CAD](research/pear-halo-cad/index.html) |
+| See where the original Pink Pear research came from | [Pink Pear source history](research/pink-pear/README.md) |
 | See what I studied or decided recently | [Research journal](research/journal.md) |
 | Look up loose-diamond inventory and stone details | [Diamond sourcing](research/diamond-sourcing.md) |
 | Research a seller or manufacturer | [Searchable supplier directory](research/supplier-directory.html) and [reusable sourcing workflow](research/suppliers-and-manufacturers.md) |
@@ -21,7 +23,7 @@ A running research notebook for sourcing diamonds and jewelry, investigating sup
 
 ## Keep the record going
 
-When a research session produces a finding, a promising lead, or a decision, add a dated entry to [research/journal.md](research/journal.md). Link the underlying evidence or longer note and record the next open question. The homepage reads the latest three entries from that file.
+When a research session produces a finding, a promising lead, or a decision, add a dated entry to [research/journal.md](research/journal.md). Link the underlying evidence or longer note and record the next open question. The research hub reads the latest three entries from that file.
 
 Put longer notes under `research/` or with the project they belong to. Link new topics from the homepage and this README. Keep original quotes, catalogs, inventory sheets, or screenshots with their source and capture date. The existing [catalog manifest](supplier-catalogs/manifest.json) shows how the saved files were documented.
 
@@ -29,7 +31,7 @@ The [necklace dashboard](necklace-rfq-package/dashboard/index.html) stores edito
 
 ## Preview locally
 
-Run this from the repository root, then open [the local hub](http://127.0.0.1:8000/).
+Run this from the repository root, then open [the local Pink Pear project](http://127.0.0.1:8000/).
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
