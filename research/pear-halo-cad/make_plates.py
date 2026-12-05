@@ -76,7 +76,7 @@ def plate(model, m):
     fig.text(.036, .913, f"{model['carats']} ct pink pear · halo of {halo(model)}", color=PLUM, fontsize=26)
     fig.text(.036, .857, f"Pt950 · IGI {center['report']} · {center['length']:.2f} × {center['width']:.2f} × "
              f"{center['depth']:.2f} mm · {m['halo_edge']} halo edge, {m['halo_rim']:.2f} mm outside the stones · "
-             "flat open back", color=MUTED, fontsize=12)
+             "tapered open gallery", color=MUTED, fontsize=12)
     for i, (view, title) in enumerate(VIEWS):
         with Image.open(RENDERS / f"{stem}-{view}.png") as image:
             add_view(fig, image.convert("RGB"), (.028 + .238 * i, .285, .23, .535), title)
@@ -91,9 +91,10 @@ def plate(model, m):
         x = .036 + i * .238
         fig.text(x, .164, title, fontsize=9.5, color=MUTED)
         fig.text(x, .122, value, fontsize=12, color=PLUM)
-    fig.text(.036, .056, f"Halo leans {m['halo_tilt_deg']:.0f}° · {m['claws']} claws · {m['prongs']} shared beads · "
-             f"flat back {m['back_thickness']:.2f} mm thick, {m['back_gap']:.2f} mm clear of the halo on "
-             f"{m['struts']} struts · 2 × {m['eye_bore']:.2f} mm chain eyes · Blender and JewelCraft, CAD for bench review",
+    bow = f" and bows {m['halo_bow']:.2f} mm with the pear" if m["halo_bow"] else ""
+    fig.text(.036, .056, f"Halo leans {m['halo_tilt_deg']:.0f}°{bow} · {m['claws']} claws · {m['prongs']} shared beads · "
+             f"back {m['back_thickness']:.2f} mm thick, {m['back_gap']:.2f} mm behind the halo on "
+             f"{m['struts']} gallery bars · 2 × {m['eye_bore']:.2f} mm chain eyes · Blender and JewelCraft, CAD for bench review",
              fontsize=8.5, color=MUTED)
     fig.savefig(ART / f"{stem}-plate.png", dpi=174, facecolor=PAPER)
     plt.close(fig)
@@ -163,10 +164,17 @@ def page_data(everything, sheets):
             id=model["key"], stone=model["stone"], label=label(model), count=model["count"], diameter=model["diameter"],
             halo_carats=round(m["melee_total_carats"], 2), margin=round(m["center_margin"], 2),
             spacing=round(m["melee_spacing"], 2), rim=m["halo_rim"], edge=m["halo_edge"], lean=m["halo_tilt_deg"],
+            bow=round(m["halo_bow"], 2),
             body=[round(m[k], 2) for k in ("body_height", "body_width", "overall_depth")],
             beads=m["prongs"], bead=round(m["prong_diameter"], 3), claws=m["claws"],
-            claw=round(m["claw_width"], 2), stone_step=round(m["stone_above_halo"], 2),
+            claw=round(m["claw_width"], 2),
+            # The pear's girdle against the tops of the halo stones: at the flanks, the point and the base.
+            step=[round(m[k], 2) for k in ("stone_above_halo", "stone_above_point", "stone_above_base")],
+            table=round(m["crown_above_halo"], 2),
+            band=[round(m[k], 2) for k in ("halo_band", "halo_band_max")], seat_wall=round(m["seat_wall"], 3),
             back=round(m["back_thickness"], 2), back_gap=round(m["back_gap"], 2), struts=m["struts"],
+            inset=[round(m[k], 2) for k in ("back_inset", "back_inset_ends")],
+            slant=[round(a) for a in m["gallery_slant_deg"]], windows=m["rear_windows"],
             culet=round(m["culet_cover"], 2), eye_bore=m["eye_bore"], eye_span=round(m["eye_span"], 2),
             volume=round(m["metal_volume_mm3"], 2), grams=round(m["metal_mass_g"], 2)))
     text = json.dumps(dict(stones=stones, variants=variants), separators=(",", ":"))

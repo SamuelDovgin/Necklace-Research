@@ -4,8 +4,9 @@ Run after build_solids.py:
 
     blender --background --python-exit-code 2 --python build_blender.py
 
-Options after "--": variant names such as 104-29, any of front angle side rear, --preview.
---preview renders quickly into cad/build/previews and writes no .blend or GLB.
+Options after "--": variant names such as 104-29, any of front angle side rear gallery, --preview, --fine.
+--preview renders quickly into cad/build/previews and writes no .blend or GLB; with --fine as well,
+at full quality.  gallery is a fifth view, from behind and to one side, rendered only when named.
 """
 import json
 import math
@@ -27,12 +28,14 @@ VIEWS = {
     "angle": (.70, .10, .70),
     "side": (1, 0, 0),
     "rear": (0, 0, -1),
+    "gallery": (.74, -.20, -.64),
 }
+EXTRA_VIEWS = ("gallery",)   # rendered only when named
 PARTS = [  # name in the solids bundle, object name
     ("rail", "Halo rail and centre seat"),
     ("prongs", "{prongs} shared beads"),
     ("claws", "{claws} centre claws"),
-    ("gallery", "Flat back frame and {struts} struts"),
+    ("gallery", "Gallery: back frame and {struts} bars"),
     ("eyes", "2 chain eyes"),
 ]
 SHARP = math.radians(38)
@@ -77,6 +80,12 @@ def mesh_object(name, vertices, faces, coll, material, smooth=True):
         mesh.shade_flat()
     ob = bpy.data.objects.new(name, mesh)
     coll.objects.link(ob)
+    if smooth:
+        # The booleans leave hairline triangles.  Shading normals weighted by face area keep one
+        # of them from tilting the light on a smooth surface.
+        weighted = ob.modifiers.new("Weighted normals", "WEIGHTED_NORMAL")
+        weighted.mode = "FACE_AREA"
+        weighted.keep_sharp = True
     if material:
         mesh.materials.append(material)
     return ob
@@ -303,16 +312,24 @@ def notes(model, measures):
         f"Halo           {measures['melee_count']} x {measures['melee_diameter']:.2f} mm round, leaning out "
         f"{measures['halo_tilt_deg']:.0f} degrees, pitch {measures['melee_pitch']:.3f} mm, {model['setting']['rim_style']} edge "
         f"{model['setting']['rim']:.2f} mm outside the girdles.",
+        f"               The row bows with the pear: {measures['halo_bow']:.2f} mm from the flanks back to the point.  Under the "
+        f"scalloped lip the wall is a smooth band, {measures['halo_band']:.2f} to {measures['halo_band_max']:.2f} mm tall, "
+        f"on a {measures['band_foot']} foot.",
         f"Gaps           pear girdle to halo {measures['center_margin']:.2f} mm seen from the front, melee to melee "
         f"{measures['melee_spacing']:.3f} mm, seats cut {measures['seat_clearance']:.3f} mm clear.",
-        f"Centre height  girdle {measures['stone_above_halo']:.2f} mm above the halo stones, table "
-        f"{measures['crown_above_halo']:.2f} mm above them.",
+        f"Centre height  girdle against the tops of the halo stones: {measures['stone_above_halo']:+.2f} mm at the flanks, "
+        f"{measures['stone_above_point']:+.2f} mm at the point, {measures['stone_above_base']:+.2f} mm at the base.  Table "
+        f"{measures['crown_above_halo']:.2f} mm above the halo.",
         f"Setting        {measures['prongs']} shared prongs {measures['prong_diameter']:.2f} mm, "
         f"{measures['claws']} centre claws {measures['claw_width']:.2f} mm wide reaching {measures['claw_reach']:.2f} mm.",
         f"Body           {measures['body_height']:.2f} x {measures['body_width']:.2f} mm, "
         f"{measures['overall_depth']:.2f} mm deep, table to back {measures['table_to_back']:.2f} mm.",
-        f"Back           flat frame {measures['back_thickness']:.2f} mm thick, {measures['culet_cover']:.2f} mm behind the culet, "
-        f"{measures['back_gap']:.2f} mm clear of the halo all the way round, on {measures['struts']} struts.",
+        f"Gallery        flat back frame {measures['back_thickness']:.2f} mm thick, rear face {measures['culet_cover']:.2f} mm behind "
+        f"the culet, set in {measures['back_inset']:.2f} mm from the halo's edge at the flanks and "
+        f"{measures['back_inset_ends']:.2f} mm at the point and base.",
+        f"               {measures['back_gap']:.2f} mm clear of the halo on {measures['struts']} bars that lean in "
+        f"{measures['gallery_slant_deg'][0]:.0f} to {measures['gallery_slant_deg'][1]:.0f} degrees.  "
+        f"Least metal outside a halo seat {measures['seat_wall']:.2f} mm.",
         f"Chain eyes     2 x {measures['eye_bore']:.2f} mm bore, {measures['eye_span']:.2f} mm across the pair.",
         f"Metal          {measures['metal_volume_mm3']:.1f} mm3, {measures['metal_mass_g']:.2f} g in Pt950Ru at 20.7 g/cm3.",
         "",
@@ -323,7 +340,7 @@ def notes(model, measures):
     text.write("\n".join(lines) + "\n")
 
 
-def build(model, preview, view_list):
+def build(model, preview, view_list, fine=False):
     scene = bpy.context.scene
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob, do_unlink=True)
@@ -359,7 +376,7 @@ def build(model, preview, view_list):
     mesh_object("Stone clearance, drill holes and azures", bundle["seats_v"], bundle["seats_f"], cutters, cutter)
     hide(parts)
     hide(cutters)
-    scene["Project"] = "Pink pear halo pendant: {rim} halo of {count} melee, talon claws, flat open back".format(
+    scene["Project"] = "Pink pear halo pendant: {rim} halo of {count} melee, talon claws, tapered open gallery".format(
         rim=model["setting"]["rim_style"], count=model["count"])
     scene["Measurements mm"] = json.dumps(measures)
     notes(model, measures)
@@ -382,7 +399,7 @@ def build(model, preview, view_list):
                 area.spaces.active.overlay.show_axis_y = False
                 area.spaces.active.shading.color_type = "MATERIAL"
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 20 if preview else 72
+    scene.cycles.samples = 72 if fine or not preview else 20
     scene.cycles.use_denoising = True
     scene.cycles.max_bounces = 12
     scene.cycles.transmission_bounces = 9
@@ -390,7 +407,7 @@ def build(model, preview, view_list):
     scene.view_settings.look = "AgX - Medium High Contrast"
     scene.render.resolution_x = 980
     scene.render.resolution_y = 1050
-    scene.render.resolution_percentage = 70 if preview else 100
+    scene.render.resolution_percentage = 100 if fine or not preview else 70
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     if not preview:
@@ -412,9 +429,9 @@ def build(model, preview, view_list):
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    chosen = [v for v in VIEWS if v in args] or list(VIEWS)
+    chosen = [v for v in VIEWS if v in args] or [v for v in VIEWS if v not in EXTRA_VIEWS]
     models = json.loads((OUT / "layout.json").read_text())
     named = {model["key"] for model in models} & set(args)
     for model in models:
         if model["key"] in named or not named:
-            build(model, "--preview" in args, chosen)
+            build(model, "--preview" in args, chosen, "--fine" in args)

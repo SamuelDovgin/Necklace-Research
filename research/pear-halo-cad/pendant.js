@@ -18,6 +18,7 @@
   const haloButtons = $("#halo-buttons");
   const fixed = (value, places = 2) => Number(value).toFixed(places);
   const exact = value => Number(value).toFixed(3).replace(/0$/, "");   // a third decimal only where it is needed
+  const signed = value => (value > 0 ? "+" : value < 0 ? "−" : "") + fixed(Math.abs(value));
 
   let size = "151";
   let pick = "21";      // label of the halo option: its count, unless pendant.json gives the variant an id of its own
@@ -30,7 +31,7 @@
   const melee = v => `${v.count} × ${fixed(v.diameter)} mm`;
   const named = v => v.label === String(v.count) ? "" : ` (${v.label})`;
   // The halo the quote section talks about for one stone: the picked one where it was built.
-  const quoted = stone => find(stone, pick) || built(stone)[0] || { count: 21, diameter: stone === "104" ? 1.2 : 1.4 };
+  const quoted = stone => find(stone, pick) || built(stone)[0] || { count: 21, diameter: stone === "104" ? 1.15 : 1.35 };
 
   function setStatus(message) {
     status.textContent = message;
@@ -52,11 +53,15 @@
     carats: v => `${fixed(v.halo_carats)} ct`,
     gaps: v => `${fixed(v.margin)} / ${fixed(v.spacing)} mm`,
     rim: v => `${fixed(v.rim)} mm`,
-    lean: v => `${v.lean}°`,
+    lean: v => v.bow ? `${v.lean}° · ${fixed(v.bow)} mm` : `${v.lean}° · level`,
+    step: v => `${v.step.map(signed).join(" / ")} mm`,
     beads: v => `${v.beads} × ${exact(v.bead)} mm`,
     claws: v => `${v.claws} × ${fixed(v.claw)} mm wide`,
     body: v => `${v.body.map(n => fixed(n)).join(" × ")} mm`,
+    band: v => v.band[1] ? `${fixed(v.band[0])} – ${fixed(v.band[1])} mm` : "No band",
+    seat: v => `${exact(v.seat_wall)} mm`,
     back: v => `${fixed(v.back)} · ${fixed(v.back_gap)} mm`,
+    inset: v => `${fixed(v.inset[0])} · ${fixed(v.inset[1])} mm`,
     culet: v => `${fixed(v.culet)} mm`,
     eyes: v => `${fixed(v.eye_span)} mm`,
     volume: v => `${fixed(v.volume)} mm³`,
@@ -96,8 +101,7 @@
       head.scope = "row";
       head.append(choose);
       row.append(head);
-      for (const text of [`${fixed(v.diameter)} mm`, cells.carats(v), cells.gaps(v),
-                          `${fixed(v.body[0])} × ${fixed(v.body[1])} mm`, cells.grams(v)]) {
+      for (const text of [`${fixed(v.diameter)} mm`, cells.carats(v), cells.gaps(v), cells.body(v), cells.grams(v)]) {
         const cell = document.createElement("td");
         cell.textContent = text;
         row.append(cell);

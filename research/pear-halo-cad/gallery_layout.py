@@ -15,9 +15,12 @@ of the two actual stones and scaled to the IGI length and width.  Each is a
 polar cubic spline about a point on the long axis; see README for the method.
 
 Every melee may lean outward about its own tangent, so plan positions here are
-girdle centres and plan footprints are ellipses.  The halo's outer edge is
+girdle centres and plan footprints are ellipses.  The halo may also bow front
+to back along the long axis; the plan is the halo before it is bowed, and
+build_solids.py carries the solids onto the bow.  The halo's outer edge is
 either scalloped, following each stone and dipping to the bead between each
-pair, or one smooth curve.  build_solids.py turns this layout into solids.
+pair, or one smooth curve.  With a lip, the scallops are only the top of the
+outer wall, over one smooth band.  build_solids.py turns this layout into solids.
 """
 import csv
 import json
@@ -27,6 +30,7 @@ from pathlib import Path
 
 import ezdxf
 import numpy as np
+import shapely
 from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq
 from shapely import affinity
@@ -48,6 +52,8 @@ WINDOW_FILLET = .12
 EYE_STANDOFF = .05        # bore of a chain loop to the outer wall
 BEAD_SEAT = .04           # metal around the foot of an outer bead on a scalloped edge
 BACK_HIDDEN = .05         # the back frame stays at least this far inside every scallop
+WINDOW_MIN = .50          # a window between the back's two rings is kept only where it is this wide
+BOW_PITCH = 8.0           # degrees: a bow that follows the pear tips its stones no further than this along the long axis
 AZURE_RATIO = .36         # azure radius at the back of the rail / melee diameter
 
 
@@ -109,9 +115,97 @@ def offset_path(center, offset):
     return np.asarray(right)
 
 
-def equal_pitch(center, offset, count):
-    """`count` centres on the offset curve with equal chords and one at the top, and that chord."""
-    path = offset_path(center, offset)
+def bow_of(setting, center, length, diameter, margin):
+    """The bow: how far behind its flanks the halo sits at each height along the long axis.
+
+    An "arc" is a parabola, level in the middle of the halo and deepest at its two ends.  A
+    "contour" follows the pear itself: the halo is furthest forward where the stone is widest and
+    falls back as the stone narrows, gently up the taper to the point and in a shorter roll round
+    the base.  Either way `bow` is the deepest it goes, as a share of the halo's height.
+    """
+    tilt = math.radians(setting["lean_deg"])
+    reach = margin + (diameter + setting["rim"]) * math.cos(tilt)           # girdle to the halo's outer edge
+    low, high = -reach, length + reach
+    depth = setting["bow"] * (high - low)
+    assert setting["bow_shape"] in ("arc", "contour"), 'bow_shape is "arc" or "contour"'
+    if setting["bow_shape"] == "arc" or not depth:
+        return dict(shape="arc", depth=depth, middle=length / 2, half=(high - low) / 2)
+
+    # The pear's half-width at each height, with its base and its point stretched out to the
+    # centres of the two end stones.  Beyond them the bow carries on at the slope it arrives with.
+    outline = np.asarray(center.exterior.coords)
+    right = outline[outline[:, 0] >= 0]
+    right = right[np.argsort(right[:, 1])]
+    belly = right[np.argmax(right[:, 0]), 1]
+    centres = margin + diameter / 2 * math.cos(tilt)
+    y = np.arange(low - 3, high + 3, .02)
+    on_pear = np.where(y < belly, belly * (y + centres) / (belly + centres),
+                       belly + (length - belly) * (y - belly) / (length + centres - belly))
+    narrower = 1 - np.interp(on_pear, right[:, 1], right[:, 0]) / right[:, 0].max()
+    rate = np.gradient(narrower, y)
+    inside = np.flatnonzero((on_pear > 0) & (on_pear < length))
+    rate[:inside[1]], rate[inside[-2] + 1:] = rate[inside[1]], rate[inside[-2]]
+    steepest = math.tan(math.radians(BOW_PITCH))
+
+    def profile(scale):
+        slope = -np.clip(scale * rate, -steepest, steepest)
+        fall = np.concatenate([[0], np.cumsum((slope[1:] + slope[:-1]) / 2 * np.diff(y))])
+        return fall - np.interp(belly, y, fall)
+
+    halo = (y >= low) & (y <= high)
+    deepest = lambda scale: -profile(scale)[halo].min()
+    assert deepest(50 * depth) > depth, "the bow is too deep to follow the pear at this pitch"
+    drop = profile(brentq(lambda scale: deepest(scale) - depth, 0, 50 * depth, xtol=1e-9))
+    return dict(shape="contour", depth=depth, belly=float(belly), y=np.round(y, 4).tolist(), drop=np.round(drop, 6).tolist())
+
+
+def bow_curve(bow):
+    """The bow as two functions of the height along the long axis: how far back the halo sits there, and the slope of that."""
+    if bow["shape"] == "arc":
+        depth, middle, half = bow["depth"], bow["middle"], bow["half"]
+        return (lambda y: -depth * ((y - middle) / half)**2), (lambda y: -2 * depth * (y - middle) / half**2)
+    curve = CubicSpline(bow["y"], bow["drop"])
+    return curve, curve.derivative()
+
+
+def stone_axes(bow, tilt, points, normals):
+    """Unit axes of halo stones at plan points: leaning outward by the tilt, then carried onto the bowed halo."""
+    points, normals = np.atleast_2d(points), np.atleast_2d(normals)
+    slope = bow_curve(bow)[1](points[:, 1])
+    upright = 1 / np.sqrt(1 + slope**2)
+    turned = slope * upright
+    out, up = math.sin(tilt) * normals, math.cos(tilt)
+    return np.column_stack([out[:, 0], upright * out[:, 1] - turned * up, turned * out[:, 1] + upright * up])
+
+
+def halo_path(center, length, setting, diameter, margin, beyond=0.0):
+    """Right half of the curve of melee centres, from the top of the point to the base.
+
+    Seen from the front, every stone keeps the margin from the girdle.  On a bowed halo the stones
+    toward the point and the base lean further over, so their centres sit that much closer in.
+    `beyond` gives the curve that far outside the centres instead.
+    """
+    tilt = math.radians(setting["lean_deg"])
+    radius = diameter / 2
+    if not setting["bow"]:
+        return offset_path(center, margin + radius * math.cos(tilt) + beyond)
+    path = offset_path(center, margin + radius * math.cos(tilt))
+    bow = bow_of(setting, center, length, diameter, margin)
+    along = shapely.line_locate_point(center.exterior, shapely.points(path))
+    feet = shapely.get_coordinates(shapely.line_interpolate_point(center.exterior, along))
+    normals = path - feet
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    for _ in range(3):
+        lean = np.einsum("ij,ij->i", stone_axes(bow, tilt, path, normals)[:, :2], normals)
+        reach = margin + radius * np.sqrt(1 - lean**2)
+        path = feet + normals * reach[:, None]
+    path = feet + normals * (reach + beyond)[:, None]
+    path[[0, -1], 0] = 0
+    return path
+
+
+def equal_pitch(path, count):
+    """`count` centres on a half curve with equal chords and one at the top, and that chord."""
     arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
 
     def sample(s):
@@ -144,13 +238,12 @@ def equal_pitch(center, offset, count):
     return np.concatenate([half, half[:0:-1] * [-1, 1]]), pitch
 
 
-def halo_size(center, setting):
+def halo_size(center, length, setting):
     """Melee diameter and the margin it takes: by default the largest stock size that closes the halo."""
     count, margin, tight = setting["halo_count"], setting["margin"], setting["min_spacing"]
-    cos_t = math.cos(math.radians(setting["lean_deg"]))
 
     def spacing(diameter, gap):
-        return equal_pitch(center, gap + diameter / 2 * cos_t, count)[1] - diameter
+        return equal_pitch(halo_path(center, length, setting, diameter, gap), count)[1] - diameter
 
     diameter = setting["melee_diameter"]
     if diameter == "stock":
@@ -193,9 +286,11 @@ def design(variant):
     ring = mirror(right)
     center = orient(Polygon(ring))
 
-    diameter, margin = halo_size(center, setting)
+    diameter, margin = halo_size(center, length, setting)
     radius = diameter / 2
-    melee, pitch = equal_pitch(center, margin + radius * cos_t, count)
+    rim_offset = margin + (diameter + setting["rim"]) * cos_t
+    bow = bow_of(setting, center, length, diameter, margin)
+    melee, pitch = equal_pitch(halo_path(center, length, setting, diameter, margin), count)
     assert np.allclose(melee[1:half_count + 1], melee[:half_count:-1] * [-1, 1], atol=1e-8)
 
     def mirrored(index, value):
@@ -211,9 +306,16 @@ def design(variant):
     normals[0], feet[0] = np.array([0.0, 1.0]), np.array([0.0, length])
 
     def footprint(xy, normal, size):
-        """Plan view of a disc leaning outward about its tangent."""
+        """Plan view of a disc leaning outward about its tangent, as the halo is drawn before it is bowed."""
         disc = affinity.scale(Point(0, 0).buffer(size, quad_segs=64), cos_t, 1, origin=(0, 0))
         disc = affinity.rotate(disc, math.degrees(math.atan2(normal[1], normal[0])), origin=(0, 0))
+        return affinity.translate(disc, *xy)
+
+    def seen(xy, normal, size):
+        """The same disc as it shows from the front once the halo is bowed."""
+        axis = stone_axes(bow, tilt, xy, normal)[0]
+        disc = affinity.scale(Point(0, 0).buffer(size, quad_segs=64), axis[2], 1, origin=(0, 0))
+        disc = affinity.rotate(disc, math.degrees(math.atan2(axis[1], axis[0])), origin=(0, 0))
         return affinity.translate(disc, *xy)
 
     prong_radius = setting["bead_ratio"] * diameter / 2
@@ -246,8 +348,10 @@ def design(variant):
     # Envelope of the halo: the offset of the girdle outline below the shoulders,
     # and the tangent hull of the three top stones above them, joined on the
     # second stones' own footprints so the outline stays tangent-continuous.
-    rim_offset = margin + (diameter + setting["rim"]) * cos_t
     body = center.buffer(rim_offset, quad_segs=96)
+    if setting["bow"]:
+        outside = halo_path(center, length, setting, diameter, margin, beyond=(radius + setting["rim"]) * cos_t)
+        body = orient(Polygon(mirror(outside[::-1])))
     lobes = [footprint(xy, n, radius + setting["rim"]) for xy, n in zip(melee, normals)]
     crown = unary_union([lobes[i] for i in (count - 1, 0, 1)]).convex_hull
     far = 40
@@ -271,6 +375,19 @@ def design(variant):
     else:
         rim = envelope
     scallop = max(Point(p).distance(rim.exterior) for p in envelope.exterior.coords)
+
+    # With a lip, the scallops are only the top of the outer wall.  Below them
+    # the wall is one smooth band that follows the girdle, inside the deepest
+    # dip so that it never shows from the front.
+    shallowest = min(Point(p).distance(center) for p in rim.exterior.coords)
+    band, band_offset = rim, rim_offset
+    if setting["lip_depth"]:
+        # The band keeps one distance from the curve of stone centres, which a bow draws in at the two ends.
+        centres = Polygon(mirror(halo_path(center, length, setting, diameter, margin)[::-1]))
+        dip = min(Point(p).distance(centres) for p in rim.exterior.coords)
+        band = orient(centres.buffer(dip - setting["band_inset"], quad_segs=96))
+        band_offset = max(Point(p).distance(center) for p in band.exterior.coords)
+    assert rim.buffer(1e-6).contains(band)
 
     # Claws stand in the junction nearest each asked height, with one at the heel.
     at_height = lambda j: junctions[j]["girdle_point"][1] / length
@@ -303,11 +420,17 @@ def design(variant):
     frame_opening = center.buffer(-opening_inset)
     frame_outline = center.buffer(-(opening_inset - frame_width))
     frame_middle = center.buffer(-(opening_inset - frame_width / 2)).exterior
-    # Its outline is a plain offset of the girdle, inside the halo's edge and inside every scallop.
-    shallowest = min(Point(p).distance(center) for p in rim.exterior.coords)
-    back_offset = min(rim_offset - setting["back_inset"], shallowest - BACK_HIDDEN)
+    # Its outline is a plain offset of the girdle, inside the halo's edge by a share of the halo's
+    # width and inside every scallop.
+    back_offset = min(rim_offset * (1 - setting["back_inset"]), shallowest - BACK_HIDDEN)
     rail_outline = center.buffer(back_offset, quad_segs=96)
-    assert rim.buffer(-BACK_HIDDEN + .01).contains(rail_outline)
+    back_ends = setting["back_ends"] * (length + 2 * rim_offset)
+    if back_ends:
+        # Drawn in further at the point and the base: what is left of the outline when it is slid that far up and down.
+        for slide in (back_ends, -back_ends):
+            rail_outline = rail_outline.intersection(affinity.translate(center.buffer(back_offset, quad_segs=96), 0, slide))
+        rail_outline = orient(rail_outline.buffer(-.1, quad_segs=24).buffer(.1, quad_segs=24))
+    assert rim.buffer(-BACK_HIDDEN + .01).contains(rail_outline), "the halo is too narrow to hide this back"
     rail_opening = rail_outline.buffer(-rail_width, quad_segs=96)
     rail_middle = rail_outline.buffer(-rail_width / 2, quad_segs=96).exterior
     stations = []
@@ -317,7 +440,7 @@ def design(variant):
         else:
             foot, normal = (np.asarray(junctions[index][k]) for k in ("girdle_point", "normal"))
         start = crossing(frame_middle, foot, foot - normal * 6)
-        end = crossing(rail_middle, foot, foot + normal * 6)
+        end = crossing(rail_middle, start, foot + normal * 6)
         stations.append(dict(kind=kind, index=index, girdle_point=foot.tolist(), normal=normal.tolist(),
                              start=start.tolist(), end=end.tolist()))
     struts = [dict(junction=j, girdle_point=junctions[j]["girdle_point"], normal=junctions[j]["normal"])
@@ -326,9 +449,15 @@ def design(variant):
                        + [LineString([s["start"], s["end"]]).buffer(rib_width / 2, cap_style="flat")
                           for s in stations])
     back = orient(back.buffer(WINDOW_FILLET, quad_segs=24).buffer(-WINDOW_FILLET, quad_segs=24))
-    assert back.geom_type == "Polygon" and len(back.interiors) == len(stations) + 1, len(back.interiors)
+    assert back.geom_type == "Polygon" and 1 < len(back.interiors) <= len(stations) + 1, len(back.interiors)
+    # Where the back ring is drawn in onto the pear ring the windows between them narrow, and a
+    # window that is nowhere wide enough to cast clean is closed up.
     holes = sorted((Polygon(r) for r in back.interiors), key=lambda p: -p.area)
-    windows = holes[1:]
+    windows = [hole for hole in holes[1:] if not hole.buffer(-WINDOW_MIN / 2).is_empty]
+    if len(windows) < 4:
+        windows = []          # a stray pair is closed too: on a narrow halo the two rings become one
+    back = orient(Polygon(back.exterior, [hole.exterior for hole in [holes[0], *windows]]))
+    assert len(windows) % 2 == 0, len(windows)
 
     # A chain loop sits at each shoulder, in a gap between two halo stones and
     # as far in as its bore allows.  Of those gaps it takes the one nearest the
@@ -359,7 +488,7 @@ def design(variant):
             for side in (1, -1)]
     beyond = Point(eye_center).distance(envelope.exterior) * (-1 if envelope.contains(Point(eye_center)) else 1)
 
-    stone_gaps = [footprint(xy, n, radius).distance(center) for xy, n in zip(melee, normals)]
+    stone_gaps = [seen(xy, n, radius).distance(center) for xy, n in zip(melee, normals)]
     wall = min(rim.exterior.distance(footprint(xy, n, radius)) for xy, n in zip(melee, normals))
     assert len(prongs) == 2 * count
     assert min(stone_gaps) >= margin - 2e-3, min(stone_gaps)
@@ -371,7 +500,8 @@ def design(variant):
         melee_clearance=pitch - diameter, pitch=pitch,
         prong_diameter=2 * prong_radius, prong_overlap=prong_overlap,
         rim_allowance=setting["rim"], wall_at_melee=wall, rim_style=setting["rim_style"], scallop_depth=scallop,
-        back_inset=rim_offset - back_offset,
+        back_inset=rim_offset - back_offset, back_inset_ends=rim_offset - back_offset + back_ends,
+        band_inset=rim_offset - band_offset,
         halo_metal_mm2=rim.area - center.area - count * math.pi * radius**2 * cos_t,
         halo_stone_share=count * math.pi * radius**2 * cos_t / (rim.area - center.area),
         body_width=body_width, body_height=body_height,
@@ -390,6 +520,8 @@ def design(variant):
         setting=setting, count=count, diameter=diameter, margin=margin, spacing=pitch - diameter,
         tilt_deg=setting["lean_deg"], measures=measures,
         claw_reach=setting["claw_reach"] * width, azure_radius=AZURE_RATIO * diameter, rim_offset=rim_offset,
+        band_offset=band_offset, back_offset=back_offset, band=coords(band),
+        bow=bow,
         pear=ring.tolist(), widest_y=float(right[np.argmax(right[:, 0]), 1]),
         rim=coords(rim), melee=melee.tolist(), melee_normals=[n.tolist() for n in normals],
         junctions=junctions, prongs=prongs, claws=claws, eyes=eyes, stations=stations, struts=struts,
@@ -458,19 +590,35 @@ def export_back(model, path):
 
 
 def export_csv(model, path):
+    """Melee and shared beads where the bowed halo puts them, with how each leans, and the claw roots.
+
+    A stone or bead leans by lean_deg from the viewing axis, toward the plan direction (lean_x, lean_y).
+    """
+    bow, tilt = model["bow"], math.radians(model["tilt_deg"])
+    drop, slope = bow_curve(bow)
+
+    def placed(xy, z, outward):
+        """A point built at height z over a plan point of the level halo, as the bow carries it, and its lean."""
+        fall = float(slope(xy[1]))
+        upright = 1 / math.sqrt(1 + fall**2)
+        axis = stone_axes(bow, tilt, xy, outward)[0]
+        flat = math.hypot(axis[0], axis[1])
+        heading = (axis[:2] / flat).tolist() if flat > 1e-9 else list(outward)
+        at = (xy[0], xy[1] - z * fall * upright, float(drop(xy[1])) + z * upright)
+        return [*(round(v, 4) for v in at)], round(math.degrees(math.atan2(flat, axis[2])), 2), [round(v, 4) for v in heading]
+
     with path.open("w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["id", "type", "x_mm", "y_mm", "z_mm", "diameter_mm", "lean_deg",
                          "lean_x", "lean_y", "adjacent_melee"])
-        tilt = round(model["tilt_deg"], 2)
         for i, (xy, normal) in enumerate(zip(model["melee"], model["melee_normals"]), 1):
-            writer.writerow([f"M{i:02}", "melee", *(round(v, 4) for v in xy), 0, model["diameter"], tilt,
-                             *(round(v, 4) for v in normal), ""])
+            at, lean, heading = placed(xy, 0, normal)
+            writer.writerow([f"M{i:02}", "melee", *at, model["diameter"], lean, *heading, ""])
         for i, prong in enumerate(model["prongs"], 1):
             neighbors = " / ".join(f"M{k + 1:02}" for k in prong["pair"])
-            writer.writerow([f"P{i:02}", prong["side"] + " shared prong", *(round(v, 4) for v in prong["xy"]),
-                             round(prong["z"], 4), round(prong["diameter"], 3), tilt,
-                             *(round(v, 4) for v in prong["outward"]), neighbors])
+            at, lean, heading = placed(prong["xy"], prong["z"], prong["outward"])
+            writer.writerow([f"P{i:02}", prong["side"] + " shared prong", *at, round(prong["diameter"], 3), lean,
+                             *heading, neighbors])
         for i, claw in enumerate(model["claws"], 1):
             pair = model["junctions"][claw["junction"]]["pair"]
             writer.writerow([f"C{i:02}", "center claw root", *(round(v, 4) for v in claw["root"]), "", "", 0,
@@ -478,11 +626,14 @@ def export_csv(model, path):
                              " / ".join(f"M{k + 1:02}" for k in pair)])
 
 
-OUTLINES = ("pear", "rim", "frame_opening", "frame_outline", "rail_outline", "rail_opening", "rear_outline")
+OUTLINES = ("pear", "rim", "band", "frame_opening", "frame_outline", "rail_outline", "rail_opening", "rear_outline")
 
 
 def compact(model, tolerance=.0005, places=4):
-    """The layout as it is written out: outlines thinned to half a micron, numbers to 0.1 micron."""
+    """The layout as it is written out: outlines thinned to half a micron, numbers to 0.1 micron.
+
+    The line of the bow keeps the precision it was solved to, because its slope is taken from it.
+    """
     thin = lambda ring: list(Polygon(ring).simplify(tolerance).exterior.coords[:-1])
     model = dict(model, **{name: thin(model[name]) for name in OUTLINES},
                  rear_openings=[thin(ring) for ring in model["rear_openings"]])
@@ -495,7 +646,7 @@ def compact(model, tolerance=.0005, places=4):
         if isinstance(value, (list, tuple)):
             return [tidy(v) for v in value]
         return value
-    return tidy(model)
+    return dict(tidy(model), bow=model["bow"])
 
 
 def main(only=()):

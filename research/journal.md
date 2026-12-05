@@ -2,6 +2,17 @@
 
 A dated record of what I studied, what I learned, what I decided, and what I still need to check. Earlier entries were reconstructed from dated files in the archive.
 
+## 2026-12-05 — Turned the pink pear halo outward for the side view
+
+Rebuilt all ten options so the pendant comes close to the inspiration from the side and at three-quarters. The halo leans 30° and bows with the pear, over a band with a straight foot and a tapered gallery.
+
+- From the side a halo stone now shows about half of its width. On the 8° halo it showed little more than a quarter, and the inspiration shows about 0.8. A 34° lean still builds and 37° does not.
+- The pear is seated half the bow back. On the 1.51 ct with 21 stones it stands 0.18 mm in front of the halo stone at its point and 0.06 mm at its base, and its girdle is 0.13 mm below the tops of the stones on its flanks.
+- The band under the halo stones has a level foot, so the halo ends in a straight line from the side. The back frame is smaller than the halo, and nine bars lean in to carry it.
+- What it cost with 21 stones: melee one stock size smaller, 1.15 and 1.35 mm, a body about 0.6 mm shorter and 0.4 mm narrower, and 0.3 to 0.4 mm more depth, 3.93 and 4.31 mm.
+- **Still open:** Have the bench jeweler confirm that the seats can be cut on a 30° slope, the 0.11–0.18 mm of platinum outside the halo seats, and which stones to set first. Ask for a quote on the smaller melee.
+- [CAD viewer and halo options](pear-halo-cad/index.html) · [Design notes and generator settings](pear-halo-cad/README.md)
+
 ## 2026-12-04 — Set the pink pear halo to the edge and added halo options
 
 Rebuilt the CAD so the halo diamonds run to the outline over a flat, separate back, and generated each stone with 21, 23, 25, 27 and 29 halo diamonds.

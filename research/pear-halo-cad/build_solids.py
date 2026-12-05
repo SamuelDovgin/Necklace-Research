@@ -59,15 +59,24 @@ SEAT_DROP = .38           # mm: height of that cone
 SEAT_MAX = .105           # x width: the seat reaches at most this far in under the stone
 LAND = .15                # mm of metal left under the seat
 POINT_RELIEF = .18        # mm radius: the seat is opened up under the keel at the point
+SEAT_LAP = .15            # mm the bowed halo ring runs in under the level seat ring, so the two are one piece
+SEAT_GAP = .03            # mm: however far the pear is seated back, its girdle stays this far above the land beside it
+BOW_STEP = .25            # mm: solids are divided this finely before they are bowed
+SEAT_WALL_MIN = .05       # mm: a halo seat comes no closer than this to the outside of the halo's wall
 
 # Gallery.
-STRUT_INSET = .08         # struts meet the halo rail this far inside its outer wall
+STRUT_INSET = .02         # the gallery bars meet the halo all but flush with its smooth band
 STRUT_DEPTH = .36         # mm, measured across the rail
+FOOT_BELOW = .03          # mm: a level foot stands this far behind the deepest point of the bowed band
 SLOT_MIN = .35            # smallest open gap allowed between the halo and the flat back
+SLANT_MAX = 68            # degrees: a gallery bar leans in no further than this from upright
+BAR_APART = .40           # mm: the pair of bars beside the top stone share one foot if theirs would stand closer than this
+FORK_CLEAR = .30          # mm: a web fills the fork between that pair up to where they stand this far apart
 EDGE = .10                # edge radius on the back frame
 EYE_FILLET = .16          # mm radius where a chain eye meets the halo's outer wall
 SLIVER = 2e-4             # mm: shorter edges left by the booleans are collapsed
 WELD = 1e-4               # mm: vertices closer than this are written as one
+WELD_MOST = 4e-4          # mm: the reach is doubled up to this where a finer fold keeps the written surface from closing
 WEB_TOLERANCE = .002      # mm the lighter mesh for the web viewer may move from the solid
 
 
@@ -153,6 +162,59 @@ def upright_frame(xy, z, normal):
                             [xy[0], xy[1], z]])
 
 
+def bend(lv, shape, hang=False):
+    """Carry a solid built on a flat halo onto the bowed one.
+
+    Plan positions at the level of the melee girdles stay where the layout put them.  Everything
+    above and below stands along the normal of the bowed surface, as the stones do.  With `hang`,
+    whatever was built below the foot of the band falls straight from there to the level foot
+    instead: a millimetre below the band on the flat is the level foot itself.
+    """
+    if not lv.bow:
+        return shape
+
+    def move(points):
+        y, z = points[:, 1], points[:, 2]
+        slope = lv.slope(y)
+        upright = 1 / np.sqrt(1 + slope**2)
+        if hang:
+            fallen = np.clip(lv.band_bottom - z, 0, 1)
+            z = np.maximum(z, lv.band_bottom)
+        height = lv.drop(y) + z * upright
+        if hang:
+            height = height + fallen * (lv.foot - height)
+        return np.column_stack([points[:, 0], y - z * slope * upright, height])
+    return shape.refine_to_length(BOW_STEP).warp_batch(move)
+
+
+def lower(lv, shape):
+    """Drop a solid by the bow at each point, without leaning it."""
+    if not lv.bow:
+        return shape
+    return shape.refine_to_length(BOW_STEP).warp_batch(lambda points: points + np.column_stack(
+        [np.zeros((len(points), 2)), lv.drop(points[:, 1])]))
+
+
+def carried(lv, shape, xy):
+    """A small solid built on the flat halo, carried rigidly onto the bowed one at a plan point."""
+    if not lv.bow:
+        return shape
+    there = bent_frame(lv, np.column_stack([np.eye(3), [xy[0], xy[1], 0.0]]))
+    return shape.translate((-xy[0], -xy[1], 0)).transform(there)
+
+
+def bent_frame(lv, frame):
+    """A placement on the flat halo, carried rigidly onto the bowed one."""
+    if not lv.bow:
+        return frame
+    x, y, z = frame[:, 3]
+    slope = lv.slope(y)
+    c = 1 / math.sqrt(1 + slope**2)
+    s = slope * c
+    turn = np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+    return np.column_stack([turn @ frame[:, :3], [x, y - z * s, lv.drop(y) + z * c]])
+
+
 # --------------------------------------------------------------------------- levels
 
 def levels(model):
@@ -163,22 +225,47 @@ def levels(model):
     centre_rho = model["margin"] + d / 2 * cos_t
     deck_rho, deck_z = centre_rho + DECK * d * sin_t, DECK * d * cos_t
     deck = lambda rho: deck_z - tan_t * (rho - deck_rho)
-    under = lambda rho: deck(rho) - rail_thickness(d) / cos_t
+    thick = rail_thickness(d) / cos_t                 # of the rail, measured upright
+    under = lambda rho: deck(rho) - thick
     lip = deck(0)             # the rail runs in flat under the pear's girdle at this level
     melee_top = (ROUND["table_z"] * cos_t + ROUND["table_r"] * sin_t) * d
-    girdle_z = melee_top + setting["stone_lift"]
+    bow = model["bow"]
+    drop, slope = layout.bow_curve(bow)
+    # The pear stands proud of the stones on its flanks, less the share of the bow it is seated back by to meet
+    # the stones at its point and base.  Its girdle always stays clear of the land beside it.
+    girdle_z = max(melee_top + setting["stone_lift"] - setting["stone_sink"] * bow["depth"],
+                   lip + setting["seat_clearance"] + SEAT_GAP)
     crown, pavilion = model["crown"] * width, model["pavilion"] * width
     girdle = model["depth"] - crown - pavilion
-    rim_rho = model["rim_offset"]
-    back_bottom = girdle_z - pavilion - setting["culet_cover"]
-    back_top = back_bottom + setting["back_thickness"]
-    wall_top, wall_bottom = deck(rim_rho), under(rim_rho)
+    # The outer wall: scalloped down to the foot of the rail, or a scalloped lip over a smooth band.
+    rim_rho, band_rho = model["rim_offset"], model["band_offset"]
+    lip_drop = setting["lip_depth"] * d / cos_t       # of the lip, measured upright
+    wall_top, band_bottom = deck(rim_rho), under(band_rho)
+    band_top = deck(band_rho) - lip_drop if lip_drop else wall_top
+    # The foot of the band bows with the stones, or a wall under it carries it down to one level.
+    assert setting["band_foot"] in ("bowed", "level"), 'band_foot is "bowed" or "level"'
+    foot, hang = None, (0.0, 0.0)
+    if bow["depth"] and setting["band_foot"] == "level":
+        along = np.asarray(model["band"])[:, 1]
+        bowed = drop(along) + band_bottom / np.sqrt(1 + slope(along)**2)
+        foot = float(bowed.min()) - FOOT_BELOW
+        hang = (float(bowed.min()) - foot, float(bowed.max()) - foot)
+    # The flat back clears the culet.  Where a gallery gap is asked it also stays that far behind the foot of the
+    # band: its level foot, or on a bowed one the foot at the flanks.
+    back_top = girdle_z - pavilion - setting["culet_cover"] + setting["back_thickness"]
+    if setting["gallery_gap"]:
+        back_top = min(back_top, (band_bottom if foot is None else foot) - setting["gallery_gap"] * width)
+    back_bottom = back_top - setting["back_thickness"]
     return SimpleNamespace(
-        d=d, tilt=tilt, sin_t=sin_t, cos_t=cos_t, centre_rho=centre_rho, deck=deck, under=under,
+        d=d, tilt=tilt, sin_t=sin_t, cos_t=cos_t, centre_rho=centre_rho, deck=deck, under=under, thick=thick,
         lip=lip, melee_top=melee_top, girdle_z=girdle_z, crown=crown, pavilion=pavilion, girdle=girdle,
-        table_z=girdle_z + girdle + crown, culet_z=girdle_z - pavilion, rim_rho=rim_rho,
-        wall_top=wall_top, wall_bottom=wall_bottom, back_bottom=back_bottom, back_top=back_top,
-        collar_bottom=min(under(0) - .03, lip - SEAT_DROP - LAND), slot=wall_bottom - back_top,
+        table_z=girdle_z + girdle + crown, culet_z=girdle_z - pavilion, rim_rho=rim_rho, band_rho=band_rho,
+        lip_drop=lip_drop, wall_top=wall_top, band_top=band_top, band_bottom=band_bottom,
+        back_bottom=back_bottom, back_top=back_top,
+        collar_bottom=min(under(0) - .03, lip - SEAT_DROP - LAND), foot=foot, hang=hang,
+        slot=(band_bottom if foot is None else foot) - back_top,
+        open_least=(band_bottom - bow["depth"] if foot is None else foot) - back_top,
+        bow=bow["depth"], drop=drop, slope=slope,
         clear=setting["seat_clearance"], low=back_bottom - 2, high=girdle_z + girdle + crown + 2,
         scale=width / 5.23)
 
@@ -357,17 +444,52 @@ def seat_opening(model, lv, stone_cut):
     return largest(unary_union([follows, widest, Point(tip).buffer(POINT_RELIEF, quad_segs=12)]))
 
 
+def outer_wall(model, lv, top):
+    """Everything inside the halo's outer wall, up to `top`.
+
+    The wall is the scalloped outline all the way down, or a scalloped lip of that outline over
+    a smooth band that stands inside every dip.
+    """
+    wall = prism(Polygon(model["rim"]), lv.low + .5, top)
+    if not lv.lip_drop:
+        return wall
+    return prism(Polygon(model["band"]), lv.low + .5, top) + (wall - under_rail(model, lv, lv.thick - lv.lip_drop))
+
+
 def halo_rail(model, lv, opening):
-    """Bevelled ring that carries the melee and runs in under the pear as its seat ring."""
-    outline, rim = Polygon(model["pear"]), Polygon(model["rim"])
+    """Bevelled ring that carries the melee, and the seat ring under the pear that it joins.
+
+    The ring is built on the flat and then bowed, with the wall of a level foot under its band if
+    one is asked.  The seat ring stays level under the pear's girdle and only its foot follows the
+    bow, so where the halo drops away at the point and the base it stands above the deck as a low
+    wall, hidden under the stone.
+    """
+    outline = Polygon(model["pear"])
     ring = lambda rho: ring_of(outline.buffer(rho, quad_segs=48))
     far = lv.rim_rho + .8
     top = loft((ring(0), lv.lip), (ring(far), lv.deck(far)), (ring(far), lv.low))
-    blank = top ^ prism(rim, lv.low + .5, lv.lip + 1)
+    blank = top ^ outer_wall(model, lv, lv.lip + 1)
     seat_ring = prism(ring(0), lv.low - 1, lv.lip + 1)
-    hollow = under_rail(model, lv) - seat_ring
+    halo = blank - under_rail(model, lv) - prism(ring(-SEAT_LAP), lv.low - 1, lv.lip + 1)
     below_seat = prism(ring(.001), lv.low - 1, lv.collar_bottom)
-    return blank - hollow - below_seat - prism(opening, lv.low - 1, lv.lip + 1)
+    collar = (blank ^ seat_ring) - lower(lv, below_seat)
+    if lv.foot is not None:
+        halo = halo + foot_wall(model, lv)
+    return (bend(lv, halo, hang=lv.foot is not None) + collar) - prism(opening, lv.low - 1, lv.lip + 1)
+
+
+def foot_wall(model, lv):
+    """On the flat: the wall that gives the smooth band of a bowed halo a level foot.
+
+    The band's own foot bows with the stones.  This wall hangs from it down to one level, so that
+    from the side the halo ends in a straight edge and every gallery bar meets it at one height.
+    It stands flush under the band's outer face and is as deep across the rail as the bars are.
+    Built a millimetre deep; bend() hangs it to the level.
+    """
+    band = Polygon(model["band"])
+    inside = band.buffer(-(STRUT_INSET + STRUT_DEPTH + .02), quad_segs=48)
+    wall = Polygon(band.exterior.coords, [inside.exterior.coords])     # the band's own ring, so the faces are one
+    return prism(wall, lv.band_bottom - 1, lv.high) ^ under_rail(model, lv, .06)      # rooted inside the rail
 
 
 def under_rail(model, lv, lift=0.0):
@@ -393,22 +515,55 @@ def back_frame(model, lv):
 
 
 def struts(model, lv):
-    """Posts from the back frame's outer rail up to the halo rail, each under a junction of two melee."""
+    """Bars from the back frame's outer ring up to the foot of the halo's band, each under a junction of two melee.
+
+    The back is smaller than the halo, so they slant in as the ribs of a tapered gallery.  Where the
+    back ring is too small to give the pair beside the top stone a foot each, the two rise from one
+    foot on the long axis, and a web fills the fork between them up to where they stand clear of
+    each other.  Returns the bars and that web.
+    """
     thick, width = model["setting"]["back_thickness"], model["setting"]["rib_width"]
     below = Polygon(model["rail_outline"]).difference(Polygon(model["rail_opening"])).buffer(-.004)
-    wall = Polygon(model["rim"]).buffer(-STRUT_INSET, quad_segs=48)
+    wall = Polygon(model["band"]).buffer(-STRUT_INSET, quad_segs=48)
     above = wall.difference(wall.buffer(-STRUT_DEPTH, quad_segs=48))
     span = prism(box(-40, -40, 40, 40), lv.back_bottom + .55 * thick, lv.high)
-    fits = under_rail(model, lv, .06) ^ span          # rooted inside the plate and inside the rail
-    z0, z1 = lv.back_bottom + .5 * thick, lv.wall_bottom + .25
+    fits = bend(lv, under_rail(model, lv, .06)) ^ span          # rooted inside the plate and inside the rail
+
+    def footing(point, normal, ring):
+        strip = LineString([point - normal * 1.6, point + normal * 8]).buffer(width / 2, cap_style="flat")
+        return largest(strip.intersection(ring).buffer(-.05).buffer(.05, quad_segs=6))
+
+    ends = [[footing(np.asarray(station["girdle_point"]), np.asarray(station["normal"]), ring) for ring in (below, above)]
+            for station in model["struts"]]
+    fork = ends[0][0].distance(ends[1][0]) < BAR_APART          # the first two stand beside the top stone
+    if fork:
+        tip = max(model["pear"], key=lambda point: point[1])
+        ends[0][0] = ends[1][0] = footing(np.array([0.0, tip[1]]), np.array([0.0, 1.0]), below)
+    feet = [low for low, _ in ends[1:]]
+    assert min(a.distance(c) for i, a in enumerate(feet) for c in feet[i + 1:]) >= BAR_APART, "two gallery bars crowd each other"
+
     posts = []
-    for station in model["struts"]:
-        foot, normal = np.asarray(station["girdle_point"]), np.asarray(station["normal"])
-        bar = LineString([foot, foot + normal * 8]).buffer(width / 2, cap_style="flat")
-        low, high = (largest(bar.intersection(band).buffer(-.05).buffer(.05, quad_segs=6)) for band in (below, above))
-        post = mf.Manifold.batch_hull([prism(low, z0, z0 + .01), prism(high, z1, z1 + .01)])
+    for low, high in ends:
+        # All of the lean lies in the open gap: the bar leaves the plate at its front face and
+        # meets the halo at the foot of the band, where its head is bowed with the halo.
+        if lv.foot is None:
+            head = carried(lv, prism(high, lv.band_bottom - .01, lv.band_bottom + .25), high.centroid.coords[0])
+        else:       # under a level foot the head stands upright, where the bow has carried the foot of the band
+            slope = float(lv.slope(high.centroid.y))
+            head = prism(high, lv.foot - .01, lv.foot + .25).translate((0, -lv.band_bottom * slope / math.sqrt(1 + slope**2), 0))
+        post = union([prism(low, lv.back_bottom + .5 * thick, lv.back_top),
+                      mf.Manifold.batch_hull([prism(low, lv.back_top - .01, lv.back_top), head])])
         posts.append(post ^ fits)
-    return posts
+    webs = []
+    if fork:
+        cut = lambda bar, z: largest(unary_union([Polygon(ring) for ring in bar.slice(z).to_polygons()]))
+        clear = lambda z: cut(posts[0], z).distance(cut(posts[1], z)) - FORK_CLEAR
+        reach = lv.band_bottom + min(lv.drop(high.centroid.y) for _, high in ends[:2]) if lv.foot is None else lv.foot
+        top = reach - .2                                         # well below the halo
+        level = brentq(clear, lv.back_top + .02, top, xtol=1e-3) if clear(top) > 0 else top
+        webs.append(mf.Manifold.batch_hull([prism(ends[0][0], lv.back_top - .01, lv.back_top)]
+                                           + [prism(cut(post, level), level - .01, level) for post in posts[:2]]))
+    return posts, webs
 
 
 def claw(model, lv, facets, spec):
@@ -423,8 +578,10 @@ def claw(model, lv, facets, spec):
     half = spec["half_width"]
     reach = model["claw_reach"]
     bead = next(p for p in model["prongs"] if p["junction"] == spec["junction"] and p["side"] == "inner")
-    bead_s = (np.asarray(bead["xy"]) - root) @ normal
+    bead_at = bent_frame(lv, upright_frame(bead["xy"], bead["z"], bead["outward"]))[:, 3]   # on the bowed halo
+    bead_s = (bead_at[:2] - root) @ normal
     bead_r = bead["diameter"] / 2
+    land = lv.lip + lv.drop(root[1])          # the deck beside the pear, which the bow lowers
     girdle_top = lv.girdle_z + lv.girdle
 
     def over(s, thick):
@@ -435,8 +592,8 @@ def claw(model, lv, facets, spec):
         """An ellipsoid s outward of the girdle: half-width a, half-depth b, half-height c."""
         return ellipsoid((s, 0, z), (b, a, c))
 
-    back = link(bead_s, bead["z"] + .02, bead_r, bead_r, .20 * m)
-    foot = link(.05, lv.lip - .02, .85 * half, .13, .16)
+    back = link(bead_s, bead_at[2] + .02, bead_r, bead_r, .20 * m)
+    foot = link(.05, land - .02, .85 * half, .13, .16)
     waist = link(.17, lv.girdle_z + lv.girdle / 2, half, .16, lv.girdle / 2 + .08)
     talon = [waist,
              link(.07, girdle_top + .19 * k, .97 * half, .20 * k, .17 * k),
@@ -449,7 +606,7 @@ def claw(model, lv, facets, spec):
 
 def eye_thickness(model, lv):
     """A chain eye is as deep as asked, but no deeper than the halo's outer wall."""
-    return min(model["setting"]["eye_thickness"], lv.wall_top - lv.wall_bottom - .02)
+    return min(model["setting"]["eye_thickness"], lv.wall_top - lv.band_bottom - .02)
 
 
 def eye(model, lv, spec):
@@ -459,49 +616,61 @@ def eye(model, lv, spec):
     inner, outer = spec["inner"] / math.cos(math.pi / turns), spec["outer"]   # flats of the bore on the clear size
     ease = min(.18, thick / 2 - .02, (outer - inner) / 2 - .02)
     profile = box(inner, -thick / 2, outer, thick / 2).buffer(-ease).buffer(ease, quad_segs=6)
-    middle = lv.wall_bottom + .02 + thick / 2
+    middle = lv.band_bottom + .02 + thick / 2
     ring = revolve(ring_of(profile, .001), turns).translate((*spec["xy"], middle))
     # Fillets fill the notches between the ring and the wall, and any slit where the ring passes
     # close to the next scallop.  Nothing else stands outside the halo's outline.
-    joined = unary_union([Polygon(model["rim"]), Point(spec["xy"]).buffer(outer - .02, quad_segs=48)])
+    disc = Point(spec["xy"]).buffer(outer - .02, quad_segs=48)
+    joined = unary_union([Polygon(model["band"]), disc])
     notches = joined.buffer(EYE_FILLET, quad_segs=12).buffer(-EYE_FILLET, quad_segs=12).difference(joined)
     notches = notches.intersection(Point(spec["xy"]).buffer(outer + 2 * EYE_FILLET))
     fillets = [prism(piece.buffer(.01), middle - thick / 2 + ease / 2, middle + thick / 2 - ease / 2)
                for piece in getattr(notches, "geoms", [notches]) if piece.area > 2e-4]
     assert len(fillets) >= 2, "a chain eye does not meet the halo on both sides"
-    return union([ring, *fillets])
+    if lv.lip_drop:
+        # Under a scalloped lip the ring is carried up into it, so no slit is left between the two.
+        under_lip = largest(disc.intersection(Polygon(model["rim"])))
+        fillets.append(prism(under_lip, middle, lv.lip + 1) ^ under_rail(model, lv, lv.thick - lv.lip_drop + .05))
+    return bend(lv, union([ring, *fillets]))
 
 
 def build(variant):
     model = layout.design(variant)
     lv = levels(model)
-    assert lv.slot >= SLOT_MIN, f"only {lv.slot:.2f} mm between the halo and the back"
+    assert lv.open_least >= SLOT_MIN, f"only {lv.open_least:.2f} mm between the halo and the back"
     facets, stone_info = center_stone(model)
     lift = (0, 0, lv.girdle_z)
     stone = pear_solid(facets).translate(lift)
     stone_cut = pear_solid(facets, lv.clear).translate(lift)
 
-    melee_frames = [leaning_frame(xy, 0, normal, lv.tilt)
+    melee_frames = [bent_frame(lv, leaning_frame(xy, 0, normal, lv.tilt))
                     for xy, normal in zip(model["melee"], model["melee_normals"])]
     melee = [revolve(round_profile(lv.d)).transform(frame) for frame in melee_frames]
-    seats = union([seat_cutter(model).transform(frame) for frame in melee_frames])
+    seat_cuts = [seat_cutter(model).transform(frame) for frame in melee_frames]
+    seats = union(seat_cuts)
 
     rail = halo_rail(model, lv, seat_opening(model, lv, stone_cut))
     prong = prong_solid(model)
-    prongs = [prong.transform(leaning_frame(p["xy"], p["z"], p["outward"], lv.tilt)) for p in model["prongs"]]
+    prongs = [prong.transform(bent_frame(lv, leaning_frame(p["xy"], p["z"], p["outward"], lv.tilt)))
+              for p in model["prongs"]]
+    if lv.lip_drop:
+        # A bead's root stops with the lip: nothing runs down the outside of the smooth band.
+        walled = bend(lv, outer_wall(model, lv, lv.high))
+        prongs = [bead ^ walled for bead in prongs]
     claws = [claw(model, lv, facets, spec) for spec in model["claws"]]
     frame = back_frame(model, lv)
-    posts = struts(model, lv)
+    posts, roots = struts(model, lv)
     eyes = [eye(model, lv, spec) for spec in model["eyes"]]
 
     cutters = union([stone_cut, seats])
     raw = dict(rail=rail, prongs=union(prongs), claws=union(claws),
-               gallery=union([frame, *posts]), eyes=union(eyes))
+               gallery=union([frame, *posts, *roots]), eyes=union(eyes))
     parts = {name: without_specks(shape - cutters) for name, shape in raw.items()}
     metal = without_specks((union(list(raw.values())) - cutters).simplify(SLIVER))
     return SimpleNamespace(key=model["key"], model=model, lv=lv, facets=facets, stone_info=stone_info, stone=stone,
                            stone_cut=stone_cut, melee=melee, melee_frames=melee_frames, seats=seats,
-                           raw=raw, raw_prongs=prongs, raw_claws=claws, raw_posts=posts, frame=frame,
+                           seat_cuts=seat_cuts,
+                           raw=raw, raw_prongs=prongs, raw_claws=claws, raw_posts=posts, raw_roots=roots, frame=frame,
                            parts=parts, metal=metal)
 
 
@@ -513,19 +682,28 @@ def mesh_arrays(shape):
     Booleans leave vertices that all but share a position, with sliver triangles
     between them.  Vertices within WELD are joined and the slivers dropped, so
     that a program which welds an STL on import still finds a closed surface.
+    Where a fold a little wider than WELD still pinches the surface, the reach
+    is doubled until it closes, up to WELD_MOST.
     """
     mesh = shape.to_mesh()
     vertices = np.asarray(mesh.vert_properties, np.float32)[:, :3]
-    pairs = cKDTree(vertices).query_pairs(WELD, output_type="ndarray")
-    links = coo_matrix((np.ones(len(pairs), bool), (pairs[:, 0], pairs[:, 1])), shape=(len(vertices),) * 2)
-    group = connected_components(links, directed=False)[1]
-    first = np.unique(group, return_index=True)[1]
-    triangles = group[np.asarray(mesh.tri_verts, np.int64)]
-    a, b, c = triangles.T
-    triangles = triangles[(a != b) & (b != c) & (a != c)]
-    # Two triangles on the same three vertices have closed onto each other.
-    _, same, uses = np.unique(np.sort(triangles, axis=1), axis=0, return_inverse=True, return_counts=True)
-    return vertices[first].copy(), triangles[uses[same.ravel()] == 1].astype(np.int32)
+    corners = np.asarray(mesh.tri_verts, np.int64)
+    tree = cKDTree(vertices)
+    reach = WELD
+    while True:
+        pairs = tree.query_pairs(reach, output_type="ndarray")
+        links = coo_matrix((np.ones(len(pairs), bool), (pairs[:, 0], pairs[:, 1])), shape=(len(vertices),) * 2)
+        group = connected_components(links, directed=False)[1]
+        first = np.unique(group, return_index=True)[1]
+        triangles = group[corners]
+        a, b, c = triangles.T
+        triangles = triangles[(a != b) & (b != c) & (a != c)]
+        # Two triangles on the same three vertices have closed onto each other.
+        _, same, uses = np.unique(np.sort(triangles, axis=1), axis=0, return_inverse=True, return_counts=True)
+        triangles = triangles[uses[same.ravel()] == 1].astype(np.int32)
+        if reach >= WELD_MOST or not len(triangles) or is_closed(triangles):
+            return vertices[first].copy(), triangles
+        reach *= 2
 
 
 def is_closed(triangles):
@@ -548,6 +726,45 @@ def write_stl(shape, path):
         file.write(b"Pink pear halo pendant, Pt950 casting body, millimetres".ljust(80))
         file.write(struct.pack("<I", len(triangles)))
         file.write(records.tobytes())
+
+
+def seat_wall(b):
+    """Least metal between a melee seat, with its drill hole and azure, and the outside of the halo's wall."""
+    model, lv = b.model, b.lv
+    outline = Polygon(model["pear"])
+    ring = lambda rho: ring_of(outline.buffer(rho, quad_segs=48))
+    x0, y0, x1, y1 = Polygon(model["rim"]).bounds
+    around = prism(box(x0 - 2, y0 - 2, x1 + 2, y1 + 2), lv.low + .6, lv.high - .1)
+    outside = bend(lv, around - outer_wall(model, lv, lv.high))
+    far = lv.rim_rho + .8
+    under_deck = bend(lv, loft((ring(-.1), lv.deck(-.1)), (ring(far), lv.deck(far)), (ring(far), lv.low)))
+    half = len(b.seat_cuts) // 2 + 1                   # the halo is symmetric
+    return min((cut ^ under_deck).min_gap(outside, 1.0) for cut in b.seat_cuts[:half])
+
+
+def bar_slants(b):
+    """How far each gallery bar leans in from upright, in degrees, measured on the bar where it crosses the open gap."""
+    lv = b.lv
+    angles = []
+    for post, station in zip(b.raw_posts, b.model["struts"]):
+        head = np.asarray(station["girdle_point"]) + np.asarray(station["normal"]) * (
+            b.model["band_offset"] - STRUT_INSET - STRUT_DEPTH / 2)
+        foot = lv.band_bottom + lv.drop(head[1]) if lv.foot is None else lv.foot
+        top = foot - .06                                  # just below the foot of the band, wherever the bow puts it
+        low, high = lv.back_top + .03, max(top, lv.back_top + .1)
+        ends = [np.asarray(post.slice(z).bounds()) for z in (low, high)]
+        (x0, y0), (x1, y1) = [(e[:2] + e[2:]) / 2 for e in ends]
+        outward = (np.array([x0 - x1, y0 - y1]) @ np.asarray(station["normal"]))
+        angles.append(-math.degrees(math.atan2(outward, high - low)))
+    return angles
+
+
+def front_margins(b):
+    """Gap between the pear's girdle and each halo stone as it shows from the front."""
+    pear = Polygon(b.model["pear"])
+    half = len(b.melee) // 2 + 1                       # the halo is symmetric
+    shadows = [unary_union([Polygon(ring) for ring in stone.project().to_polygons()]) for stone in b.melee[:half]]
+    return [shadow.distance(pear) for shadow in shadows]
 
 
 def measure(b):
@@ -576,18 +793,44 @@ def measure(b):
     seat = (b.raw["rail"] ^ b.stone_cut).volume()
     assert seat > 1e-3
     for spec in model["eyes"]:
-        bore = prism(Point(spec["xy"]).buffer(spec["inner"] - 1e-4, quad_segs=24), lv.low, lv.high)
-        assert (metal ^ bore).volume() < 1e-9, "a chain eye is not clear"
+        # The opening follows the loop, which leans with a bowed halo.
+        bore = prism(Point(spec["xy"]).buffer(spec["inner"] - 1e-3, quad_segs=24), lv.band_bottom - .5, lv.wall_top + .5)
+        assert (metal ^ bend(lv, bore)).volume() < 1e-9, "a chain eye is not clear"
 
-    # The back is one flat plate, and only the struts cross the gap between it and the halo.
+    # The back.  Its rear face is one flat plane behind the culet, and nothing reaches past it.
     plate = b.frame.bounding_box()
     assert abs(plate[2] - lv.back_bottom) < 1e-6 and abs(plate[5] - lv.back_top) < 1e-6
+    assert abs(metal.bounding_box()[2] - lv.back_bottom) < 1e-6, "something stands behind the flat back"
+    culet_cover = lv.culet_z - lv.back_bottom
+    assert culet_cover >= setting["culet_cover"] - 1e-9, f"the culet is {culet_cover:.2f} mm inside the back"
+    # The gallery.  The halo stays clear of the back all the way round, least where a bowed halo
+    # tucks back at the point and the base, and only the bars cross that gap: one piece each.
     front = union([b.parts[k] for k in ("rail", "prongs", "claws", "eyes")])
     gap = front.bounding_box()[2] - lv.back_top
     assert gap >= SLOT_MIN, f"the halo comes within {gap:.2f} mm of the back"
-    slab = prism(box(-40, -40, 40, 40), lv.back_top + .05, lv.back_top + gap - .05)
+    slab = prism(box(-40, -40, 40, 40), lv.back_top + gap - .10, lv.back_top + gap - .03)
     crossing = (metal ^ slab).decompose()
-    assert len(crossing) == len(b.raw_posts), f"{len(crossing)} pieces cross the gap"
+    assert len(crossing) == len(b.raw_posts), f"{len(crossing)} pieces reach the halo across the gap"
+    # No slit is left between two bars: on the back ring they stand well apart, or rise from one foot.
+    low = prism(box(-40, -40, 40, 40), lv.back_top + .02, lv.back_top + .04)
+    feet = (b.parts["gallery"] ^ low).decompose()
+    assert len(feet) == len(b.raw_posts) - len(b.raw_roots), f"the bars stand on {len(feet)} feet"
+    apart = min((p.min_gap(q, 1.0) for i, p in enumerate(feet) for q in feet[i + 1:]), default=1.0)
+    assert apart >= BAR_APART - .05, f"two gallery bars stand {apart:.2f} mm apart on the back ring"
+    # Every bar runs from the back ring to the halo.  None leans outward or lies too flat to cast.
+    slants = bar_slants(b)
+    assert all(-1 < a <= SLANT_MAX for a in slants), [round(a, 1) for a in slants]
+    # None of it shows from the front: in plan the gallery stays inside the halo's own outline.
+    shadow = Polygon(max(b.parts["rail"].project().to_polygons(), key=lambda ring: Polygon(ring).area))
+    gallery = unary_union([Polygon(ring) for ring in b.parts["gallery"].project().to_polygons()])
+    assert gallery.difference(shadow.buffer(1e-3)).area < 1e-6, "the gallery shows from the front"
+    wall = seat_wall(b)
+    assert wall >= SEAT_WALL_MIN, f"only {wall:.2f} mm of metal is left outside a halo seat"
+    margins = front_margins(b)
+    # Where the pear's girdle sits against the tops of the halo stones.  A bowed halo stands highest
+    # on the flanks and drops away from the stone at the point and at the two stones beside the heel.
+    tops = [stone.bounding_box()[5] for stone in b.melee]
+    assert min(margins) >= model["margin"] - 3e-3, f"a halo stone shows {min(margins):.3f} mm from the pear"
 
     box_ = metal.bounding_box()
     body = union([b.parts[k] for k in ("rail", "prongs", "claws", "gallery")]).bounding_box()
@@ -601,15 +844,26 @@ def measure(b):
         eye_span=eyes[3] - eyes[0],
         overall_depth=max(box_[5], lv.table_z) - box_[2], metal_depth=box_[5] - box_[2],
         table_to_back=lv.table_z - box_[2], claws_above_table=box_[5] - lv.table_z,
-        stone_above_halo=lv.girdle_z - lv.melee_top, crown_above_halo=lv.table_z - lv.melee_top,
-        halo_tilt_deg=model["tilt_deg"], halo_outer_wall=lv.wall_top - lv.wall_bottom,
+        stone_above_halo=lv.girdle_z - max(tops), crown_above_halo=lv.table_z - max(tops),
+        stone_above_point=lv.girdle_z - tops[0], stone_above_base=lv.girdle_z - tops[len(tops) // 2],
+        girdle_above_land=lv.girdle_z - lv.lip,
+        halo_tilt_deg=model["tilt_deg"], halo_outer_wall=lv.wall_top - lv.band_bottom,
+        halo_bow=lv.bow, halo_width=lv.rim_rho, halo_lip=setting["lip_depth"] * d,
+        halo_band=lv.band_top - lv.band_bottom + lv.hang[0] if lv.lip_drop else 0.0,
+        halo_band_max=lv.band_top - lv.band_bottom + lv.hang[1] if lv.lip_drop else 0.0,
+        band_foot=setting["band_foot"] if lv.bow else "level",
+        band_inset=model["measures"]["band_inset"], seat_wall=wall,
         halo_rim=setting["rim"], halo_edge=setting["rim_style"], seat_lip=seat_lip(model),
         halo_metal_mm2=model["measures"]["halo_metal_mm2"], halo_stone_share=model["measures"]["halo_stone_share"],
-        rail_thickness=rail_thickness(d), culet_cover=lv.culet_z - box_[2],
+        rail_thickness=rail_thickness(d), culet_cover=culet_cover,
         melee_culet_cover=rail_thickness(d) + (ROUND["culet_z"] - DECK) * d,
         back_thickness=setting["back_thickness"], back_flat=True, back_gap=gap, side_window=lv.slot,
-        back_inset=model["measures"]["back_inset"], struts=len(b.raw_posts),
-        center_margin=model["measures"]["center_clearance_min"], center_clearance_min=min(centre_gaps),
+        back_inset=model["measures"]["back_inset"], back_inset_ends=model["measures"]["back_inset_ends"],
+        struts=len(b.raw_posts), shared_roots=len(b.raw_roots),
+        bars_apart=apart,
+        gallery_slant_deg=[min(slants), max(slants)], gallery_hidden=True,
+        center_margin=model["measures"]["center_clearance_min"], front_margin=[min(margins), max(margins)],
+        center_clearance_min=min(centre_gaps),
         melee_clearance=min(pair_gaps), melee_spacing=model["spacing"], melee_pitch=model["measures"]["pitch"],
         seat_clearance=min(metal_gaps), prongs=len(b.raw_prongs), prong_diameter=model["prongs"][0]["diameter"],
         prongs_per_melee=min(held), claws=len(b.raw_claws), claw_width=2 * model["claws"][0]["half_width"],
