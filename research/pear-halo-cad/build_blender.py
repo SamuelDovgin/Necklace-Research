@@ -42,6 +42,10 @@ SHARP = math.radians(38)
 WORLD = .38               # strength of the even studio light
 LENS_CARD = 20            # mm: a dark card around the lens, for the views that face the stones
 CARD_VIEWS = ("front", "angle")
+# The first facet a ray meets inside a centre stone gets a random strength (see center_material),
+# so how much light a stone gives back depends on its cut.  Set on each stone's front render with
+# 21 halo stones so that both come out the same pink.  A stone not listed gets 1.
+INNER_LIGHT = {"LG843602894": 1.4}
 
 
 def group(name, parent=None):
@@ -124,13 +128,20 @@ def gem_material(name, color, body, weight):
     return mat
 
 
-def center_material(name, depth):
+def center_material(name, depth, light=1):
     """The centre stones' fancy vivid pink, the same for both.
 
-    Glass that holds a pink absorption and a soft pink light of its own.  Matched on the front
-    render halfway between two photographs the user supplied: IGI LG843602894 held in tweezers and
-    a 1.39 ct fancy vivid pink on grey.  The strengths inside the stone are set for a stone
-    3.61 mm deep and scale with its depth, so a smaller stone comes out the same color.
+    Glass that holds a pink absorption and is lit from inside.  Every facet a ray meets from
+    within the stone gives off a little pink light, and the first such facet gives off more, at a
+    strength of its own, so the pavilion reads as a mosaic of dark and bright facets the way a cut
+    stone does.  An even glow over the whole stone matched the color too, but lifted the dark
+    facets with the rest and left the stone milky and flat.
+
+    Matched on the front render halfway between two photographs the user supplied, IGI
+    LG843602894 held in tweezers and a 1.39 ct fancy vivid pink on grey: in color, and in how far
+    the stone runs from dark facets to bright ones.  The absorption is set for a stone 3.61 mm
+    deep and scales with its depth, so a smaller stone comes out the same color.  `light` scales
+    the light inside, for a stone whose cut gives back less (INNER_LIGHT).
     """
     mat = bpy.data.materials.new(name)
     mat.diffuse_color = (.80, .42, .44, 1)
@@ -151,14 +162,43 @@ def center_material(name, depth):
         link(second.outputs[0], both.inputs[1])
         return both
 
+    def math(operation, first, second):
+        made = node("ShaderNodeMath")
+        made.operation = operation
+        for socket, value in zip(made.inputs, (first, second)):
+            if isinstance(value, (int, float)):
+                socket.default_value = value
+            else:
+                link(value, socket)
+        return made.outputs[0]
+
     output = node("ShaderNodeOutputMaterial")
     glass = node("ShaderNodeBsdfGlass", Color=(1, .91, .93, 1), IOR=2.417, Roughness=.02)
-    sheen = node("ShaderNodeEmission", Color=(1, .31, .39, 1), Strength=.15)
+    geometry = node("ShaderNodeNewGeometry")
+    inside = geometry.outputs["Backfacing"]
+    # One random number per facet, from its normal snapped to a grid so the whole facet agrees.
+    # The offset keeps the normals off the grid lines.
+    shift = node("ShaderNodeVectorMath")
+    shift.operation = "ADD"
+    shift.inputs[1].default_value = (.017, .019, .023)
+    snap = node("ShaderNodeVectorMath")
+    snap.operation = "SNAP"
+    snap.inputs[1].default_value = (.04, .04, .04)
+    noise = node("ShaderNodeTexWhiteNoise")
+    noise.noise_dimensions = "3D"
+    link(geometry.outputs["True Normal"], shift.inputs[0])
+    link(shift.outputs[0], snap.inputs[0])
+    link(snap.outputs[0], noise.inputs["Vector"])
+    each = math("MULTIPLY", math("POWER", noise.outputs["Value"], 1.4), 1.72 * light)   # most facets low
+    first = math("LESS_THAN", node("ShaderNodeLightPath").outputs["Ray Depth"], 1.5)
+    mosaic = node("ShaderNodeEmission", Color=(1, .31, .37, 1))
+    link(math("MULTIPLY", math("MULTIPLY", each, first), inside), mosaic.inputs["Strength"])
+    fill = node("ShaderNodeEmission", Color=(1, .28, .33, 1))
+    link(math("MULTIPLY", inside, .09 * light), fill.inputs["Strength"])
     scale = 3.61 / depth
-    absorb = node("ShaderNodeVolumeAbsorption", Color=(.97, .45, .48, 1), Density=.13 * scale)
-    glow = node("ShaderNodeEmission", Color=(1, .30, .38, 1), Strength=.040 * scale)
-    link(added(glass, sheen).outputs[0], output.inputs["Surface"])
-    link(added(absorb, glow).outputs[0], output.inputs["Volume"])
+    absorb = node("ShaderNodeVolumeAbsorption", Color=(.97, .44, .47, 1), Density=.13 * scale)
+    link(added(added(glass, mosaic), fill).outputs[0], output.inputs["Surface"])
+    link(absorb.outputs[0], output.inputs["Volume"])
     return mat
 
 
@@ -403,7 +443,7 @@ def build(model, preview, view_list, fine=False):
     metal = pbr("Pt950 • Polished platinum", (.77, .79, .81), 1, .176)
     cutter = pbr("Seat cutters", (.95, .45, .15), 0, .5)
     white = gem_material("White round brilliant", (.98, .99, 1), (.83, .91, .98), .11)
-    pink = center_material("Fancy vivid pink diamond", model["depth"])
+    pink = center_material("Fancy vivid pink diamond", model["depth"], INNER_LIGHT.get(model["report"], 1))
 
     stones = group("01 • Centre stone and melee")
     casting = group("02 • Pt950 casting body")
