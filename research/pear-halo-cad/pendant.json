@@ -2,7 +2,7 @@
   "about": [
     "Settings for the pink pear halo pendant generator.  Lengths are millimetres.",
     "A value under \"setting\" applies to every pendant.  Repeat its key inside one entry of \"variants\" to change that pendant only.",
-    "Rebuild everything with `python build.py`, or name the variants to rebuild: `python build.py 104-29 151-29`."
+    "Rebuild everything with `python build.py`, or name the variants to rebuild: `python build.py 106-29 151-29`."
   ],
   "help": {
     "halo_count": "Number of melee in the halo.  Odd, so that one stone sits at the point and a claw at the heel.",
@@ -79,13 +79,13 @@
     "eye_thickness": 0.45
   },
   "stones": {
-    "104": {
-      "carats": "1.04", "report": "LG846655887", "report_date": "2026-10-24",
-      "length": 8.75, "width": 5.23, "depth": 3.33,
-      "table": 0.60, "crown": 0.13, "pavilion": 0.46, "total_depth": 0.637,
+    "106": {
+      "carats": "1.06", "report": "LG843602894", "report_date": "2026-10-02",
+      "length": 8.89, "width": 5.28, "depth": 3.21,
+      "table": 0.59, "crown": 0.115, "pavilion": 0.45, "total_depth": 0.608,
       "girdle": "Medium to slightly thick, faceted", "culet": "Pointed",
       "color": "Fancy Vivid Pink", "clarity": "VS1", "fluorescence": "Strong",
-      "outline": {"axis": 0.34776, "radii": [0.34764, 0.3437, 0.31415, 0.29468, 0.33044, 0.41074, 0.50048, 0.5835, 0.6521]}
+      "outline": {"axis": 0.36073, "radii": [0.36073, 0.34406, 0.3078, 0.3012, 0.33762, 0.40137, 0.48525, 0.57034, 0.63927]}
     },
     "151": {
       "carats": "1.51", "report": "LG825670063", "report_date": "2026-08-26",
@@ -97,11 +97,11 @@
     }
   },
   "variants": [
-    {"stone": "104", "halo_count": 21},
-    {"stone": "104", "halo_count": 23},
-    {"stone": "104", "halo_count": 25},
-    {"stone": "104", "halo_count": 27},
-    {"stone": "104", "halo_count": 29},
+    {"stone": "106", "halo_count": 21},
+    {"stone": "106", "halo_count": 23},
+    {"stone": "106", "halo_count": 25},
+    {"stone": "106", "halo_count": 27},
+    {"stone": "106", "halo_count": 29},
     {"stone": "151", "halo_count": 21},
     {"stone": "151", "halo_count": 23},
     {"stone": "151", "halo_count": 25},

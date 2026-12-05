@@ -5,7 +5,7 @@ level of the melee girdle centres.  Builds every variant in pendant.json, or
 the ones named:
 
     python build_solids.py
-    python build_solids.py 104-29
+    python build_solids.py 106-29
 """
 import json
 import math

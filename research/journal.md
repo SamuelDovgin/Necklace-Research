@@ -2,6 +2,17 @@
 
 A dated record of what I studied, what I learned, what I decided, and what I still need to check. Earlier entries were reconstructed from dated files in the archive.
 
+## 2026-12-05 — Swapped in a 1.06 ct pink pear and matched the color of both stones
+
+Replaced the smaller center stone with IGI LG843602894, recolored both stones from two photographs, and fixed a click that pushed the 3D pendant off screen.
+
+- **Evidence:** [IGI LG843602894](https://www.igi.org/Verify-Your-Report/?r=LG843602894), dated Oct 2: 1.06 ct, 8.89 × 5.28 × 3.21 mm, Fancy Vivid Pink, VS1, strong fluorescence, CVD with indications of post-growth treatment. A photograph of that stone in tweezers and a listing photograph of a 1.39 ct beside a 1.00 ct.
+- All five halo counts build on the new stone. With 21 it takes 1.20 mm melee 0.12 mm from the pear with only 0.04 mm between neighbors, the tightest of the ten, in a body 11.03 × 7.65 × 3.93 mm with 0.70 g of platinum.
+- Both stones are now one pink, set halfway between the tweezer photograph and the 1.39 ct, in the renders and in the 3D model. The earlier pink was much deeper and bluer. Neither photograph is a grading photograph.
+- The 3D view re-centered on whatever was clicked. A click no longer moves it, and the view buttons undo any panning or zoom.
+- **Still open:** Ask Tonglin to quote LG843602894 in place of the 1.04 ct LG846655887, with calibrated 1.20 mm melee, and ask the setter whether a 0.20 mm seat ledge is enough.
+- [CAD viewer and halo options](pear-halo-cad/index.html) · [Design notes](pear-halo-cad/README.md)
+
 ## 2026-12-05 — Turned the pink pear halo outward for the side view
 
 Rebuilt all ten options so the pendant comes close to the inspiration from the side and at three-quarters. The halo leans 30° and bows with the pear, over a band with a straight foot and a tapered gallery.

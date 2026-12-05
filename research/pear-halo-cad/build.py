@@ -1,8 +1,8 @@
 """Build the pendants listed in pendant.json.
 
     python build.py                      every variant
-    python build.py 104-29 151-29        the named ones
-    python build.py --preview 104-29     quick renders into cad/build/previews; no .blend, GLB or sheets
+    python build.py 106-29 151-29        the named ones
+    python build.py --preview 106-29     quick renders into cad/build/previews; no .blend, GLB or sheets
     python build.py --no-render          layout and solids only: DXF, CSV, STL and measurements
 
 Steps, each of which can also be run on its own:

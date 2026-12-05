@@ -4,7 +4,7 @@ Run after build_solids.py:
 
     blender --background --python-exit-code 2 --python build_blender.py
 
-Options after "--": variant names such as 104-29, any of front angle side rear gallery, --preview, --fine.
+Options after "--": variant names such as 106-29, any of front angle side rear gallery, --preview, --fine.
 --preview renders quickly into cad/build/previews and writes no .blend or GLB; with --fine as well,
 at full quality.  gallery is a fifth view, from behind and to one side, rendered only when named.
 """
@@ -121,6 +121,44 @@ def gem_material(name, color, body, weight):
     link(glass.outputs[0], mix.inputs[1])
     link(diffuse.outputs[0], mix.inputs[2])
     link(mix.outputs[0], output.inputs["Surface"])
+    return mat
+
+
+def center_material(name, depth):
+    """The centre stones' fancy vivid pink, the same for both.
+
+    Glass that holds a pink absorption and a soft pink light of its own.  Matched on the front
+    render halfway between two photographs the user supplied: IGI LG843602894 held in tweezers and
+    a 1.39 ct fancy vivid pink on grey.  The strengths inside the stone are set for a stone
+    3.61 mm deep and scale with its depth, so a smaller stone comes out the same color.
+    """
+    mat = bpy.data.materials.new(name)
+    mat.diffuse_color = (.80, .42, .44, 1)
+    mat.use_nodes = True
+    nodes = mat.node_tree.nodes
+    nodes.clear()
+    link = mat.node_tree.links.new
+
+    def node(kind, **inputs):
+        made = nodes.new(kind)
+        for key, value in inputs.items():
+            made.inputs[key].default_value = value
+        return made
+
+    def added(first, second):
+        both = node("ShaderNodeAddShader")
+        link(first.outputs[0], both.inputs[0])
+        link(second.outputs[0], both.inputs[1])
+        return both
+
+    output = node("ShaderNodeOutputMaterial")
+    glass = node("ShaderNodeBsdfGlass", Color=(1, .91, .93, 1), IOR=2.417, Roughness=.02)
+    sheen = node("ShaderNodeEmission", Color=(1, .31, .39, 1), Strength=.15)
+    scale = 3.61 / depth
+    absorb = node("ShaderNodeVolumeAbsorption", Color=(.97, .45, .48, 1), Density=.13 * scale)
+    glow = node("ShaderNodeEmission", Color=(1, .30, .38, 1), Strength=.040 * scale)
+    link(added(glass, sheen).outputs[0], output.inputs["Surface"])
+    link(added(absorb, glow).outputs[0], output.inputs["Volume"])
     return mat
 
 
@@ -268,9 +306,14 @@ def export_glb(model, measures, metal, pear, melee):
     for ob in bpy.context.selected_objects:
         ob.select_set(False)
     root.select_set(True)
-    pink = [pbr("Pink diamond • rose", (.85, .21, .36), .45, .15),
-            pbr("Pink diamond • blush", (.94, .33, .50), .39, .13),
-            pbr("Pink diamond • pale", (.97, .49, .64), .32, .12)]
+    # Tuned in the page's viewer so the front view comes out the same color as the renders.
+    pink = [pbr("Pink diamond • rose", (.93, .459, .485), .45, .15),
+            pbr("Pink diamond • blush", (1.0, .589, .606), .39, .13),
+            pbr("Pink diamond • pale", (1.0, .730, .739), .32, .12)]
+    for mat in pink:   # base color cannot pass full red: a little light of its own makes up the rest
+        shader = mat.node_tree.nodes.get("Principled BSDF")
+        shader.inputs["Emission Color"].default_value = (1, 0, 0, 1)
+        shader.inputs["Emission Strength"].default_value = .031
     white = pbr("White diamond", (.82, .88, .95), .49, .115)
     for ob in [metal, pear, *melee]:
         copy = ob.copy()
@@ -360,7 +403,7 @@ def build(model, preview, view_list, fine=False):
     metal = pbr("Pt950 • Polished platinum", (.77, .79, .81), 1, .176)
     cutter = pbr("Seat cutters", (.95, .45, .15), 0, .5)
     white = gem_material("White round brilliant", (.98, .99, 1), (.83, .91, .98), .11)
-    pink = gem_material("Fancy vivid pink diamond", (1.0, .66, .79), (.86, .26, .45), .12)
+    pink = center_material("Fancy vivid pink diamond", model["depth"])
 
     stones = group("01 • Centre stone and melee")
     casting = group("02 • Pt950 casting body")

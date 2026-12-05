@@ -8,7 +8,7 @@ variant is one stone with one halo; the number of melee, their size and every
 other rule can be set for it there.  This script lays each variant out in plan:
 
     python gallery_layout.py            every variant
-    python gallery_layout.py 104-29     the named ones
+    python gallery_layout.py 106-29     the named ones
 
 The girdle outlines are traced from the supplier's face-up tweezer photographs
 of the two actual stones and scaled to the IGI length and width.  Each is a

@@ -4,72 +4,72 @@
 
 The pendant is generated from [`pendant.json`](pendant.json). Ten options are built: each of the two IGI stones with a halo of 21, 23, 25, 27 or 29 white round melee. Every option keeps the medium-to-long Fancy Vivid Pink lab-grown pear, one white halo set to the edge, five center claws, a tapered open gallery and two integrated shoulder eyes in Pt950.
 
-- **Halo.** The melee sit on an equal-chord, symmetric path with one stone centered at the point, so the gap between neighbors is the same at the point as on the flanks. Seen from the front they are 0.10 mm from the pear's girdle. Each melee is the largest stock size, in 0.05 mm steps, that closes the halo with at least 0.04 mm between neighboring girdles. To take a stock size, the 0.10 mm may open by up to 0.02 mm. None of the ten options needs that.
+- **Halo.** The melee sit on an equal-chord, symmetric path with one stone centered at the point, so the gap between neighbors is the same at the point as on the flanks. Seen from the front they are 0.10 mm from the pear's girdle, or 0.12 mm on the 1.06 ct with 21 stones. Each melee is the largest stock size, in 0.05 mm steps, that closes the halo with at least 0.04 mm between neighboring girdles. To take a stock size, the 0.10 mm may open by up to 0.02 mm. Only the 1.06 ct with 21 stones uses that: it takes 1.20 mm melee at 0.12 mm from the pear, with 0.04 mm between neighbors.
 - **Edge.** There is no border. 0.03 mm of platinum shows outside each halo girdle, and the edge dips between each pair of stones to the bead they share. Each neighboring pair shares two beads, one inside and one outside. The scallops are only a lip at the top of the outer wall, 18% of the melee diameter deep. Below the lip the wall is one smooth band, 0.03 mm inside the deepest dip, so the edge is scalloped from the front and smooth from the side.
-- **Lean and bow.** Every halo stone leans 30° away from the center about its own tangent, so from the side about half of each stone's width shows. The row also bows with the pear. It stands furthest forward where the stone is widest and falls back as the stone narrows, gently toward the point and in a shorter roll round the base. The fall is 3.5% of the halo's height, 0.36–0.45 mm. Along the long axis it tips a stone no more than 8°, so the stones at the point and the base lean 38° in all.
-- **Center stone.** The pear is seated in the middle of the bow, half the bow's depth back, or as deep as its seat allows where that is less. Its girdle sits 0.03–0.13 mm below the tops of the halo stones on its flanks. It stands 0.18–0.28 mm above the stone at the point and 0.06–0.15 mm above the two at the base. Its table is 0.81–0.89 mm in front of the halo. The five claws stand on the outline normals at 80% of the length, at 17%, and at the heel, each between two melee.
+- **Lean and bow.** Every halo stone leans 30° away from the center about its own tangent, so from the side about half of each stone's width shows. The row also bows with the pear. It stands furthest forward where the stone is widest and falls back as the stone narrows, gently toward the point and in a shorter roll round the base. The fall is 3.5% of the halo's height, 0.37–0.45 mm. Along the long axis it tips a stone no more than 8°, so the stones at the point and the base lean 38° in all.
+- **Center stone.** The pear is seated in the middle of the bow, half the bow's depth back, or as deep as its seat allows where that is less. Its girdle sits 0.03–0.13 mm below the tops of the halo stones on its flanks. It stands 0.18–0.28 mm above the stone at the point and 0.06–0.15 mm above the two at the base. Its table is 0.74–0.89 mm in front of the halo. The five claws stand on the outline normals at 80% of the length, at 17%, and at the heel, each between two melee.
 - **Band.** The top of the smooth band follows the stones. Its foot is level: a wall under the bowed band carries it down to one plane, so from the side the halo ends in a straight line and every gallery bar meets it at one height. The band is shortest at the point, 0.44–0.53 mm, and tallest at the widest part of the stone, 0.79–0.93 mm.
-- **Gallery.** The back is one flat frame, 0.45 mm thick, and smaller than the halo. Its outline sits 57% of the halo's width inside the halo's edge on the flanks, and a further 4.6% of the halo's height in at the point and the base. Nine bars, each under the metal between two halo stones, lean in 18–38° from the foot of the band to the frame, as the ribs of a tapered gallery. The pair beside the top stone rise from one foot on the long axis, with a web in the fork. The opening between the band and the frame is 18% of the stone's width high all the way round, 0.94 / 1.05 mm. None of the gallery shows from the front. The rear face is 0.34–0.70 mm behind the culet, which makes the pendant 3.75–3.93 / 3.95–4.31 mm deep from table to skin. The frame has a pear ring around the pavilion and an outer rail. On the 1.51 ct with 21, 23 or 25 stones four windows are left between the two. On the narrower halos the two run together and the frame has the pear opening only.
+- **Gallery.** The back is one flat frame, 0.45 mm thick, and smaller than the halo. Its outline sits 57% of the halo's width inside the halo's edge on the flanks, and a further 4.6% of the halo's height in at the point and the base. Nine bars, each under the metal between two halo stones, lean in 18–38° from the foot of the band to the frame, as the ribs of a tapered gallery. The pair beside the top stone rise from one foot on the long axis, with a web in the fork. The opening between the band and the frame is 18% of the stone's width high all the way round, 0.95 / 1.05 mm. None of the gallery shows from the front. The rear face is 0.34–0.72 mm behind the culet, which makes the pendant 3.67–3.93 / 3.95–4.31 mm deep from table to skin. The frame has a pear ring around the pavilion and an outer rail. On the 1.51 ct with 21, 23 or 25 stones four windows are left between the two. On the narrower halos the two run together and the frame has the pear opening only.
 - **Chain loops.** Two loops, each 1.45 mm across with a 0.75 mm clear opening, of wire 0.35 mm wide and 0.45 mm deep. Each sits on the smooth band in a gap between two halo stones, as far in as its opening allows, and takes the end link of the chain. They are placed as the inspiration has them, about 15% of the pendant's height below its top and 60% of its width apart, in the nearest gap: beside the second stone with 21 halo stones, and one or two gaps lower with 23 to 29. They stay inside the pendant's width. The original concept calls for roughly 0.8–1.0 mm cable chain. The quote specifies a 1.20 mm cross chain.
 
-Use the [1.04 ct inspiration](assets/inspiration-104.jpg) and [1.51 ct inspiration](assets/inspiration-151.jpg) for the proportions and the pointed top. The CAD models the pendant and its two loops. The end links, chain length, final fit, alloy, and finishing should be specified with the jeweler.
+Use the [1.06 ct inspiration](assets/inspiration-106.jpg) and [1.51 ct inspiration](assets/inspiration-151.jpg) for the proportions and the pointed top. The CAD models the pendant and its two loops. The end links, chain length, final fit, alloy, and finishing should be specified with the jeweler.
 
 ### Halo options
 
-| Halo | 1.04 ct melee | Halo weight | Pear to halo / between stones | Body H × W × D | Pt950 | 1.51 ct melee | Halo weight | Pear to halo / between stones | Body H × W × D | Pt950 |
+| Halo | 1.06 ct melee | Halo weight | Pear to halo / between stones | Body H × W × D | Pt950 | 1.51 ct melee | Halo weight | Pear to halo / between stones | Body H × W × D | Pt950 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 21 | 1.15 mm | 0.12 ct | 0.10 / 0.07 mm | 10.77 × 7.42 × 3.93 mm | 0.67 g | 1.35 mm | 0.19 ct | 0.10 / 0.05 mm | 12.53 × 8.40 × 4.31 mm | 0.87 g |
-| 23 | 1.05 mm | 0.10 ct | 0.10 / 0.06 mm | 10.62 × 7.30 × 3.86 mm | 0.63 g | 1.20 mm | 0.15 ct | 0.10 / 0.06 mm | 12.29 × 8.11 × 4.15 mm | 0.75 g |
-| 25 | 0.95 mm | 0.08 ct | 0.10 / 0.06 mm | 10.47 × 7.10 × 3.82 mm | 0.59 g | 1.10 mm | 0.13 ct | 0.10 / 0.05 mm | 12.14 × 7.97 × 4.05 mm | 0.69 g |
-| 27 | 0.85 mm | 0.06 ct | 0.10 / 0.07 mm | 10.30 × 6.94 × 3.77 mm | 0.56 g | 1.00 mm | 0.10 ct | 0.10 / 0.06 mm | 11.98 × 7.77 × 4.00 mm | 0.71 g |
-| 29 | 0.80 mm | 0.06 ct | 0.10 / 0.06 mm | 10.23 × 6.87 × 3.75 mm | 0.55 g | 0.90 mm | 0.08 ct | 0.10 / 0.08 mm | 11.81 × 7.62 × 3.95 mm | 0.67 g |
+| 21 | 1.20 mm | 0.14 ct | 0.12 / 0.04 mm | 11.03 × 7.65 × 3.93 mm | 0.70 g | 1.35 mm | 0.19 ct | 0.10 / 0.05 mm | 12.53 × 8.40 × 4.31 mm | 0.87 g |
+| 23 | 1.05 mm | 0.10 ct | 0.10 / 0.06 mm | 10.75 × 7.32 × 3.78 mm | 0.61 g | 1.20 mm | 0.15 ct | 0.10 / 0.06 mm | 12.29 × 8.11 × 4.15 mm | 0.75 g |
+| 25 | 0.95 mm | 0.08 ct | 0.10 / 0.06 mm | 10.60 × 7.17 × 3.74 mm | 0.58 g | 1.10 mm | 0.13 ct | 0.10 / 0.05 mm | 12.14 × 7.97 × 4.05 mm | 0.69 g |
+| 27 | 0.85 mm | 0.06 ct | 0.10 / 0.08 mm | 10.43 × 7.00 × 3.69 mm | 0.54 g | 1.00 mm | 0.10 ct | 0.10 / 0.06 mm | 11.98 × 7.77 × 4.00 mm | 0.71 g |
+| 29 | 0.80 mm | 0.06 ct | 0.10 / 0.06 mm | 10.37 × 6.91 × 3.67 mm | 0.53 g | 0.90 mm | 0.08 ct | 0.10 / 0.08 mm | 11.81 × 7.62 × 3.95 mm | 0.67 g |
 
-The two comparison sheets show every option from the front, the side and the back at one scale: [1.04 ct](assets/pink-pear-104-halo-options.png) and [1.51 ct](assets/pink-pear-151-halo-options.png). Halos of 31 and 33 also pass every fit check, with 0.75 and 0.70 mm melee on the 1.04 ct and 0.85 and 0.80 mm on the 1.51 ct. They are not listed in `pendant.json`, so no files are built for them.
+The two comparison sheets show every option from the front, the side and the back at one scale: [1.06 ct](assets/pink-pear-106-halo-options.png) and [1.51 ct](assets/pink-pear-151-halo-options.png). Halos of 31 and 33 also pass every fit check on the 1.51 ct, with 0.85 and 0.80 mm melee; they have not been checked on the 1.06 ct. They are not listed in `pendant.json`, so no files are built for them.
 
-More stones means smaller stones, a narrower halo and a smaller pendant: the 1.04 ct goes from 7.42 mm wide with 21 stones to 6.87 mm with 29. The 1.51 ct with 27 stones weighs more than with 25 because its back frame has no windows. Metal weight is geometry-based and pendant-only, using [Johnson Matthey's Pt950Ru density](https://www.johnson-matthey.ch/domains/johnson-matthey_ch/data/free_docs/Platin%20950%20Ru%20Joaillerie%20F%205006%20170523.pdf) of 20.70 g/cm³. For a size photo, use the body heights in the table. The earlier photos-on-neck studies used 12.21 and 14.15 mm.
+More stones means smaller stones, a narrower halo and a smaller pendant: the 1.06 ct goes from 7.65 mm wide with 21 stones to 6.91 mm with 29. The 1.51 ct with 27 stones weighs more than with 25 because its back frame has no windows. Metal weight is geometry-based and pendant-only, using [Johnson Matthey's Pt950Ru density](https://www.johnson-matthey.ch/domains/johnson-matthey_ch/data/free_docs/Platin%20950%20Ru%20Joaillerie%20F%205006%20170523.pdf) of 20.70 g/cm³. For a size photo, use the body heights in the table. The earlier photos-on-neck studies used 12.21 and 14.15 mm.
 
 ### What is the same in every option
 
-| Size or setup | 1.04 ct | 1.51 ct |
+| Size or setup | 1.06 ct | 1.51 ct |
 | --- | ---: | ---: |
-| IGI report | LG846655887 | LG825670063 |
-| Report date | Oct 24, 2026 | Aug 26, 2026 |
-| Center L × W × D | 8.75 × 5.23 × 3.33 mm | 10.19 × 5.81 × 3.61 mm |
+| IGI report | LG843602894 | LG825670063 |
+| Report date | Oct 2, 2026 | Aug 26, 2026 |
+| Center L × W × D | 8.89 × 5.28 × 3.21 mm | 10.19 × 5.81 × 3.61 mm |
 | Clarity | VS1 | VVS2 |
 | Fluorescence | Strong | Slight |
-| IGI table / crown / pavilion / total depth | 60% / 13% / 46% / 63.7% | 65% / 12% / 46% / 62.1% |
-| Modelled girdle / center weight | 0.24 mm / 1.040 ct | 0.24 mm / 1.510 ct |
-| Modelled crown / upper / lower pavilion angle | 33.0° / 54.1° / 37.9° | 34.4° / 56.7° / 37.2° |
+| IGI table / crown / pavilion / total depth | 59% / 11.5% / 45% / 60.8% | 65% / 12% / 46% / 62.1% |
+| Modelled girdle / center weight | 0.23 mm / 1.060 ct | 0.24 mm / 1.510 ct |
+| Modelled crown / upper / lower pavilion angle | 29.3° / 61.9° / 35.1° | 34.4° / 56.7° / 37.2° |
 | Halo lean | 30° | 30° |
-| Center claws, reach over the crown | 5 × 0.80 mm | 5 × 0.89 mm |
-| Seat ledge under the center girdle | 0.28 mm | 0.25 mm |
+| Center claws, reach over the crown | 5 × 0.81 mm | 5 × 0.89 mm |
+| Seat ledge under the center girdle | 0.20 mm | 0.25 mm |
 | Back thickness | 0.45 mm | 0.45 mm |
-| Open height between the band and the back | 0.94 mm | 1.05 mm |
+| Open height between the band and the back | 0.95 mm | 1.05 mm |
 | Gallery bars | 9 | 9 |
 
 What follows the halo count:
 
-| With 21 → 29 halo stones | 1.04 ct | 1.51 ct |
+| With 21 → 29 halo stones | 1.06 ct | 1.51 ct |
 | --- | ---: | ---: |
 | Shared beads | 42 → 58 | 42 → 58 |
-| Bead diameter, 30% of the melee | 0.345 → 0.24 mm | 0.405 → 0.27 mm |
-| Claw width at the girdle | 0.54 → 0.46 mm | 0.61 → 0.46 mm |
-| Rail under the halo stones | 0.575 → 0.55 mm | 0.675 → 0.55 mm |
-| Halo bow, flanks back to the tip | 0.38 → 0.36 mm | 0.45 → 0.42 mm |
+| Bead diameter, 30% of the melee | 0.36 → 0.24 mm | 0.405 → 0.27 mm |
+| Claw width at the girdle | 0.55 → 0.46 mm | 0.61 → 0.46 mm |
+| Rail under the halo stones | 0.60 → 0.55 mm | 0.675 → 0.55 mm |
+| Halo bow, flanks back to the tip | 0.39 → 0.37 mm | 0.45 → 0.42 mm |
 | Pear's girdle below the stones on its flanks | 0.09 → 0.03 mm | 0.13 → 0.05 mm |
 | Pear's girdle above the stone at the point | 0.18 → 0.25 mm | 0.18 → 0.28 mm |
-| Pear's girdle above the two stones at the base | 0.06 → 0.13 mm | 0.06 → 0.15 mm |
-| Table in front of the halo | 0.83 → 0.89 mm | 0.81 → 0.89 mm |
-| Smooth band, shortest / tallest | 0.45–0.50 / 0.79–0.83 mm | 0.44–0.53 / 0.83–0.93 mm |
-| Least platinum outside a halo seat | 0.150 → 0.107 mm | 0.175 → 0.120 mm |
-| Back inside the halo's edge, flanks | 0.64 → 0.47 mm | 0.74 → 0.52 mm |
-| Back inside the halo's edge, point and base | 1.15 → 0.95 mm | 1.33 → 1.07 mm |
-| Gallery bars lean in | 25–37° → 20–32° | 25–38° → 18–32° |
-| Depth, table to the rear face | 3.93 → 3.75 mm | 4.31 → 3.95 mm |
-| Rear face behind the culet | 0.60 → 0.42 mm | 0.70 → 0.34 mm |
-| Across both chain loops | 5.74 mm with 21, then 6.92 → 5.91 mm | 6.28 mm with 21, then 7.54 → 6.35 mm |
-| Metal-only CAD volume | 32.5 → 26.4 mm³ | 41.8 → 32.2 mm³ |
-| Halo band covered by stones, from the front | 71% → 67% | 73% → 67% |
+| Pear's girdle above the two stones at the base | 0.08 → 0.15 mm | 0.06 → 0.15 mm |
+| Table in front of the halo | 0.74 → 0.80 mm | 0.81 → 0.89 mm |
+| Smooth band, shortest / tallest | 0.45–0.50 / 0.79–0.84 mm | 0.44–0.53 / 0.83–0.93 mm |
+| Least platinum outside a halo seat | 0.157 → 0.107 mm | 0.175 → 0.120 mm |
+| Back inside the halo's edge, flanks | 0.68 → 0.47 mm | 0.74 → 0.52 mm |
+| Back inside the halo's edge, point and base | 1.20 → 0.95 mm | 1.33 → 1.07 mm |
+| Gallery bars lean in | 26–38° → 19–32° | 25–38° → 18–32° |
+| Depth, table to the rear face | 3.93 → 3.67 mm | 4.31 → 3.95 mm |
+| Rear face behind the culet | 0.72 → 0.46 mm | 0.70 → 0.34 mm |
+| Across both chain loops | 5.85 mm with 21, then 6.89 → 5.90 mm | 6.28 mm with 21, then 7.54 → 6.35 mm |
+| Metal-only CAD volume | 33.8 → 25.6 mm³ | 41.8 → 32.2 mm³ |
+| Halo band covered by stones, from the front | 72% → 67% | 73% → 67% |
 
 A claw is 44% of the halo pitch wide, held between 0.46 mm and 10.5% of the stone's width. The rail is half the melee diameter thick and never thinner than 0.55 mm.
 
@@ -83,7 +83,7 @@ Revision 1 was drawn for the front. From the side its halo was a level row of st
 - **Straight band.** Seen from the side, the scallops of revision 1 ran down the whole wall as ridges. They are now a lip over a smooth band, and the band's foot is one straight line under the bowed row of stones, as on the inspiration.
 - **Tapered gallery.** The back is drawn in from the halo's edge, further at the point and the base, and the bars that carry it lean in.
 
-What it cost, at 21 stones on the 1.04 / 1.51 ct:
+What it cost, at 21 stones on the 1.04 / 1.51 ct (the 1.04 ct was the smaller stone then):
 
 - A leaning stone takes less room seen from the front, so the melee are one stock size smaller, 1.15 / 1.35 mm from 1.20 / 1.40 mm, and the body is 0.56 / 0.63 mm shorter and 0.40 / 0.44 mm narrower.
 - The pendant is 0.30 / 0.40 mm deeper, 3.93 / 4.31 mm from table to skin.
@@ -106,11 +106,17 @@ The same pass made three other changes. The margin between pear and halo went fr
 
 ### How the stones are modelled
 
-- **Outlines.** Both girdle outlines are traced from the supplier's face-up photographs of the two stones and scaled to the IGI length and width. The real shoulders are fuller than the pear drawn in the first front study, by up to 0.42 mm per side on the 1.04 ct and 0.49 mm on the 1.51 ct. With a 0.10 mm margin, the halo only fits a stone whose outline matches the trace.
-- **Center stones.** Each is a plane-cut pear brilliant with the IGI table, crown height, pavilion depth and total depth, and a pointed culet. The girdle thickness follows from those figures: 0.24 mm on both. The pavilion has a steeper tier under the girdle, and its fullness is solved so the model weighs the report weight.
+- **Outlines.** Both girdle outlines are traced from the supplier's face-up photographs of the two stones and scaled to the IGI length and width. The 1.06 ct was photographed in tweezers, and its spline stays within 0.13 mm of the trace, 0.03 mm RMS. The real shoulders are fuller than the pear drawn in the first front study, by up to 0.49 mm per side on the 1.51 ct. With a 0.10 mm margin, the halo only fits a stone whose outline matches the trace.
+- **Center stones.** Each is a plane-cut pear brilliant with the IGI table, crown height, pavilion depth and total depth, and a pointed culet. The girdle thickness follows from those figures: 0.23 mm on the 1.06 ct and 0.24 mm on the 1.51 ct. The pavilion has a steeper tier under the girdle, and its fullness is solved so the model weighs the report weight.
 - **Melee.** Round brilliants at standard proportions. Halo weights are the modelled weights, 0.0038 ct for a 1.00 mm stone. Trade size charts round that up to 0.005 ct.
 
 Both supplied reports describe CVD-grown Fancy Vivid Pink pear modified brilliants, with indications of post-growth treatment, Excellent polish and symmetry, and pointed culets. The facet arrangement, the culet position at 37% of the length from the round end, and the pavilion fullness are modelled, not scanned.
+
+### Color of the center stones
+
+The renders and the web model show both center stones in one pink. It is set halfway between two photographs the user supplied: IGI LG843602894 held in tweezers, and a 1.39 ct Fancy Vivid Pink photographed on grey beside a 1.00 ct. Averaged over each stone, they give sRGB (219, 162, 164) and (240, 184, 189), and the halfway point is (230, 173, 176). Over the center stone, the front renders with 21 halo stones average sRGB (230, 174, 177) on the 1.06 ct and (231, 174, 177) on the 1.51 ct, and the web model in the page's viewer (230, 173, 176) on the 1.51 ct. The two photographs were taken under different light and neither is a grading photograph, so expect the stones to look different in the hand.
+
+The render material is `center_material` in `build_blender.py`: glass with a pink absorption and a soft pink light of its own, whose strengths scale with the depth of the stone. The web model's three facet tones are set in `export_glb`.
 
 ### Checks and limits
 
@@ -132,16 +138,17 @@ Least platinum between a halo seat and the outside of the wall, in mm:
 
 | Halo | 21 | 23 | 25 | 27 | 29 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1.04 ct | 0.150 | 0.138 | 0.126 | 0.113 | 0.107 |
+| 1.06 ct | 0.157 | 0.139 | 0.126 | 0.114 | 0.107 |
 | 1.51 ct | 0.175 | 0.157 | 0.144 | 0.132 | 0.120 |
 
 These dimensions are tight and need the bench jeweler's judgment before casting.
 
-- The 0.10 mm margin and the 0.05–0.08 mm between halo stones leave no room for stones that differ from the model. Order calibrated melee and have the two pears scanned, or open `margin` and `min_spacing`.
+- The 0.10 mm margin and the 0.04–0.08 mm between halo stones leave no room for stones that differ from the model. Order calibrated melee and have the two pears scanned, or open `margin` and `min_spacing`. The 1.06 ct with 21 stones is the tightest, at 0.04 mm between neighbors.
+- The seat ledge under the center girdle is 0.20 mm wide on the 1.06 ct and 0.25 mm on the 1.51 ct. Ask the setter whether that is enough.
 - The 0.03 mm edge and the metal outside each halo seat, in the table above, are drawn as set. A casting model needs more metal there and the seats cut at the bench.
 - Every halo seat stands on a 30° slope that also bows, so the seats are cut and the beads raised at a different angle for each stone. Ask the setter whether that changes the setting charge.
 - The pear drops into its seat between halo stones that stand 0.10 mm from its girdle, and on its flanks their tops stand above its girdle. Its girdle ends 0.04 mm above the land around the seat. Ask the setter which to set first and whether the margin should open.
-- The gallery bars are 0.40 mm wide and 0.36 mm deep and lean in up to 38°. Confirm that they and the web in the fork at the point fill in casting, and that the 0.94 / 1.05 mm opening can be cleaned and polished.
+- The gallery bars are 0.40 mm wide and 0.36 mm deep and lean in up to 38°. Confirm that they and the web in the fork at the point fill in casting, and that the 0.95 / 1.05 mm opening can be cleaned and polished.
 - Claws and beads are drawn as set, so a casting model needs them left upright with setting allowance.
 - Confirm the alloy, minimum sections, attachment link fit and polished weights before approving tooling. The quote lists necklace weights without a chain/pendant breakdown.
 
@@ -151,7 +158,7 @@ These dimensions are tight and need the bench jeweler's judgment before casting.
 
 ```json
 "variants": [
-  {"stone": "104", "halo_count": 29},
+  {"stone": "106", "halo_count": 29},
   {"stone": "151", "halo_count": 25, "id": "151-25-proud", "lean_deg": 20, "stone_sink": 0}
 ]
 ```
@@ -206,8 +213,8 @@ Install JewelCraft 3.0.1 in Blender 4.5 LTS. The geometry environment needs Pyth
 
 ```sh
 python build.py                     # every variant in pendant.json
-python build.py 104-29 151-29       # the named ones
-python build.py --preview 104-29    # quick renders into cad/build/previews
+python build.py 106-29 151-29       # the named ones
+python build.py --preview 106-29    # quick renders into cad/build/previews
 python build.py --no-render         # layout and solids only: DXF, CSV, STL and measurements
 ```
 
@@ -228,7 +235,7 @@ The Blender file holds the stones as JewelCraft gems, the casting body, the same
 
 ## December 1 quotation and benchmark
 
-The supplier's sheet is for PT950 necklaces with 1.20 mm cross chains, 40% deposit, and an indicated 7–10 working days after payment and confirmed CAD. Prices are in USD. The header calls the CNY 312/g rate “Gold price.” Ask the supplier how it is applied to PT950.
+The supplier's sheet is for PT950 necklaces with 1.20 mm cross chains, 40% deposit, and an indicated 7–10 working days after payment and confirmed CAD. Its 1.04 ct stone is IGI LG846655887. On December 5 the smaller option became IGI LG843602894, 1.06 ct, which has not been quoted. Prices are in USD. The header calls the CNY 312/g rate “Gold price.” Ask the supplier how it is applied to PT950.
 
 | Quote line | 1.04 ct | 1.51 ct |
 | --- | ---: | ---: |
@@ -247,9 +254,9 @@ The December 1 [Shanghai Gold Exchange market report](https://en.sge.com.cn/data
 
 The illustrative re-quote uses the $9.23 setting difference for ten additional stones, or $0.923 each. A separate melee scenario assumes the original 1.30 mm round melee cost $2–3 each and scale with diameter cubed, holding center price, metal and general labor constant.
 
-| Halo | 1.04 ct before freight | 1.51 ct before freight |
+| Halo | 1.06 ct, from the 1.04 ct quote, before freight | 1.51 ct before freight |
 | ---: | ---: | ---: |
-| 21 | $618–631 | $779–793 |
+| 21 | $624–635 | $779–793 |
 | 23 | $612–628 | $764–784 |
 | 25 | $607–625 | $757–780 |
 | 27 | $602–623 | $751–776 |
@@ -257,4 +264,4 @@ The illustrative re-quote uses the $9.23 setting difference for ten additional s
 
 Cutting cost is per stone, so small melee rarely get cheaper as fast as their weight falls. Treat the rows with more stones as a floor. A further 0.50 g reduction per necklace would be about $33.38 per necklace if the same weight-based metal and labor rates applied. The pendant-only volume cannot resolve how much of the earlier necklace weight is avoidable. Request an actual quote for the chosen halo and a pendant-versus-chain weight split.
 
-Source chats [Compare Pendant Prices](https://chatgpt.com/c/6aededba-cc84-83ea-9995-2383c2bab942) and [Design Pink Pear Pendants](https://chatgpt.com/c/6b1208cd-14b0-83ea-9932-3a7a807b338c). The original quote PDF, both report images and pasted follow-ups are in the locally ignored `private-sources/` folder.
+Source chats [Compare Pendant Prices](https://chatgpt.com/c/6aededba-cc84-83ea-9995-2383c2bab942) and [Design Pink Pear Pendants](https://chatgpt.com/c/6b1208cd-14b0-83ea-9932-3a7a807b338c). The original quote PDF, the report images, the LG843602894 photograph, the color reference and pasted follow-ups are in the locally ignored `private-sources/` folder.

@@ -31,7 +31,7 @@
   const melee = v => `${v.count} × ${fixed(v.diameter)} mm`;
   const named = v => v.label === String(v.count) ? "" : ` (${v.label})`;
   // The halo the quote section talks about for one stone: the picked one where it was built.
-  const quoted = stone => find(stone, pick) || built(stone)[0] || { count: 21, diameter: stone === "104" ? 1.15 : 1.35 };
+  const quoted = stone => find(stone, pick) || built(stone)[0] || { count: 21, diameter: stone === "106" ? 1.2 : 1.35 };
 
   function setStatus(message) {
     status.textContent = message;
@@ -124,17 +124,17 @@
       link.href = link.dataset.file.replace("ID", chosen.id).replace("STONE", size);
     }
 
-    if (data.stones[104] && data.stones[151]) {
-      const small = quoted("104");
+    if (data.stones[106] && data.stones[151]) {
+      const small = quoted("106");
       const large = quoted("151");
-      const reports = [data.stones[104].report, data.stones[151].report];
+      const reports = [data.stones[106].report, data.stones[151].report];
       $("#rfq-halo").textContent = small.count === large.count
         ? `Please quote ${small.count} halo diamonds per pendant: ${fixed(small.diameter)} mm melee for IGI ${reports[0]} ` +
           `and ${fixed(large.diameter)} mm melee for IGI ${reports[1]}.`
         : `Please quote ${small.count} halo diamonds of ${fixed(small.diameter)} mm for IGI ${reports[0]} ` +
           `and ${large.count} halo diamonds of ${fixed(large.diameter)} mm for IGI ${reports[1]}.`;
       const note = $("#estimate-halo");
-      note.textContent = `The calculator follows the halo picked above: ${melee(small)} on the 1.04 ct and ${melee(large)} on the 1.51 ct.`;
+      note.textContent = `The calculator follows the halo picked above: ${melee(small)} on the 1.06 ct and ${melee(large)} on the 1.51 ct.`;
       note.hidden = false;
     }
     estimate();
@@ -163,7 +163,10 @@
     if (!use3D) return;
     viewer.setAttribute("alt", alt());
     viewer.setAttribute("poster", file(`-${view}.webp`));
+    // Every view starts centred and at its own zoom, whatever panning or zooming came before.
     viewer.setAttribute("camera-orbit", views[view].orbit);
+    viewer.setAttribute("camera-target", "auto auto auto");
+    viewer.setAttribute("field-of-view", "29deg");
     const source = file(".glb");
     if (viewer.getAttribute("src") !== source) {
       setStatus("Loading 3D model…");
@@ -189,6 +192,7 @@
       if (viewer) return;
       viewer = document.createElement("model-viewer");
       viewer.setAttribute("camera-controls", "");
+      viewer.setAttribute("disable-tap", "");   // a click would re-centre on that spot and push the pendant off screen
       viewer.setAttribute("interaction-prompt", "none");
       viewer.setAttribute("touch-action", "pan-y");
       viewer.setAttribute("shadow-intensity", "0");
@@ -224,7 +228,8 @@
     return total - unitSetting * removed - getInput("melee") * meleeEquivalents - 66.75 * grams;
   }
   function estimate() {
-    const small = revised(664.49, 28, quoted("104"), getInput("smallWeight"));
+    // 664.49 and 28 melee are the Dec 1 quote for the 1.04 ct stone that the 1.06 ct replaces.
+    const small = revised(664.49, 28, quoted("106"), getInput("smallWeight"));
     const large = revised(838.06, 38, quoted("151"), getInput("largeWeight"));
     $("#small-price").value = price.format(small);
     $("#large-price").value = price.format(large);

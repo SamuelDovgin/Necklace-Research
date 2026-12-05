@@ -3,7 +3,7 @@
 Run after build_blender.py:
 
     python make_plates.py            every variant that has been rendered
-    python make_plates.py 104-29     plates for the named ones only
+    python make_plates.py 106-29     plates for the named ones only
 
 For each variant: WebP copies of its four views for the page, and a one-page plate with its
 measurements.  For each stone: one sheet, as PNG and WebP, that sets all of its halo options side
@@ -122,9 +122,10 @@ def options(stone, group):
     fig.text(left / width, 1 - .42 / height, f"{first['carats']} ct pink pear · halo options",
              color=PLUM, fontsize=24, va="top")
     setting = first["setting"]
+    margins = sorted({f"{m['center_margin']:.2f}" for _, m in group})
     fig.text(left / width, 1 - .86 / height,
-             f"IGI {first['report']} · every option at the same scale · {setting['margin']:.2f} mm between pear and halo · "
-             f"{setting['rim']:.2f} mm of platinum outside the halo stones",
+             f"IGI {first['report']} · every option at the same scale · {'–'.join(dict.fromkeys((margins[0], margins[-1])))} mm "
+             f"between pear and halo · {setting['rim']:.2f} mm of platinum outside the halo stones",
              color=MUTED, fontsize=10.5, va="top")
     for c, (model, m) in enumerate(group):
         x = (left + c * cell) / width
