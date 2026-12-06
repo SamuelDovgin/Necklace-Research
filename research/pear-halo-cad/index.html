@@ -24,7 +24,7 @@
         <img src="../../icons/icon.svg" alt="" width="36" height="36">Chain Notes
       </a>
       <nav aria-label="Pendant page">
-        <a href="#viewer">CAD</a><a href="#specs">Specifications</a><a href="#quote">Quote</a>
+        <a href="#viewer">CAD</a><a href="#quote">Quote</a><a href="#specs">Specifications</a>
       </nav>
     </div>
   </header>
@@ -74,6 +74,65 @@
         </div>
         <p id="view-status" class="view-status" role="status" hidden></p>
       </div>
+    </section>
+
+    <section id="quote" class="page-section" aria-labelledby="quote-title">
+      <div class="section-intro">
+        <h2 id="quote-title">December 1, 2026 quote</h2>
+        <p>The PT950 necklaces were quoted with D–F, VS–VVS white melee and a 1.20 mm cross chain. The quote calls for a 40% deposit, with the balance due before shipment, and estimates 7–10 working days after payment and CAD approval. The 1.06 ct center shown in the CAD still needs its own quote.</p>
+      </div>
+      <div class="table-wrap" role="region" aria-label="Original itemized quote in US dollars" tabindex="0">
+        <table class="data-table quote-table">
+          <thead><tr><th scope="col">Quote in USD</th><th scope="col">1.04 ct VS1 <small>1.06 ct in the current CAD</small></th><th scope="col">1.51 ct VVS2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">White melee quoted</th><td>28 × 1.30 mm</td><td>38 × 1.30 mm</td></tr>
+            <tr class="decision"><th scope="row">Selected CAD halo for re-quote</th><td data-spec="melee" data-stone="106">21 × 1.20 mm</td><td data-spec="melee" data-stone="151">21 × 1.35 mm</td></tr>
+            <tr><th scope="row">Quoted necklace weight</th><td>5.00 g</td><td>5.80 g</td></tr>
+            <tr><th scope="row">PT950 metal</th><td>$273.89</td><td>$317.72</td></tr>
+            <tr><th scope="row">Center diamond and melee</th><td>$274.52</td><td>$385.81</td></tr>
+            <tr><th scope="row">Setting</th><td>$26.08</td><td>$35.31</td></tr>
+            <tr><th scope="row">Labor</th><td>$60.00</td><td>$69.23</td></tr>
+            <tr><th scope="row">CAD and wax</th><td>$30.00</td><td>$30.00</td></tr>
+            <tr><th scope="row">Total before shipping</th><td><strong>$664.49</strong></td><td><strong>$838.06</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="shipping-note">Combined quote <strong>$1,547.55</strong> with $45 DAP shipping. The individual totals are shown as quoted. The listed charges for the 1.51 ct option add up to one cent more than its stated total.</p>
+      <div class="estimate">
+        <div>
+          <h3>Re-quote estimate</h3>
+          <p>At $2–3 per originally quoted 1.30 mm stone and unchanged metal weight, the 21-stone halos come to about <strong>$624–635</strong> for the 1.06 ct and <strong>$779–793</strong> for the 1.51 ct before shipping. The 1.06 ct figure starts from the 1.04 ct quote, so it still carries that center stone’s price.</p>
+          <p id="estimate-halo" hidden></p>
+          <p class="note">The quote groups all diamonds together. This estimate uses the implied $0.923 setting charge per removed stone and scales melee cost by diameter cubed. Weight savings apply the quote’s metal and general labor rate of about $66.75/g.</p>
+        </div>
+        <form id="estimate-form" hidden>
+          <div class="estimate-inputs">
+            <label><span>Assumed original melee price</span><span class="input-unit"><span>$</span><input name="melee" type="number" min="0" max="10" step=".25" value="2" inputmode="decimal"></span></label>
+            <label><span>1.06 ct metal reduction</span><span class="input-unit"><input name="smallWeight" type="number" min="0" max="3" step=".05" value="0" inputmode="decimal"><span>g</span></span></label>
+            <label><span>1.51 ct metal reduction</span><span class="input-unit"><input name="largeWeight" type="number" min="0" max="3" step=".05" value="0" inputmode="decimal"><span>g</span></span></label>
+          </div>
+          <div class="estimate-result" aria-live="polite">
+            <div><span>1.06 ct before shipping</span><output id="small-price">$635.06</output></div>
+            <div><span>1.51 ct before shipping</span><output id="large-price">$793.40</output></div>
+            <div><span>Both with shipping</span><output id="together-price">$1,473.47</output></div>
+          </div>
+        </form>
+      </div>
+      <div class="market">
+        <h3>Platinum on the quote date</h3>
+        <dl class="market-values">
+          <div><dt>London PM platinum</dt><dd>$42.83/g</dd></div>
+          <div><dt>Shanghai Pt99.95</dt><dd>$48.61/g</dd></div>
+          <div><dt>Quoted effective PT950</dt><dd>$54.78/g</dd></div>
+        </dl>
+        <p>Shanghai’s CNY 323.90/g was about 13.5% above the London PM fixing using a reference exchange rate of CNY 6.6636 per USD. WPIC forecast a move from an average premium of 3.7% toward 13% after China removed the 13% import-stage platinum VAT exemption on Nov 1, 2025.</p>
+        <p>The header lists CNY 312/g under “Gold price.” The PT950 line items and listed weights imply roughly CNY 365/g. The calculation and any export-related VAT adjustments need clarification.</p>
+        <p class="source-links"><a href="https://en.sge.com.cn/data/data_daily_international_new?end_date=2026-12-01&amp;start_date=2026-12-01">Shanghai Gold Exchange</a><a href="https://kikinzoku.tr.mufg.jp/ja/data_report/metal_market/metal_market-6831598585150/main/0/link/20261202.pdf">Dec 1 London fixing</a><a href="https://platinuminvestment.com/files/perspectives/WPIC_Platinum_Perspectives_October_2025%28ChinaVAT%29_v2.pdf">WPIC VAT analysis</a><a href="https://www.exchangerates.org.uk/USD-CNY-spot-exchange-rates-history-2026-09-01.html">Exchange rate</a><a href="https://www.johnson-matthey.ch/domains/johnson-matthey_ch/data/free_docs/Platin%20950%20Ru%20Joaillerie%20F%205006%20170523.pdf">Pt950Ru density</a></p>
+      </div>
+      <aside class="rfq" aria-labelledby="rfq-title">
+        <h3 id="rfq-title">Re-quote brief</h3>
+        <p><span id="rfq-halo">Please quote 21 halo diamonds per pendant, using 1.20 mm melee for the 1.06 ct pear and 1.35 mm melee for the 1.51 ct pear.</span> Set the halo stones 0.10 mm from the pear (0.12 mm for 21 stones on the 1.06 ct) and out to the edge, with no platinum border outside them beyond the shared prongs. Keep the pointed PT950 halo with its 30° lean and bow, the paired shared prongs, the tapered open gallery and the two shoulder chain attachments shown in the CAD. Itemize the center stone, melee, setting, labor, CAD, and freight. Please break out the estimated finished platinum weights and prices of the pendant and chain, and confirm the 1.20 mm chain’s end-link fit.</p>
+      </aside>
     </section>
 
     <section id="specs" class="page-section" aria-labelledby="specs-title">
@@ -130,7 +189,7 @@
           <p>The halo stones sit 0.10 mm from the pear (0.12 mm on the 1.06 ct with 21 stones) and run to the outline. Only 0.03 mm of platinum shows outside each one, and the edge dips between each pair to the bead they share. Every halo stone leans 30° away from the center, so from the side about half of each stone’s width shows. The row also bows with the pear: it stands furthest forward where the stone is widest and falls back toward the point and round the base, 0.45 mm in all on the 1.51 ct with 21 stones.</p>
           <p>The pear is seated in the middle of that bow. On the 1.51 ct with 21 stones its girdle sits 0.13 mm below the tops of the halo stones on its flanks, and stands 0.18 mm above the stone at the point and 0.06 mm above the two at the base. Its table is 0.81 mm in front of the halo.</p>
           <p>Under the scalloped edge the outer wall is one smooth band. Its top follows the stones and its foot is level, so from the side the halo ends in a straight line. The back is one flat frame, 0.45 mm thick and smaller than the halo, so the nine bars that carry it lean in as the ribs of a tapered gallery, and none of it shows from the front. The opening between the band and the back is about a millimeter high all the way round. The frame has a pear-shaped center opening, and four windows beside it on the 1.51 ct with 21, 23 or 25 stones.</p>
-          <p>Every option uses five center claws and two chain loops, each 1.45 mm across with a 0.75 mm opening. A loop sits in a gap between two halo stones at each shoulder, about level with the pear’s point, and takes the end link of the chain. The inspiration shows a fine 0.8–1.0 mm cable chain. Tonglin quoted a 1.20 mm cross chain.</p>
+          <p>Every option uses five center claws and two chain loops, each 1.45 mm across with a 0.75 mm opening. A loop sits in a gap between two halo stones at each shoulder, about level with the pear’s point, and takes the end link of the chain. The inspiration shows a fine 0.8–1.0 mm cable chain. The quote includes a 1.20 mm cross chain.</p>
           <p class="note">The girdle outlines are traced from the supplier’s photographs of the two stones and scaled to the IGI length and width. Both center stones are shown in one pink, halfway between a photograph of IGI LG843602894 held in tweezers and one of a 1.39 ct Fancy Vivid Pink on grey; judge the color from the stones, not the screen. Claws, beads and the 0.03 mm edge are drawn as set, so a casting model needs setting allowance and the seats cut at the bench. The platinum between a halo seat and the outside of the wall is 0.11 to 0.18 mm at its thinnest, listed for each option above. The 21-stone halo on the 1.06 ct leaves only 0.04 mm between neighbouring stones, so it needs calibrated melee. Before casting, have the bench jeweler confirm the actual stone scans, seats, prongs, alloy, and attachment hardware.</p>
         </div>
       </div>
@@ -153,62 +212,6 @@
           <a href="../../markdown-viewer.html?file=research%2Fpear-halo-cad%2FREADME.md">How to rebuild</a>
         </div>
       </div>
-    </section>
-
-    <section id="quote" class="page-section" aria-labelledby="quote-title">
-      <div class="section-intro"><h2 id="quote-title">Tonglin quote and re-quote</h2><p>Tonglin’s Dec 1, 2026 quote includes D–F, VS–VVS white melee and a 1.20 mm cross chain. It specifies a 40% deposit and estimates 7–10 working days after payment and CAD confirmation. It priced the 1.04 ct stone IGI LG846655887; the 1.06 ct IGI LG843602894 that now takes its place has not been quoted.</p></div>
-      <div class="table-wrap" role="region" aria-label="Original itemized quote in US dollars" tabindex="0">
-        <table class="data-table quote-table">
-          <thead><tr><th scope="col">Original quote</th><th scope="col">1.04 ct <small>Now replaced by the 1.06 ct</small></th><th scope="col">1.51 ct</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">White melee quoted</th><td>28 × 1.30 mm</td><td>38 × 1.30 mm</td></tr>
-            <tr class="decision"><th scope="row">Re-quote requirement</th><td data-spec="melee" data-stone="106">21 × 1.20 mm</td><td data-spec="melee" data-stone="151">21 × 1.35 mm</td></tr>
-            <tr><th scope="row">Quoted necklace weight</th><td>5.00 g</td><td>5.80 g</td></tr>
-            <tr><th scope="row">PT950 metal</th><td>$273.89</td><td>$317.72</td></tr>
-            <tr><th scope="row">All diamonds</th><td>$274.52</td><td>$385.81</td></tr>
-            <tr><th scope="row">Setting</th><td>$26.08</td><td>$35.31</td></tr>
-            <tr><th scope="row">Labor</th><td>$60.00</td><td>$69.23</td></tr>
-            <tr><th scope="row">CAD and wax</th><td>$30.00</td><td>$30.00</td></tr>
-            <tr><th scope="row">Total before shipping</th><td><strong>$664.49</strong></td><td><strong>$838.06</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="shipping-note">Combined quote <strong>$1,547.55</strong> with $45 DAP shipping.</p>
-      <div class="estimate">
-        <div>
-          <h3>Re-quote estimate</h3>
-          <p>At $2–3 per originally quoted 1.30 mm stone and unchanged metal weight, the 21-stone halos come to about <strong>$624–635</strong> for the 1.06 ct and <strong>$779–793</strong> for the 1.51 ct before shipping. The 1.06 ct figure starts from the 1.04 ct quote, so it still carries that center stone’s price.</p>
-          <p id="estimate-halo" hidden></p>
-          <p class="note">The quote groups all diamonds together. This estimate uses the implied $0.923 setting charge per removed stone and scales melee cost by diameter cubed. Weight savings apply the quote’s metal and general labor rate of about $66.75/g.</p>
-        </div>
-        <form id="estimate-form" hidden>
-          <div class="estimate-inputs">
-            <label><span>Assumed original melee price</span><span class="input-unit"><span>$</span><input name="melee" type="number" min="0" max="10" step=".25" value="2" inputmode="decimal"></span></label>
-            <label><span>1.06 ct metal reduction</span><span class="input-unit"><input name="smallWeight" type="number" min="0" max="3" step=".05" value="0" inputmode="decimal"><span>g</span></span></label>
-            <label><span>1.51 ct metal reduction</span><span class="input-unit"><input name="largeWeight" type="number" min="0" max="3" step=".05" value="0" inputmode="decimal"><span>g</span></span></label>
-          </div>
-          <div class="estimate-result" aria-live="polite">
-            <div><span>1.06 ct before shipping</span><output id="small-price">$635.06</output></div>
-            <div><span>1.51 ct before shipping</span><output id="large-price">$793.40</output></div>
-            <div><span>Both with shipping</span><output id="together-price">$1,473.47</output></div>
-          </div>
-        </form>
-      </div>
-      <div class="market">
-        <h3>Platinum on the quote date</h3>
-        <dl class="market-values">
-          <div><dt>London PM platinum</dt><dd>$42.83/g</dd></div>
-          <div><dt>Shanghai Pt99.95</dt><dd>$48.61/g</dd></div>
-          <div><dt>Quoted effective PT950</dt><dd>$54.78/g</dd></div>
-        </dl>
-        <p>Shanghai’s CNY 323.90/g was about 13.5% above the London PM fixing using a reference exchange rate of CNY 6.6636 per USD. WPIC forecast a move from an average premium of 3.7% toward 13% after China removed the 13% import-stage platinum VAT exemption on Nov 1, 2025.</p>
-        <p>Tonglin lists CNY 312/g in its header, while metal charges and listed weights imply roughly CNY 365/g. Ask how the rate is calculated and whether any export-related VAT recovery affects the quote.</p>
-        <p class="source-links"><a href="https://en.sge.com.cn/data/data_daily_international_new?end_date=2026-12-01&amp;start_date=2026-12-01">Shanghai Gold Exchange</a><a href="https://kikinzoku.tr.mufg.jp/ja/data_report/metal_market/metal_market-6831598585150/main/0/link/20261202.pdf">Dec 1 London fixing</a><a href="https://platinuminvestment.com/files/perspectives/WPIC_Platinum_Perspectives_October_2025%28ChinaVAT%29_v2.pdf">WPIC VAT analysis</a><a href="https://www.exchangerates.org.uk/USD-CNY-spot-exchange-rates-history-2026-09-01.html">Exchange rate</a><a href="https://www.johnson-matthey.ch/domains/johnson-matthey_ch/data/free_docs/Platin%20950%20Ru%20Joaillerie%20F%205006%20170523.pdf">Pt950Ru density</a></p>
-      </div>
-      <aside class="rfq" aria-labelledby="rfq-title">
-        <h3 id="rfq-title">Re-quote brief</h3>
-        <p><span id="rfq-halo">Please quote 21 halo diamonds per pendant: 1.20 mm melee for IGI LG843602894 and 1.35 mm melee for IGI LG825670063.</span> IGI LG843602894 (1.06 ct) replaces the 1.04 ct LG846655887 in the Dec 1 quote. Set the halo stones 0.10 mm from the pear (0.12 mm for 21 stones on the 1.06 ct) and out to the edge, with no platinum border outside them beyond the shared prongs. Keep the pointed PT950 halo with its 30° lean and bow, the paired shared prongs, the tapered open gallery and the two shoulder chain attachments shown in the CAD. Itemize the center stone, melee, setting, labor, CAD, and freight. Please break out the estimated finished platinum weights and prices of the pendant and chain, and confirm the 1.20 mm chain’s end-link fit.</p>
-      </aside>
     </section>
   </main>
   <footer class="frame site-footer"><a href="../../">Pink Pear project</a><a href="../../hub.html">Jewelry Research Hub</a><a href="../../markdown-viewer.html?file=research%2Fpear-halo-cad%2FREADME.md">Project notes</a></footer>

@@ -127,12 +127,11 @@
     if (data.stones[106] && data.stones[151]) {
       const small = quoted("106");
       const large = quoted("151");
-      const reports = [data.stones[106].report, data.stones[151].report];
       $("#rfq-halo").textContent = small.count === large.count
-        ? `Please quote ${small.count} halo diamonds per pendant: ${fixed(small.diameter)} mm melee for IGI ${reports[0]} ` +
-          `and ${fixed(large.diameter)} mm melee for IGI ${reports[1]}.`
-        : `Please quote ${small.count} halo diamonds of ${fixed(small.diameter)} mm for IGI ${reports[0]} ` +
-          `and ${large.count} halo diamonds of ${fixed(large.diameter)} mm for IGI ${reports[1]}.`;
+        ? `Please quote ${small.count} halo diamonds per pendant, using ${fixed(small.diameter)} mm melee for ` +
+          `the 1.06 ct pear and ${fixed(large.diameter)} mm melee for the 1.51 ct pear.`
+        : `Please quote ${melee(small)} halo diamonds for the 1.06 ct pear and ` +
+          `${melee(large)} halo diamonds for the 1.51 ct pear.`;
       const note = $("#estimate-halo");
       note.textContent = `The calculator follows the halo picked above: ${melee(small)} on the 1.06 ct and ${melee(large)} on the 1.51 ct.`;
       note.hidden = false;

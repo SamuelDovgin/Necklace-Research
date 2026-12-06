@@ -2,6 +2,12 @@
 
 A dated record of what I studied, what I learned, what I decided, and what I still need to check. Earlier entries were reconstructed from dated files in the archive.
 
+## 2026-12-06 — Put the itemized quote below the pendant CAD
+
+Moved the December 1 pricing below the CAD viewer so the quoted halo and necklace weight can be compared with the current design. The next quote needs separate prices for the center stone and halo melee, plus finished platinum weights for the pendant and chain.
+
+- [CAD viewer and itemized quote](pear-halo-cad/index.html#quote)
+
 ## 2026-12-05 — Swapped in a 1.06 ct pink pear and matched the color of both stones
 
 Replaced the smaller center stone with IGI LG843602894, recolored both stones from two photographs, and fixed a click that pushed the 3D pendant off screen.
