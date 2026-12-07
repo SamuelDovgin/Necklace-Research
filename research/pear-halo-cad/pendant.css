@@ -78,6 +78,10 @@ body { background: var(--pendant-paper); }
 .downloads div { border: 1px solid var(--rose-line); border-radius: .6rem; background: #fff; padding: 1rem 1.15rem; }
 .downloads a { display: inline-block; margin: .2rem .85rem .2rem 0; }
 .shipping-note { margin: .85rem 0 1.35rem; }
+.oval-comparison { margin: 2rem 0; }
+.oval-comparison p { margin: .65rem 0; }
+.oval-comparison h4 { margin: 1.45rem 0 .4rem; color: var(--plum); }
+.oval-comparison .table-wrap { margin-block: .85rem; }
 .estimate { display: grid; grid-template-columns: minmax(13rem, .82fr) minmax(14rem, 1fr); gap: 1.4rem 2rem; padding: clamp(1rem, 3.5vw, 2rem); border-radius: .6rem; background: #f6eef1; }
 .estimate p { margin: .5rem 0; }
 .estimate-inputs { display: grid; gap: .4rem; }
