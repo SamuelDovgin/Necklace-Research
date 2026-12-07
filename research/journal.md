@@ -7,7 +7,7 @@ A dated record of what I studied, what I learned, what I decided, and what I sti
 Moved the December 1 pricing below the CAD viewer so the quoted halo and necklace weight can be compared with the current design. The next quote needs separate prices for the center stone and halo melee, plus finished platinum weights for the pendant and chain.
 
 - [CAD viewer and itemized quote](pear-halo-cad/index.html#quote)
-- [Finished oval comparison](pear-halo-cad/index.html#oval-comparison). Used the final oval invoice and comparable trade listings to estimate the diamond and gold premiums, then priced a 21-stone pink pear necklace with the same center-stone premium.
+- [Finished oval comparison](pear-halo-cad/index.html#oval-comparison). Applied the oval’s gold premium to platinum and its diamond premium to the new center and halo. Used published 1.35 mm melee prices to estimate the finished 21-stone necklace.
 
 ## 2026-12-05 — Swapped in a 1.06 ct pink pear and matched the color of both stones
 
